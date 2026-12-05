@@ -1,0 +1,17 @@
+# GitHub Pages settings for https://ryanmusante.github.io/ (Jekyll, theme primer).
+# title must match the H1 of README.md exactly, or the theme prints a second H1.
+title: "Ryan Musante · Systems Engineering"
+tagline: "Project index"
+description: "Reproducible Linux workstation engineering: one CachyOS host deployed, verified, observed, and diagnosed, plus an ISO build kit, references, and guides and tools for networking, input, audio, games, and other devices."
+# Keep quotes, dashes and ellipses as typed, as github.com shows them.
+kramdown:
+  gfm_quirks: [paragraph_end, no_auto_typographic]
+  smart_quotes: ["apos", "apos", "quot", "quot"]
+# No "This site is open source. Improve this page." footer once GitHub detects LICENSE.
+github:
+  license: false
+defaults:
+  - scope:
+      path: "CHANGELOG.md"
+    values:
+      description: "Release history of the ryanmusante.github.io index, newest first."
