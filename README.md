@@ -1,6 +1,6 @@
 # Ryan Musante · Systems Engineering
 
-**Version 1.5.2** · [Changelog](CHANGELOG.md) · [Published index](https://ryanmusante.github.io/) · [GitHub profile](https://github.com/ryanmusante)
+**Version 1.6.0** · [Changelog](CHANGELOG.md) · [Published index](https://ryanmusante.github.io/) · [GitHub profile](https://github.com/ryanmusante)
 
 <a id="systems-field-notes"></a>The reference workstation is a Beelink GTR9 Pro with an AMD Ryzen AI Max+ 395 and Radeon 8060S graphics, running CachyOS. Four projects cover its working life, from installing a profile to diagnosing a boot. The rest of the collection includes firmware references, network and peripheral tools, Linux game guides, and illustrated buying and collecting guides.
 

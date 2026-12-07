@@ -4,6 +4,12 @@
 
 Releases use MAJOR.MINOR.PATCH and appear newest first. The 1.4.0 changelog assigned versions 1.0.0 through 1.3.0 retrospectively. Those entries use the committer’s local dates. Commit links identify the historical revisions.
 
+## 1.6.0 - 2026-12-06
+
+### Changed in 1.6.0
+
+- The project index and changelog now open with a dark background, light text, and blue links on screen. Table rows, borders, and inline code use the same palette. Print uses a light background.
+
 ## 1.5.2 - 2026-12-06
 
 ### Fixed in 1.5.2
