@@ -1,14 +1,36 @@
 # Changes for ryanmusante.github.io
 
+<link rel="stylesheet" href="assets/css/just-the-docs-light.css" media="print">
+<link rel="stylesheet" href="data:text/css;charset=utf-8,{{ site.project_css | url_encode | replace: '+', '%20' }}">
+
 [Return to the project index](README.md)
 
-Releases use MAJOR.MINOR.PATCH and appear newest first. The 1.4.0 changelog assigned versions 1.0.0 through 1.3.0 retrospectively. Those entries use the committer’s local dates. Commit links identify the historical revisions.
+Releases appear newest first. Version 1.4.0 assigned numbers to versions 1.0.0 through 1.3.0 using the committer’s local dates. The entries for 1.5.0 through 1.5.2 appeared together in a single commit.
+
+## 1.7.0 - 2026-12-07
+
+### Added in 1.7.0
+
+- Added the Print Plan & Collector’s Guide, which covers ordering one full-color book in the United States and identifying horror-comic campaign editions. The December 7 catalog lists 24 projects, including one fork, plus this index.
+
+### Changed in 1.7.0
+
+- Switched the index and changelog to a pinned version of the Just the Docs theme. Each page has one main heading, a “Skip to main content” link, and keyboard-accessible section links.
+- Applied dark colors on screen and a light stylesheet for print. The task table wraps on narrow screens. Print styles discourage breaks after headings and within table rows and project entries.
+
+### Fixed in 1.7.0
+
+- Updated the verifier’s silent checks, the KVM guide’s network and recovery procedure, and the browsers documented for Keychron Launcher. Corrected the soundbar service’s success condition and added a playback check.
+- Linked the ISO kit’s mismatched version references and explained how to identify the required installer and verifier. Clarified the Proton trace check, the Steam Link trial target, and the scope of the post-boot report’s follow-up commands.
+- Corrected the 1.5.x and 1.6.0 release notes to distinguish the recorded design from the files in those releases. Linked the entries to the original commits.
 
 ## 1.6.0 - 2026-12-06
 
 ### Changed in 1.6.0
 
-- The project index and changelog now open with a dark background, light text, and blue links on screen. Table rows, borders, and inline code use the same palette. Print uses a light background.
+- Specified dark colors for screen and a light background for print. The commit changed only the README version and the release notes.
+
+Source commit · [b18bd28](https://github.com/ryanmusante/ryanmusante.github.io/commit/b18bd286d929771c34ed5ade919e8cc72c3c47e1)
 
 ## 1.5.2 - 2026-12-06
 
@@ -17,15 +39,17 @@ Releases use MAJOR.MINOR.PATCH and appear newest first. The 1.4.0 changelog assi
 - Documented the workstation verifier’s silent probe, the settings it covers, and how to read its result. Clarified that the ISO installer downloads packages for the target.
 - Distinguished the soundbar’s Bluetooth connection from its A2DP output and identified the PipeWire check for audio readiness.
 - Distinguished the 1440p Steam Link stream from the Apple TV’s 4K HDMI output.
-- Removed the screen-width limit for landscape and wide paper. Tightened heading spacing in print and kept the index footer with the preceding content.
-- Attributed the retrospective release numbering to its original changelog entry. This avoids confusion between the commit’s Pacific and UTC dates.
+- Specified print refinements for wide paper, heading spacing, and footer placement.
+- Identified version 1.4.0 as the source of the retrospective numbers for versions 1.0.0 through 1.3.0.
+
+Source commit for 1.5.0 through 1.5.2 · [d4afc6e](https://github.com/ryanmusante/ryanmusante.github.io/commit/d4afc6ef49f98005e74ae4f579f4c9ddc6bd199f)
 
 ## 1.5.1 - 2026-12-06
 
 ### Fixed in 1.5.1
 
-- Kept the permalink label out of the accessible name of each section heading. Changelog category links now name their release and keep the same destination when a newer release is added. Earlier bookmarks remain available.
-- Kept project entries and table rows together across printed page breaks and kept headings with the following text. Removed the screen margins from print so the page setup controls the printable width.
+- Added release numbers to changelog category headings and supplied short bookmark aliases, including `#added` and `#fixed`. The release notes also specified how screen readers should announce sections with permalink controls.
+- Specified print behavior for project entries, table rows, headings, and page margins.
 - Linked the workstation setup task directly to the installer requirements. Clarified the public repository count and the date of the source snapshot held by the Strix Halo fork.
 
 ## 1.5.0 - 2026-12-06
@@ -37,9 +61,9 @@ Releases use MAJOR.MINOR.PATCH and appear newest first. The 1.4.0 changelog assi
 
 ### <a id="changed"></a>Changed in 1.5.0
 
-- Reconciled the catalog with the public GitHub account. It lists 23 projects, including one fork. The account lists 24 public repositories including this index.
+- Reconciled the catalog with the public GitHub account. At the time, it listed 23 projects, including one fork, plus this index.
 - Revised the task table to distinguish streaming from local emulation, firmware lookup from installation, and live monitoring from post-boot analysis.
-- Updated the home page and changelog descriptions for GitHub Pages. A shared layout keeps the Primer stylesheet, supplies a main-content landmark, and gives section headings keyboard-accessible permalinks. Underlined text links are identifiable within paragraphs and tables.
+- Updated the GitHub Pages descriptions for the home page and changelog. The release notes described a shared layout with a main-content landmark, keyboard-accessible section links, and underlined links in body text and tables.
 - Organized the release history by change type and linked the historical commits. Added a return link to the project index.
 
 ### <a id="fixed"></a>Fixed in 1.5.0
@@ -48,19 +72,19 @@ Releases use MAJOR.MINOR.PATCH and appear newest first. The 1.4.0 changelog assi
 - Distinguished the shared RetroArch v5.8 configuration from the setup guide’s documentation edition and the per-core package revision. Identified the 14 configuration files as seven override and core-option pairs.
 - Corrected the Vox Populi entry to describe the illustrated PDF, edition comparison, required DLC folders, and alternate Steam instructions.
 - Specified the post-boot report’s JSONL inputs and the scope of its attachment option. Clarified log output, release pins, and document verification in the engineering conventions.
-- The changelog renders with one main heading and retains its own browser title. Preserved the historical `#systems-field-notes` and `#platform-guides` destinations.
+- Kept the changelog’s own Markdown heading and browser title. Preserved the historical `#systems-field-notes` and `#platform-guides` destinations in the index.
 
 ## 1.4.0 - 2026-12-05
 
 ### <a id="added-1"></a>Added in 1.4.0
 
-- Added the MIT license and this changelog. At the time, 13 of the 18 other original repositories carried the same license.
+- Added the MIT license and this changelog. The original release notes recorded the same license in 13 of the 18 other original repositories.
 - Added a version line and changelog link below the README title, and identified the index license in the footer.
-- Added GitHub Pages settings for the home-page heading, the “Project index” title tagline, descriptions for both pages, punctuation handling, and removal of the theme footer.
+- Matched the Pages site title to the README heading, set the “Project index” tagline, supplied page descriptions, and configured punctuation handling. Set `github.license` to `false` to suppress Primer’s optional “Improve this page” footer.
 
 ### <a id="changed-1"></a>Changed in 1.4.0
 
-- Rechecked the 19 indexed repositories and the Strix Halo fork’s upstream. Expanded the installer’s upgrade, run order, and boot rebuild details, the verifier’s runtime checks, the dashboard’s color rules, and the report builder’s optional input, JSON output, and attachment option.
+- The original release notes recorded a review of the 19 indexed repositories and the Strix Halo fork’s upstream. Updated the descriptions of the installer’s upgrade and boot rebuild, the verifier’s runtime checks, the dashboard’s color rules, and the report builder’s optional input, JSON output, and log attachments.
 - Documented the ISO kit’s pinned release and build host, the BIOS catalog’s coverage, the tuning brief’s risk order and performance ranking, and the KVM procedure’s order and containment.
 - Identified the fork’s snapshot date and Ubuntu target, the router runbook’s 20 graded checks and four baseline items, and the Wi-Fi report’s 20 options.
 - Clarified supported browsers, the udev rule and version requirement for installation, and the soundbar unit’s target address and timing with lingering enabled.
@@ -70,7 +94,7 @@ Releases use MAJOR.MINOR.PATCH and appear newest first. The 1.4.0 changelog assi
 - Changed “Project site” to “Website” and “Browse all repositories” to “All repositories.” Adjusted the Bash label and navigation separators.
 - Scoped independent verification and privilege claims to the relevant tools. Documented release pins, report reproducibility, idempotent scripts, and the ISO kit’s force option.
 
-Source commits · [4e174c9](https://github.com/ryanmusante/ryanmusante.github.io/commit/4e174c9ca89668611d432999cd3c9fef8ae5b860) · [841cf74](https://github.com/ryanmusante/ryanmusante.github.io/commit/841cf74aed8135782e0170311e83be4903f1ec7c)
+The index, license, and changelog were committed on December 4, Pacific time. The Pages configuration followed on December 5, the recorded release date. [4e174c9](https://github.com/ryanmusante/ryanmusante.github.io/commit/4e174c9ca89668611d432999cd3c9fef8ae5b860) · [841cf74](https://github.com/ryanmusante/ryanmusante.github.io/commit/841cf74aed8135782e0170311e83be4903f1ec7c)
 
 ## 1.3.0 - 2026-11-26
 
@@ -93,7 +117,7 @@ Source commit · [ed708df](https://github.com/ryanmusante/ryanmusante.github.io/
 ### <a id="changed-3"></a>Changed in 1.2.0
 
 - Condensed the introduction around the CPU, the four host projects, and the rest of the collection. Moved Network ahead of Input and audio.
-- Introduced the deployment, verification, observation, and diagnosis sequence and the installer pair’s shared version.
+- Grouped the four host projects by task and documented that the installer and verifier release as a pair.
 - Added task labels to the builds, network, and platform entries. Centralized repository links and shortened descriptions.
 - Removed the worked CPU example and its deep links. The intermediate revision included Quick start, Field notes, Reference platform, and a Release index. A second revision withdrew those sections the same evening.
 
@@ -109,7 +133,7 @@ Source commits · [e6b2e53](https://github.com/ryanmusante/ryanmusante.github.io
 ### <a id="changed-4"></a>Changed in 1.1.0
 
 - Replaced the short-lived “Systems field notes” title with “Ryan Musante · Systems Engineering” and preserved the old fragment.
-- Changed 13 repository link labels to descriptive titles. Added details on Calamares, the v2.2 firmware, and the Kenwood DDX5707S and DDX57S.
+- Used descriptive link titles for 13 of the 19 projects in the final revision. Added details on Calamares, the v2.2 firmware, and the Kenwood DDX5707S and DDX57S.
 - Made Builds and reference guides, RetroArch on Apple TV 4K, and Platform guides subsections.
 
 Source commits · [294c224](https://github.com/ryanmusante/ryanmusante.github.io/commit/294c224cd27c1dbfe43459f77de856c14d552132) · [102e3f7](https://github.com/ryanmusante/ryanmusante.github.io/commit/102e3f76408062c63c9db3abced0a35fdbdf3c80) (no file changes) · [d330550](https://github.com/ryanmusante/ryanmusante.github.io/commit/d3305500a64c44b505ec5079b8035a2197095bec)

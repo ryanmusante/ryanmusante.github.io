@@ -1,11 +1,23 @@
 # README.md is the GitHub README and the Pages home page.
-theme: jekyll-theme-primer
+# Just the Docs v0.12.0. Pin the theme used by the GitHub Pages build.
+remote_theme: just-the-docs/just-the-docs@2ed4c0af735e95af5c0dcf7a605b07d903005b4e
+plugins:
+  - jekyll-include-cache
+
+color_scheme: dark
+nav_enabled: false
+search_enabled: false
+
 title: "Ryan Musante · Systems Engineering"
 tagline: "Project index"
-description: "Project guides by Ryan Musante for CachyOS on the Beelink GTR9 Pro, home networking, keyboards, Apple TV, Linux games, and reading and collecting comics."
+description: "Project guides by Ryan Musante for CachyOS on the Beelink GTR9 Pro, home networking, peripherals, Apple TV, Linux games, book printing, and comics."
 url: "https://ryanmusante.github.io"
 baseurl: ""
 lang: en-US
+
+# Both Markdown files supply their own visible first-level heading.
+titles_from_headings:
+  strip_title: false
 
 # Match the punctuation in the GitHub-rendered Markdown.
 kramdown:
@@ -14,6 +26,89 @@ kramdown:
 
 defaults:
   - scope:
-      path: "CHANGELOG.md"
+      path: README.md
     values:
+      layout: default
+      has_toc: false
+  - scope:
+      path: CHANGELOG.md
+    values:
+      layout: default
+      has_toc: false
       description: "Release history of the project index, including catalog additions, repository renames, site changes, and historical commits."
+
+# Both Markdown pages load these overrides after the theme's print stylesheet.
+project_css: |
+  .main-header:has(> div:only-child:empty) { display: none; }
+  main { overflow-wrap: anywhere; }
+  main table { width: 100%; table-layout: fixed; }
+  main :is(th, td) { min-width: 0; vertical-align: top; }
+  main th:first-child { width: 34%; }
+  a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+  @media screen {
+    html { font-size: 100% !important; }
+    .main-content-wrap { padding-block: clamp(1.5rem, 4vw, 3.25rem); }
+    .main-content h1:first-of-type {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.6rem, 4vw, 2.5rem) !important;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+    main > p:first-of-type { margin-top: 0; font-size: 0.94rem; }
+    .main-content h2 {
+      margin: 2rem 0 0.75rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid #505762;
+      font-weight: 600;
+    }
+    main a[href]:not([class]) { text-decoration-color: currentColor; }
+    main > ul > li + li { margin-top: 0.65em; }
+    .main-content nav ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.2rem 0.9rem;
+      margin: 1.5rem 0;
+      padding: 0.65rem 1rem;
+      border-inline-start: 3px solid #89cabb;
+      background: #2b3038;
+    }
+    .main-content nav li { margin: 0; }
+    .main-content nav li::before { display: none; }
+    .main-content nav a {
+      display: block;
+      padding-block: 0.25rem;
+      font-size: 0.94rem;
+      line-height: 1.4;
+    }
+    main :is(th, td) {
+      padding-inline: clamp(0.4rem, 1.5vw, 0.8rem);
+      font-size: 0.9rem !important;
+    }
+    main thead th { color: #b5e4d8; background: #303640; }
+    main tbody tr:nth-child(even) td { background: #292a32; }
+  }
+
+  @media screen and (min-width: 40rem) {
+    .main-content nav ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+
+  @media print {
+    main, .main-content-wrap { padding: 0; font-size: 10.5pt; line-height: 1.35; }
+    .main-content .table-wrapper { overflow: visible; box-shadow: none; }
+    main :is(th, td) { font-size: 10pt !important; }
+    .main-content :is(h1, h2, h3) {
+      margin-block: 0.7em 0.3em;
+      break-after: avoid;
+      break-inside: avoid;
+    }
+    main :is(li, tr), main > p:last-child { break-inside: avoid; }
+    main > p:last-child { break-before: avoid; }
+    .skip-to-main, main nav, main .anchor-heading,
+    main + hr, main + hr + footer { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
