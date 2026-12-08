@@ -7,6 +7,13 @@
 
 Releases appear newest first. Version 1.4.0 assigned numbers to versions 1.0.0 through 1.3.0 using the committer’s local dates. The entries for 1.5.0 through 1.5.2 appeared together in a single commit.
 
+## 1.8.0 - 2026-12-07
+
+### Changed in 1.8.0
+
+- Removed the “Start here” task table. The index opens with six subject links. Installer requirements and the ISO’s network prerequisite now appear alongside their projects.
+- Grouped the Apple TV projects and the two CachyOS strategy games, keeping earlier section bookmarks. Shortened the project descriptions and consolidated release and checksum guidance.
+
 ## 1.7.2 - 2026-12-07
 
 ### Fixed in 1.7.2

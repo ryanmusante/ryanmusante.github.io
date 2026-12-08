@@ -41,9 +41,6 @@ defaults:
 project_css: |
   .main-header:has(> div:only-child:empty) { display: none; }
   main { overflow-wrap: anywhere; }
-  main table { width: 100%; table-layout: fixed; }
-  main :is(th, td) { min-width: 0; vertical-align: top; }
-  main th:first-child { width: 34%; }
   a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
   @media screen {
@@ -82,12 +79,6 @@ project_css: |
       font-size: 0.94rem;
       line-height: 1.4;
     }
-    main :is(th, td) {
-      padding-inline: clamp(0.4rem, 1.5vw, 0.8rem);
-      font-size: 0.9rem !important;
-    }
-    main thead th { color: #b5e4d8; background: #303640; }
-    main tbody tr:nth-child(even) td { background: #292a32; }
   }
 
   /* The theme places heading links on the right below its 50rem breakpoint. */
@@ -97,19 +88,17 @@ project_css: |
   }
 
   @media screen and (min-width: 40rem) {
-    .main-content nav ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .main-content nav ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 
   @media print {
     main, .main-content-wrap { padding: 0; font-size: 10.5pt; line-height: 1.35; }
-    .main-content .table-wrapper { overflow: visible; box-shadow: none; }
-    main :is(th, td) { font-size: 10pt !important; }
     .main-content :is(h1, h2, h3) {
       margin-block: 0.7em 0.3em;
       break-after: avoid;
       break-inside: avoid;
     }
-    main :is(li, tr) { break-inside: avoid; }
+    main li { break-inside: avoid; }
     main > p:last-child, main > ul + p { break-before: avoid; break-inside: avoid; }
     .skip-to-main, main nav, main .anchor-heading,
     main + hr, main + hr + footer { display: none; }
