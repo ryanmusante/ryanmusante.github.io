@@ -72,7 +72,6 @@ The reference workstation uses an AMD Ryzen AI Max+ 395 with Radeon 8060S graphi
 
 ## <a id="engineering-conventions"></a>Version and file checks
 
-- **Match the installer and verifier to the task.** The KVM guide pins both scripts at 7.309.0. For the ISO kit, run `fish setup.fish --version` in its directory. The [setup script][iso-pin-script] requires 7.302.0 while the [kit README][iso-pin-readme] names 7.195.0 r1. The [7.302.0 installer][iso-installer-7302] and [matching verifier][iso-verifier-7302] satisfy the script’s version check.
 - **Verify PDF downloads.** The BIOS reference, router audit, Wi-Fi report, and Kenwood guide publish SHA-256 digests for their PDFs. So do the mechanical keyboard, Steam Link, Vox Populi, Zero Hour Reforged, and Reading & Collecting guides. Compare the downloaded PDF with the digest for its edition. The post-boot report builder documents the inputs, filenames, fonts, libraries, and zlib build needed to reproduce a report.
 
 Check each project for its license and third-party notices.
@@ -84,10 +83,6 @@ Check each project for its license and third-party notices.
 [cachyos-tuning-audit]: https://github.com/ryanmusante/cachyos-tuning-audit
 [gtr9-postboot-log-analysis]: https://github.com/ryanmusante/gtr9-postboot-log-analysis
 [gtr9-pro-bios-reference]: https://github.com/ryanmusante/gtr9-pro-bios-reference
-[iso-installer-7302]: https://github.com/ryanmusante/ry-install/tree/0f7218ab2189949f54ff254bf3e6399e49fdf086
-[iso-pin-readme]: https://github.com/ryanmusante/cachyos-gtr9-iso/blob/d969c92ef26207e95721ce72c03443e73ecaca8f/README.md#L9
-[iso-pin-script]: https://github.com/ryanmusante/cachyos-gtr9-iso/blob/d969c92ef26207e95721ce72c03443e73ecaca8f/setup.fish#L6
-[iso-verifier-7302]: https://github.com/ryanmusante/ry-verify/tree/ef17ed7091ba57e3bbf43dca729912cd35d06be9
 [joystick-ignore-check]: https://github.com/ryanmusante/joystick-ignore-check
 [kenwood-ddx57-firmware-update-guide]: https://github.com/ryanmusante/kenwood-ddx57-firmware-update-guide
 [kvm-fish-720]: https://github.com/ryanmusante/cachyos-kvm-configuration/blob/cbcd483a17ded5c849421f17fb9e20748d7f4552/cachyos-kvm-configuration.fish
