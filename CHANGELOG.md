@@ -7,6 +7,17 @@
 
 Releases appear newest first. Version 1.4.0 assigned numbers to versions 1.0.0 through 1.3.0 using the committer’s local dates. The entries for 1.5.0 through 1.5.2 appeared together in a single commit.
 
+## 1.8.1 - 2026-12-07
+
+### Changed in 1.8.1
+
+- Replaced the KVM 7.1.0 Markdown link with the 7.2.0 PDF and its Fish companion. The offline procedure stages both pinned 7.309.0 checkouts and the companion before disconnecting the guest. [KVM release files](https://github.com/ryanmusante/cachyos-kvm-configuration/tree/cbcd483a17ded5c849421f17fb9e20748d7f4552)
+- Updated Print Plan to the 32-page edition. Its three-printer quote worksheet has its own page, and the catalog retains all 66 records. Added the revision, page count, entry count, and hardcover worksheet location for the separate Reading & Collecting guide. [Print Plan edition](https://github.com/ryanmusante/print-plan-and-collectors-guide/tree/3ef8b00cefbd288d882850835fe74b6e1cd5ce97) · [Reading & Collecting revision 14](https://github.com/ryanmusante/reading-collecting-horror-rome-comics/tree/0c799c59785dbd5bb939ae0b5e0dab1589037d07)
+- Linked the 7.302.0 installer and verifier sources for the ISO kit and specified which checks its force option bypasses. Identified the profile used by the dashboard and tuning brief. Expanded the list of guides that publish a digest for their PDF.
+- Clarified the Keychron rule and device-access checks, and how the RetroArch global and per-core packages work together.
+
+The December 7 review covered the index and all 24 projects on the public account. After the [1.8.0 index commit](https://github.com/ryanmusante/ryanmusante.github.io/commit/722729383bd296f102af92bf3c91c902af8e4dde), KVM and Print Plan changed files. The [later Keychron commit](https://github.com/ryanmusante/keychron-udev/commit/6267cb707ae28d9fe78ffc881c4d3b38ece0c22f) has the same file tree as its parent.
+
 ## 1.8.0 - 2026-12-07
 
 ### Changed in 1.8.0
