@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="assets/css/just-the-docs-light.css" media="print">
 <link rel="stylesheet" href="data:text/css;charset=utf-8,{{ site.project_css | url_encode | replace: '+', '%20' }}">
 
-**Version 1.7.0** · [Changelog](CHANGELOG.md) · [Website](https://ryanmusante.github.io/)
+**Version 1.7.2** · [Changelog](CHANGELOG.md) · [Website](https://ryanmusante.github.io/)
 
 <a id="systems-field-notes"></a>These 24 projects cover CachyOS on the Beelink GTR9 Pro, home networking, peripherals, games, book printing, and comics. Use the task table to choose a tool or browse the catalog by subject.
 
@@ -40,16 +40,16 @@
 The reference workstation runs CachyOS on an AMD Ryzen AI Max+ 395 with Radeon 8060S graphics. The four tools below cover installation, post-reboot verification, live monitoring, and boot diagnostics.
 
 - **[ry-install]** deploys the workstation profile. Run the fish installer as a normal user with sudo access. It checks for a Ryzen AI Max CPU, upgrades the system, installs and removes packages, writes managed configuration files, updates `fstab` and systemd units, and rebuilds boot files.
-- **[ry-verify]** checks the profile after reboot. It regenerates the managed files in memory and compares them with the installed copies. Use `--verify` for the full configuration and runtime report. The silent `--check` probes a subset, including managed files, boot parameters, unit states, and the live firewall input policy. Read `$status` immediately afterward in fish. For this probe, `0` means the checked settings matched, `10` means drift, and `3` means no verdict.
+- **[ry-verify]** checks the profile after reboot. It regenerates the managed files in memory and compares them with the installed copies. Use `--verify` for the full configuration and runtime report. For the silent probe, run `sudo -v` as your normal user, run the verifier with `--check`, then read `$status` immediately in fish. The probe checks managed files, boot parameters, unit states, and the live firewall input policy. For this probe, `0` means the checked settings matched, `10` means drift, and `3` means no verdict.
 - **[ry-dashboard]** displays six terminal panels for CPU, GPU, network, storage, systemd, and thermals. Compare the governor and service state with the profile, or watch temperature and socket power under load. The Bash monitor runs as a normal user and supports optional logging.
 - **[GTR9 post-boot log analysis][gtr9-postboot-log-analysis]** builds a PDF from a CachyOS bug report and a `ry-verify.fish --verify` JSONL log. An installer JSONL log is optional. The PDF links findings to log evidence and gives follow-up checks for issues that need action. Use `--json PATH` for a machine-readable summary. The PDF embeds the original, unmasked inputs by default. Use `--no-attach` to omit them and review the report before sharing.
 
 ## Builds and reference guides
 
 - The **[CachyOS ISO kit][cachyos-gtr9-iso]** prepares installation media from a verified build host. Run `fish setup.fish --version` in the kit directory to identify the installer and verifier version that checkout expects. Calamares downloads packages for the target, applies the pinned profile, and leaves the installer and verifier on the installed system for maintenance.
-- **[GTR9 Pro UEFI reference][gtr9-pro-bios-reference]** catalogs the v2.2 board’s GTRPRPI1001C firmware by menu. Entries identify available settings and their compiled defaults where defined. The guide also compares the GTRPR07 firmware image and identifies menus supplied by shared drivers.
+- **[GTR9 Pro UEFI reference][gtr9-pro-bios-reference]** catalogs the v2.2 board’s GTRPRPI1001C firmware by menu. Entries identify controls defined in the firmware, including hidden and read-only controls, and give compiled defaults where available. The guide also compares the GTRPR07 firmware image and identifies menus supplied by shared drivers.
 - **[CachyOS tuning audit][cachyos-tuning-audit]** orders proposed changes by implementation risk, starting with observation. The brief ranks gaming candidates by their expected effect on frame times and identifies the installer and verifier release it evaluated.
-- **[CachyOS KVM configuration][cachyos-kvm-configuration]** documents how to build a guest for reviewing `ry-install` and `ry-verify`. Provision the guest with temporary network access, remove its network adapter, then back up the powered-off guest’s disk, domain XML, and UEFI variables. The recovery drill boots a separately named copy of the guest.
+- **[CachyOS KVM configuration][cachyos-kvm-configuration]** includes a [version 7.1.0 guide][kvm-guide-710] for building a guest to review `ry-install` and `ry-verify`. Install the guest and fetch both pinned source revisions while the temporary network adapter is attached. Shut down the guest to remove the adapter, then boot once to verify it is offline. With the guest powered off again, back up its disk, domain XML, and UEFI variables. The recovery drill boots a separately named copy of the guest.
 - **[Strix Halo local LLM guide][strix-halo-guide]** preserves the fork’s July 29, 2026 snapshot. It covers Ubuntu 24.04, Ollama, llama.cpp, GPU backends, and published benchmarks on Ryzen AI Max+ 395 systems with Radeon 8060S graphics. Follow the [upstream guide](https://github.com/hogeheer499-commits/strix-halo-guide) for subsequent development.
 
 ## Network
@@ -60,9 +60,9 @@ The reference workstation runs CachyOS on an AMD Ryzen AI Max+ 395 with Radeon 8
 ## Input and audio
 
 - **[Mechanical keyboard buying guide][mechanical-keyboards-and-accessories]** compares accessories, assembled keyboards, and KBDfans builds for US buyers. The illustrated Mecha 65 field guide covers connection modes, lighting, key testing, and switch inspection.
-- **[Keychron and Lemokey Launcher setup script][keychron-udev]** installs a udev rule for the active local user. The fish script checks permissions on supported USB HID interfaces and DFU bootloaders. Installation requires udev 258 or later. The project documents desktop Chrome, Edge, and Opera.
+- **[Keychron and Lemokey Launcher setup script][keychron-udev]** installs a system-wide udev rule that grants the active local seat user access to matching USB HID interfaces and DFU bootloaders. The fish script checks the permissions from that user’s desktop session. Installation requires udev 258 or later. The project documents desktop Chrome, Edge, and Opera.
 - **[Proton joystick detection check][joystick-ignore-check]** finds keyboards and mice that Linux exposes as joysticks. The read-only Python tool checks the game’s launch options and Steam Input setting. Use its `--proton-log` mode with a Proton HID trace to see which devices Wine exposed to the game.
-- **[Yamaha SR-C20A Bluetooth reconnection][reconnect-soundbar]** uses a fish script and a systemd user service. Success requires both a connected soundbar and a configured A2DP playback transport. Use `wpctl status` to locate the Yamaha output, then play a short track to confirm routing. The enabled service runs when the user manager starts. With lingering enabled, this can happen before desktop audio is ready.
+- **[Yamaha SR-C20A Bluetooth reconnection][reconnect-soundbar]** uses a fish script and a systemd user service. Pair and trust your soundbar, then set `RECONNECT_SOUNDBAR_MAC` in the service drop-in if its address differs from the supplied one. The service checks for a connection and a configured A2DP playback transport. Use `wpctl status` to locate the Yamaha output, then play a short track to confirm routing. The enabled service runs when the user manager starts. With lingering enabled, this can happen before desktop audio is ready.
 
 ## Games and other devices
 
@@ -71,15 +71,13 @@ The reference workstation runs CachyOS on an AMD Ryzen AI Max+ 395 with Radeon 8
 The two projects target the third-generation Apple TV 4K on tvOS 27. Both use configuration version 5.8. The setup guide and per-core package have separate edition numbers.
 
 - **[RetroArch setup guide][retroarch-appletv4k]** covers file transfer, systems and BIOS files, controllers, shaders, and recovery. It includes a baseline `retroarch.cfg`. The WebDAV backup procedure copies saves off the Apple TV because tvOS can reclaim local storage.
-- **[RetroArch per-core profiles][retroarch-configs]** supply 14 configuration files in seven pairs. Each combines a frontend override (`.cfg`) with a core-options file (`.opt`). The guide shows where to install each pair and how game-specific settings take precedence.
+- **[RetroArch per-core profiles][retroarch-configs]** supply 14 configuration files in seven pairs. Each combines a frontend override (`.cfg`) with a core-options file (`.opt`). Merge desired settings into existing files. The supplied FinalBurn Neo `.opt` contains only comments, so keep any populated copy on the Apple TV. The guide explains how game-specific settings take precedence.
 
 ### Steam Link on Apple TV 4K
 
-- **[PC-to-TV game streaming][pc-to-tv-game-streaming-1440p]** walks through a Steam Link trial from a CachyOS PC through an ASUS RT-BE92U to an Apple TV 4K. The trial requests 2560 × 1440 SDR at 60 fps. Check the observed stream in the performance overlay. For a compatible Sony BRAVIA, check the Apple TV’s 4K SDR, 60 Hz HDMI output separately. The guide includes codec comparisons, host diagnostics, and a session worksheet.
+- **[PC-to-TV game streaming][pc-to-tv-game-streaming-1440p]** walks through a Steam Link trial from a CachyOS PC through an ASUS RT-BE92U to an Apple TV 4K. The trial requests 2560 × 1440 SDR at 60 fps. Record the stream dimensions and client frame rate when the overlay or session log reports them. A field labeled “Capture” describes the host. For a compatible Sony BRAVIA, check the Apple TV’s 4K SDR, 60 Hz HDMI output separately. The guide includes codec comparisons, host diagnostics, and a session worksheet.
 
-### Civilization V on CachyOS
-
-<a id="platform-guides"></a>
+### <a id="platform-guides"></a>Civilization V on CachyOS
 
 - **[Vox Populi on CachyOS][vox-populi-linux-guide]** covers Civilization V’s Windows build under Proton, the ten required DLC folders, installer and profile paths, and a save-and-reload test. It also covers add-ons, multiplayer packs, and campaign recovery. The README gives commands for alternate Steam setups and links to the edition comparison.
 
@@ -95,7 +93,7 @@ The two projects target the third-generation Apple TV 4K on tvOS 27. Both use co
 ## Reading and collecting
 
 - **[Reading & Collecting: Horror and Rome in Comics][reading-collecting-horror-rome-comics]** pairs illustrated reading paths with collector catalogs. Title and creator indexes help locate a work. Edition records distinguish asking prices from completed sales. A printable worksheet helps match a hardcover in hand to a listing.
-- **[Print Plan & Collector’s Guide][print-plan-and-collectors-guide]** compares printing services for a single full-color US Letter book. It shows how to request comparable quotes and prepare the interior and cover files. A second part catalogs 65 horror-comic records, including Kickstarter campaigns and resale listings. It dates the observations and distinguishes asking prices from recorded sales.
+- **[Print Plan & Collector’s Guide][print-plan-and-collectors-guide]** compares printing services for a single full-color US Letter book. It shows how to request comparable quotes and prepare the interior and cover files. The December 7 edition catalogs 66 horror-comic records, including Kickstarter campaigns and resale listings. It dates the observations and distinguishes asking prices from recorded sales.
 
 ## Engineering conventions
 
@@ -106,7 +104,7 @@ The two projects target the third-generation Apple TV 4K on tvOS 27. Both use co
 
 On December 7, 2026, the account held this index and 24 public projects, including one fork. Check each project for its license and any third-party notices.
 
-[GitHub profile](https://github.com/ryanmusante) · [All repositories](https://github.com/ryanmusante?tab=repositories) · [Index source](https://github.com/ryanmusante/ryanmusante.github.io) · [Index license (MIT)](LICENSE)
+[GitHub profile](https://github.com/ryanmusante) · [All repositories](https://github.com/ryanmusante?tab=repositories) · [Index source](https://github.com/ryanmusante/ryanmusante.github.io) · [Index license (MIT)](https://github.com/ryanmusante/ryanmusante.github.io/blob/main/LICENSE)
 
 [cachyos-gtr9-iso]: https://github.com/ryanmusante/cachyos-gtr9-iso
 [cachyos-kvm-configuration]: https://github.com/ryanmusante/cachyos-kvm-configuration
@@ -114,9 +112,10 @@ On December 7, 2026, the account held this index and 24 public projects, includi
 [gtr9-postboot-log-analysis]: https://github.com/ryanmusante/gtr9-postboot-log-analysis
 [gtr9-pro-bios-reference]: https://github.com/ryanmusante/gtr9-pro-bios-reference
 [iso-pin-readme]: https://github.com/ryanmusante/cachyos-gtr9-iso/blob/d969c92ef26207e95721ce72c03443e73ecaca8f/README.md#L9
-[iso-pin-script]: https://github.com/ryanmusante/cachyos-gtr9-iso/blob/d969c92ef26207e95721ce72c03443e73ecaca8f/setup.fish#L235-L253
+[iso-pin-script]: https://github.com/ryanmusante/cachyos-gtr9-iso/blob/d969c92ef26207e95721ce72c03443e73ecaca8f/setup.fish#L6
 [joystick-ignore-check]: https://github.com/ryanmusante/joystick-ignore-check
 [kenwood-ddx57-firmware-update-guide]: https://github.com/ryanmusante/kenwood-ddx57-firmware-update-guide
+[kvm-guide-710]: https://github.com/ryanmusante/cachyos-kvm-configuration/blob/eaf53cc92ede39438f04ea939a358f8b7d230842/cachyos-kvm-configuration.md
 [keychron-udev]: https://github.com/ryanmusante/keychron-udev
 [mechanical-keyboards-and-accessories]: https://github.com/ryanmusante/mechanical-keyboards-and-accessories
 [pc-to-tv-game-streaming-1440p]: https://github.com/ryanmusante/pc-to-tv-game-streaming-1440p

@@ -90,6 +90,12 @@ project_css: |
     main tbody tr:nth-child(even) td { background: #292a32; }
   }
 
+  /* The theme places heading links on the right below its 50rem breakpoint. */
+  @media screen and (width < 50rem) {
+    .main-content :is(h1, h2, h3) { padding-inline-end: 0.75rem; }
+    .main-content .anchor-heading { right: -0.75rem; }
+  }
+
   @media screen and (min-width: 40rem) {
     .main-content nav ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
@@ -103,8 +109,8 @@ project_css: |
       break-after: avoid;
       break-inside: avoid;
     }
-    main :is(li, tr), main > p:last-child { break-inside: avoid; }
-    main > p:last-child { break-before: avoid; }
+    main :is(li, tr) { break-inside: avoid; }
+    main > p:last-child, main > ul + p { break-before: avoid; break-inside: avoid; }
     .skip-to-main, main nav, main .anchor-heading,
     main + hr, main + hr + footer { display: none; }
   }

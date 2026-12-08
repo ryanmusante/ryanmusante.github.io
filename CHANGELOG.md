@@ -7,6 +7,27 @@
 
 Releases appear newest first. Version 1.4.0 assigned numbers to versions 1.0.0 through 1.3.0 using the committer’s local dates. The entries for 1.5.0 through 1.5.2 appeared together in a single commit.
 
+## 1.7.2 - 2026-12-07
+
+### Fixed in 1.7.2
+
+- Linked the complete KVM 7.1.0 procedure at its source revision so readers can still open it after the standalone Markdown guide was removed from the default branch.
+- Documented the cached sudo credential required for the silent workstation probe and identified hidden and read-only controls in the firmware catalog.
+- Clarified which user receives Keychron device access and how to select a different Yamaha soundbar in the reconnect service.
+- Added the FinalBurn Neo exception for existing core options. Specified which Steam Link measurements describe the received stream and which describe host capture.
+- Reserved room for heading links and their keyboard focus outlines on narrow screens. Moved the legacy Civilization V bookmark into the heading so the heading and its entry stay together in print.
+
+## 1.7.1 - 2026-12-07
+
+### Fixed in 1.7.1
+
+- Corrected the Print Plan guide’s December 7 catalog total to 66. The revised edition retains the original 65 IDs and adds E22.
+- Linked the ISO kit’s version number to its declaration in the pinned setup script.
+- Clarified when to fetch the pinned sources, remove the network adapter and verify the guest is offline before its cold backup.
+- Kept release citations with the preceding list when printing the changelog.
+- Clarified how the historical TTB Label Verify browser demo loaded its runtime.
+- Pointed the index license link to GitHub’s readable copy. The Pages host serves the extensionless file as a download.
+
 ## 1.7.0 - 2026-12-07
 
 ### Added in 1.7.0
@@ -23,6 +44,8 @@ Releases appear newest first. Version 1.4.0 assigned numbers to versions 1.0.0 t
 - Updated the verifier’s silent checks, the KVM guide’s network and recovery procedure, and the browsers documented for Keychron Launcher. Corrected the soundbar service’s success condition and added a playback check.
 - Linked the ISO kit’s mismatched version references and explained how to identify the required installer and verifier. Clarified the Proton trace check, the Steam Link trial target, and the scope of the post-boot report’s follow-up commands.
 - Corrected the 1.5.x and 1.6.0 release notes to distinguish the recorded design from the files in those releases. Linked the entries to the original commits.
+
+Source commit · [ccdead3](https://github.com/ryanmusante/ryanmusante.github.io/commit/ccdead37e4386aba0d96553279e803260f8d6e95)
 
 ## 1.6.0 - 2026-12-06
 
@@ -150,4 +173,4 @@ Source commit · [eaafc15](https://github.com/ryanmusante/ryanmusante.github.io/
 
 - **2026-11-03.** Reduced the placeholder README heading to a single `#`. [4c791f7](https://github.com/ryanmusante/ryanmusante.github.io/commit/4c791f73e70732c0287e10903ef4af2d869015d5)
 - **2026-10-08.** Removed TTB Label Verify, including `ttb_verify.py`, `index.html`, and `sample_labels/`. Replaced the README with a one-line placeholder. [86db75a](https://github.com/ryanmusante/ryanmusante.github.io/commit/86db75a12276c2f0c580b786a5cf6c53683bb55c) · [c386e1f](https://github.com/ryanmusante/ryanmusante.github.io/commit/c386e1fcab643760af30272a8a5b2d4aa5d58e37) · [5e2f59c](https://github.com/ryanmusante/ryanmusante.github.io/commit/5e2f59c8c1956252ccebaf76e72793e40928c8b6) · [41a515f](https://github.com/ryanmusante/ryanmusante.github.io/commit/41a515fac56e5d43e93cb94a4397f99b9495c3df)
-- **2026-06-09.** Published TTB Label Verify 3.2.0, an offline label pre-check with a browser front end, sample labels, and a README that included its changelog. [485aa9b](https://github.com/ryanmusante/ryanmusante.github.io/commit/485aa9b0b4c80eb466170fee3add724b779156de)
+- **2026-06-09.** Published TTB Label Verify 3.2.0, an offline command-line label checker with sample labels and a changelog in its README. The browser demo loaded Pyodide from jsDelivr. [485aa9b](https://github.com/ryanmusante/ryanmusante.github.io/commit/485aa9b0b4c80eb466170fee3add724b779156de)
