@@ -1,22 +1,32 @@
 # Changes for ryanmusante.github.io
 
-<link rel="stylesheet" href="assets/css/just-the-docs-light.css" media="print">
-<link rel="stylesheet" href="data:text/css;charset=utf-8,{{ site.project_css | url_encode | replace: '+', '%20' }}">
-
 [Return to the project index](README.md)
 
-Releases appear newest first. Version 1.4.0 assigned numbers to versions 1.0.0 through 1.3.0 using the committer’s local dates. The entries for 1.5.0 through 1.5.2 appeared together in a single commit.
+Releases appear newest first, using Pacific dates. Version 1.4.0 assigned numbers to the earlier revisions using their commit dates. One commit contains the entries for 1.5.0 through 1.5.2. Another contains 1.7.1 and 1.7.2.
+
+## 1.8.2 - 2026-12-12
+
+### Fixed in 1.8.2
+
+- Distinguished the standalone installer and verifier at 7.310.0 from the ISO, KVM and dashboard references to 7.309.0 and the tuning audit at 7.302.0. Added the installer’s boot failure warning.
+- Corrected the ISO rebuild instructions. Both replacement modes preserve the old tree. The force option skips host verification and relaxes source checks while still requiring agreement between the scripts.
+- Updated the RetroArch setup guide to edition 5 and Reading & Collecting to revision 17. Linked the matching keyboard guide and corrected the reading paths, indexes and worksheet page.
+- Clarified log privacy, device access, Bluetooth playback, firmware applicability and the difference between a requested stream and its measured output.
+- Moved the shared stylesheets into the page head. Adjusted the navigation, keyboard focus, list markers and print layout while retaining the existing section bookmarks.
+- Linked the missing index commits and identified the releases that shared an upload.
 
 ## 1.8.1 - 2026-12-07
 
 ### Changed in 1.8.1
 
-- Replaced the KVM 7.1.0 Markdown link with the 7.2.0 PDF and its Fish companion. The offline procedure stages both pinned 7.309.0 checkouts and the companion before disconnecting the guest. [KVM release files](https://github.com/ryanmusante/cachyos-kvm-configuration/tree/cbcd483a17ded5c849421f17fb9e20748d7f4552)
+- Replaced the KVM 7.1.0 Markdown link with the 7.2.0 PDF and its fish companion. The offline procedure stages both pinned 7.309.0 checkouts and the companion before disconnecting the guest. [KVM release files](https://github.com/ryanmusante/cachyos-kvm-configuration/tree/cbcd483a17ded5c849421f17fb9e20748d7f4552)
 - Updated Print Plan to the 32-page edition. Its three-printer quote worksheet has its own page, and the catalog retains all 66 records. Added the revision, page count, entry count, and hardcover worksheet location for the separate Reading & Collecting guide. [Print Plan edition](https://github.com/ryanmusante/print-plan-and-collectors-guide/tree/3ef8b00cefbd288d882850835fe74b6e1cd5ce97) · [Reading & Collecting revision 14](https://github.com/ryanmusante/reading-collecting-horror-rome-comics/tree/0c799c59785dbd5bb939ae0b5e0dab1589037d07)
-- Specified which checks the ISO kit’s force option bypasses. Identified the profile used by the dashboard and tuning brief. Expanded the list of guides that publish a digest for their PDF.
+- Described the ISO kit’s force option as it worked at the time. Identified the profile used by the dashboard and tuning brief. Expanded the list of guides that publish a digest for their PDF.
 - Clarified the Keychron rule and device-access checks, and how the RetroArch global and per-core packages work together.
 
-The December 7 review covered the index and all 24 projects on the public account. After the [1.8.0 index commit](https://github.com/ryanmusante/ryanmusante.github.io/commit/722729383bd296f102af92bf3c91c902af8e4dde), KVM and Print Plan changed files. The [later Keychron commit](https://github.com/ryanmusante/keychron-udev/commit/6267cb707ae28d9fe78ffc881c4d3b38ece0c22f) has the same file tree as its parent.
+The December 7 notes report a review of the index and all 24 projects. KVM and Print Plan changed files after 1.8.0. The [later Keychron commit](https://github.com/ryanmusante/keychron-udev/commit/6267cb707ae28d9fe78ffc881c4d3b38ece0c22f) has the same file tree as its parent.
+
+Source commits · [bef0079](https://github.com/ryanmusante/ryanmusante.github.io/commit/bef0079847983bcf0407dc407802de7ff89b9d32) · [b574253](https://github.com/ryanmusante/ryanmusante.github.io/commit/b574253112d9981a4db0fbf8f392769b788d02ec). The second upload removed the ISO version comparison and its source links while retaining version 1.8.1.
 
 ## 1.8.0 - 2026-12-07
 
@@ -25,11 +35,13 @@ The December 7 review covered the index and all 24 projects on the public accoun
 - Removed the “Start here” task table. The index opens with six subject links. Installer requirements and the ISO’s network prerequisite now appear alongside their projects.
 - Grouped the Apple TV projects and the two CachyOS strategy games, keeping earlier section bookmarks. Shortened the project descriptions and consolidated release and checksum guidance.
 
+Source commit · [7227293](https://github.com/ryanmusante/ryanmusante.github.io/commit/722729383bd296f102af92bf3c91c902af8e4dde)
+
 ## 1.7.2 - 2026-12-07
 
 ### Fixed in 1.7.2
 
-- Linked the complete KVM 7.1.0 procedure at its source revision so readers can still open it after the standalone Markdown guide was removed from the default branch.
+- Linked the [KVM 7.1.0 procedure](https://github.com/ryanmusante/cachyos-kvm-configuration/tree/eaf53cc92ede39438f04ea939a358f8b7d230842) at its source revision after the standalone Markdown guide was removed from the default branch.
 - Documented the cached sudo credential required for the silent workstation probe and identified hidden and read-only controls in the firmware catalog.
 - Clarified which user receives Keychron device access and how to select a different Yamaha soundbar in the reconnect service.
 - Added the FinalBurn Neo exception for existing core options. Specified which Steam Link measurements describe the received stream and which describe host capture.
@@ -39,12 +51,14 @@ The December 7 review covered the index and all 24 projects on the public accoun
 
 ### Fixed in 1.7.1
 
-- Corrected the Print Plan guide’s December 7 catalog total to 66. The revised edition retains the original 65 IDs and adds E22.
+- Corrected the Print Plan guide’s December 7 catalog total to 66. The [revised edition](https://github.com/ryanmusante/print-plan-and-collectors-guide/commit/9e86b62c30e849992234709b8c85e22af4286301) retains the original 65 IDs and adds E22.
 - Linked the ISO kit’s version number to its declaration in the pinned setup script.
 - Clarified when to fetch the pinned sources, remove the network adapter and verify the guest is offline before its cold backup.
-- Kept release citations with the preceding list when printing the changelog.
+- Adjusted print styles to keep release citations with the preceding list where space permits.
 - Clarified how the historical TTB Label Verify browser demo loaded its runtime.
-- Pointed the index license link to GitHub’s readable copy. The Pages host serves the extensionless file as a download.
+- Linked to the index license on GitHub so readers could view it in the browser.
+
+Source commit for 1.7.1 and 1.7.2 · [2ed5437](https://github.com/ryanmusante/ryanmusante.github.io/commit/2ed5437f5e3a2342b04cf2e3125cf4a3d6687a76). The README advanced directly from 1.7.0 to 1.7.2.
 
 ## 1.7.0 - 2026-12-07
 
@@ -69,7 +83,7 @@ Source commit · [ccdead3](https://github.com/ryanmusante/ryanmusante.github.io/
 
 ### Changed in 1.6.0
 
-- Specified dark colors for screen and a light background for print. The commit changed only the README version and the release notes.
+- The release notes specified dark colors for screen and a light background for print. This commit changed only the README version and the notes.
 
 Source commit · [b18bd28](https://github.com/ryanmusante/ryanmusante.github.io/commit/b18bd286d929771c34ed5ade919e8cc72c3c47e1)
 
@@ -113,7 +127,7 @@ Source commit for 1.5.0 through 1.5.2 · [d4afc6e](https://github.com/ryanmusant
 - Distinguished the shared RetroArch v5.8 configuration from the setup guide’s documentation edition and the per-core package revision. Identified the 14 configuration files as seven override and core-option pairs.
 - Corrected the Vox Populi entry to describe the illustrated PDF, edition comparison, required DLC folders, and alternate Steam instructions.
 - Specified the post-boot report’s JSONL inputs and the scope of its attachment option. Clarified log output, release pins, and document verification in the engineering conventions.
-- Kept the changelog’s own Markdown heading and browser title. Preserved the historical `#systems-field-notes` and `#platform-guides` destinations in the index.
+- Kept the changelog’s Markdown heading. The notes also specified a separate browser title. Preserved the historical `#systems-field-notes` and `#platform-guides` destinations in the index.
 
 ## 1.4.0 - 2026-12-05
 
