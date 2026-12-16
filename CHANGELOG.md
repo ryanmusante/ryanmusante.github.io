@@ -1,8 +1,34 @@
-# Changes for ryanmusante.github.io
+# Project changelog
 
-[Return to the project index](README.md)
+<a id="changes-for-ryanmusantegithubio"></a>[Return to the project index](README.md)
 
-Releases appear newest first, using Pacific dates. Version 1.4.0 assigned numbers to the earlier revisions using their commit dates. One commit contains the entries for 1.5.0 through 1.5.2. Another contains 1.7.1 and 1.7.2.
+Releases appear newest first, using Pacific dates. Version 1.4.0 assigned numbers to earlier revisions using their commit dates. Versions 1.5.0 through 1.5.2 shared one commit. Versions 1.7.1 and 1.7.2 shared another.
+
+**Earlier releases** [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
+
+## 1.8.5 - 2026-12-15
+
+### Fixed in 1.8.5
+
+- Clarified where RetroArch loads per-core files. Added the global profile’s sync and playlist limits.
+- Added a backup warning for custom boot entries and explained what the silent verifier checks. Clarified the KVM recovery steps and the Keychron installer’s `jq` requirement.
+- Made heading links visible on touchscreens and kept navigation cells distinct in forced colors.
+
+## 1.8.4 - 2026-12-15
+
+### Fixed in 1.8.4
+
+- Kept heading links and keyboard focus outlines inside the page when readers enlarge the text.
+- Adjusted navigation and project columns to fit the available width at the chosen text size. Section numbers stay together.
+
+## 1.8.3 - 2026-12-15
+
+### Changed in 1.8.3
+
+- Placed all six source files in the repository root. Jekyll reads `head_custom.html` from that directory and loads `project.css` after the theme’s light print stylesheet.
+- Grouped workstation tools by task, separated project names from instructions and aligned the section links with the reading order. Preserved existing bookmarks.
+- Reviewed all 24 project repositories. Updated the tuning audit to 7.310.0 revision 2 and expanded the warning about incomplete boot files. Added the GTRPR09 firmware comparison and linked the 22-design Wi-Fi report.
+- Clarified joystick detection, Crostini recovery and Kenwood version checks. Linked the 40-page Print Plan guide and its expanded index.
 
 ## 1.8.2 - 2026-12-12
 
@@ -14,6 +40,8 @@ Releases appear newest first, using Pacific dates. Version 1.4.0 assigned number
 - Clarified log privacy, device access, Bluetooth playback, firmware applicability and the difference between a requested stream and its measured output.
 - Moved the shared stylesheets into the page head. Adjusted the navigation, keyboard focus, list markers and print layout while retaining the existing section bookmarks.
 - Linked the missing index commits and identified the releases that shared an upload.
+
+The [1.8.2 upload](https://github.com/ryanmusante/ryanmusante.github.io/commit/15085a9083a7a4de7551269e3b8e49e981411633) contained the revised Markdown and configuration but omitted the head fragment and custom stylesheet. Version 1.8.3 restores both.
 
 ## 1.8.1 - 2026-12-07
 
