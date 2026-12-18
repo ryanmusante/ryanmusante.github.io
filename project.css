@@ -140,8 +140,15 @@ main :is(p, li) code {
   .main-content nav a:focus-visible { outline-offset: -3px; }
 
   /* Section headings and unobstructed permalink targets. */
-  .main-content :is(h1, h2, h3) { padding-inline-end: 1.875rem; }
-  .main-content .anchor-heading { left: auto; right: 0; min-height: 24px; }
+  .main-content :is(h1, h2, h3) {
+    min-height: 24px;
+    padding-inline-end: max(1.875rem, 30px);
+  }
+  .main-content .anchor-heading {
+    inset: 0 0 auto auto;
+    min-width: 24px;
+    min-height: 24px;
+  }
   .main-content .anchor-heading svg { color: currentColor; }
   .main-content h2 {
     margin: 2.65rem 0 1rem;
@@ -247,8 +254,8 @@ main :is(p, li) code {
 }
 @container project (width < 16rem) {
   .main-content-wrap { padding-inline: 4vw; }
-  .main-content :is(h1, h2, h3) { padding-inline-end: 1.125rem; }
-  .main-content .anchor-heading { width: 0.9rem; min-width: 24px; }
+  .main-content :is(h1, h2, h3) { padding-inline-end: max(1.125rem, 30px); }
+  .main-content .anchor-heading { width: 0.9rem; }
   .main-content h1:first-of-type { font-size: 1.22rem !important; text-wrap: pretty; }
   main:has(> nav) h2:not(#version-and-file-checks) { padding-inline-start: 0; }
   main:has(> nav) h2:not(#version-and-file-checks)::before {
@@ -267,9 +274,9 @@ main :is(p, li) code {
   main > ul > li > p:not(:first-child) { grid-column: 2; }
 }
 @container project (min-width: 50rem) {
-  .main-content-wrap { padding-inline: clamp(2rem, 4vw, 2.65rem); }
+  .main-content-wrap { padding-inline: max(36px, clamp(2.25rem, 4vw, 2.65rem)); }
   .main-content :is(h1, h2, h3) { padding-inline-end: 0; }
-  .main-content .anchor-heading { right: auto; left: -1.625rem; }
+  .main-content .anchor-heading { right: auto; left: min(-1.875rem, -30px); }
 }
 @media screen and (min-width: 50rem) {
   main + hr:has(+ footer > .d-md-none:only-child) { display: none; }
@@ -280,7 +287,7 @@ main :is(p, li) code {
 }
 @media screen and (forced-colors: active) {
   .main-content .anchor-heading svg { color: LinkText; }
-  .main-content nav a[href] { outline: 1px solid CanvasText; }
+  .main-content nav a[href] { outline: 1px solid CanvasText; outline-offset: -1px; }
   .main-content nav a[href]:focus-visible { outline: 3px solid Highlight; outline-offset: -3px; }
   main > ul > li > p:first-child a[href] { text-decoration: underline; }
 }
@@ -289,6 +296,7 @@ main :is(p, li) code {
 }
 
 @media print {
+  @page { margin: 16mm; }
   main, .main-content-wrap { padding: 0; font-size: 10.5pt; line-height: 1.35; }
   main { color: #1b1d21; }
   .main-content :is(h1, h2, h3) {
@@ -308,7 +316,7 @@ main :is(p, li) code {
   #project-changelog ~ h2 + h3 { margin-top: 0.32em; }
   #project-changelog ~ ul { margin-block: 0.4em; }
   #project-changelog ~ p { margin-block: 0.7em; }
-  main > ul > li > p:first-child::after { content: "  "; white-space: pre; }
+  main > ul > li > p + p::before { content: "  "; white-space: pre; }
   main > p:last-child, main > ul + p, main > p:has(> a[href*="/commit/"]) {
     break-before: avoid;
     break-inside: avoid;

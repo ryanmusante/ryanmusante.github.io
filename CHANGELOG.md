@@ -2,9 +2,20 @@
 
 <a id="changes-for-ryanmusantegithubio"></a>[Return to the project index](README.md)
 
-Releases appear newest first, using Pacific dates. Version 1.4.0 assigned numbers to earlier revisions using their commit dates. Versions 1.5.0 through 1.5.2 shared one commit. Versions 1.7.1 and 1.7.2 shared another.
+Releases appear newest first, using Pacific dates. Version 1.4.0 assigned numbers to earlier revisions using their commit dates. Three groups of releases each share a commit — 1.5.0–1.5.2, 1.7.1–1.7.2 and 1.8.3–1.8.5.
 
-**Earlier releases** [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
+**Earlier releases** [1.8.x](#185---2026-12-15) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
+
+## 1.8.6 - 2026-12-17
+
+### Fixed in 1.8.6
+
+- Checked all 24 project repositories. Kept project titles linked to the live repositories and added a link to a reviewed revision for every project.
+- Updated the index to reflect version 7.311.0 of the standalone installer and verifier and version 7.41.0 of the report builder. Distinguished the full audit from the silent probe. Retained the separate versions used by the ISO kit, KVM guide, dashboard and tuning audit.
+- Updated the BIOS, keyboard and Kenwood references. Corrected the router audit’s SSH prerequisites and removed the suggestion to test TRIM. Clarified the difference between shared and per-core RetroArch options.
+- Replaced outdated worksheet directions with the worked examples in the Wi-Fi, Steam Link, reading and print guides. Updated the two strategy game entries and the coverage of published checksums.
+- Reserved space for heading links and keyboard focus at small text sizes and narrow widths. Kept navigation outlines inside their cells in forced colors and separated adjacent paragraphs in print.
+- Linked the shared December 15 source commit and corrected the account of the December 12 upload.
 
 ## 1.8.5 - 2026-12-15
 
@@ -30,6 +41,8 @@ Releases appear newest first, using Pacific dates. Version 1.4.0 assigned number
 - Reviewed all 24 project repositories. Updated the tuning audit to 7.310.0 revision 2 and expanded the warning about incomplete boot files. Added the GTRPR09 firmware comparison and linked the 22-design Wi-Fi report.
 - Clarified joystick detection, Crostini recovery and Kenwood version checks. Linked the 40-page Print Plan guide and its expanded index.
 
+Source commit for 1.8.3 through 1.8.5 · [9cbce88](https://github.com/ryanmusante/ryanmusante.github.io/commit/9cbce888a14286d207cf81ea3e1ed68d5cd543f7). The README advanced directly from 1.8.2 to 1.8.5.
+
 ## 1.8.2 - 2026-12-12
 
 ### Fixed in 1.8.2
@@ -38,10 +51,10 @@ Releases appear newest first, using Pacific dates. Version 1.4.0 assigned number
 - Corrected the ISO rebuild instructions. Both replacement modes preserve the old tree. The force option skips host verification and relaxes source checks while still requiring agreement between the scripts.
 - Updated the RetroArch setup guide to edition 5 and Reading & Collecting to revision 17. Linked the matching keyboard guide and corrected the reading paths, indexes and worksheet page.
 - Clarified log privacy, device access, Bluetooth playback, firmware applicability and the difference between a requested stream and its measured output.
-- Moved the shared stylesheets into the page head. Adjusted the navigation, keyboard focus, list markers and print layout while retaining the existing section bookmarks.
+- Removed the stylesheet links from both Markdown files and retained the existing section bookmarks. The planned focus and print changes depended on two files missing from this upload.
 - Linked the missing index commits and identified the releases that shared an upload.
 
-The [1.8.2 upload](https://github.com/ryanmusante/ryanmusante.github.io/commit/15085a9083a7a4de7551269e3b8e49e981411633) contained the revised Markdown and configuration but omitted the head fragment and custom stylesheet. Version 1.8.3 restores both.
+The [1.8.2 upload](https://github.com/ryanmusante/ryanmusante.github.io/commit/15085a9083a7a4de7551269e3b8e49e981411633) changed only the README, changelog and Pages configuration. The December 15 upload supplied the head fragment and custom stylesheet.
 
 ## 1.8.1 - 2026-12-07
 
@@ -234,3 +247,5 @@ Source commit · [eaafc15](https://github.com/ryanmusante/ryanmusante.github.io/
 - **2026-11-03.** Reduced the placeholder README heading to a single `#`. [4c791f7](https://github.com/ryanmusante/ryanmusante.github.io/commit/4c791f73e70732c0287e10903ef4af2d869015d5)
 - **2026-10-08.** Removed TTB Label Verify, including `ttb_verify.py`, `index.html`, and `sample_labels/`. Replaced the README with a one-line placeholder. [86db75a](https://github.com/ryanmusante/ryanmusante.github.io/commit/86db75a12276c2f0c580b786a5cf6c53683bb55c) · [c386e1f](https://github.com/ryanmusante/ryanmusante.github.io/commit/c386e1fcab643760af30272a8a5b2d4aa5d58e37) · [5e2f59c](https://github.com/ryanmusante/ryanmusante.github.io/commit/5e2f59c8c1956252ccebaf76e72793e40928c8b6) · [41a515f](https://github.com/ryanmusante/ryanmusante.github.io/commit/41a515fac56e5d43e93cb94a4397f99b9495c3df)
 - **2026-06-09.** Published TTB Label Verify 3.2.0, an offline command-line label checker with sample labels and a changelog in its README. The browser demo loaded Pyodide from jsDelivr. [485aa9b](https://github.com/ryanmusante/ryanmusante.github.io/commit/485aa9b0b4c80eb466170fee3add724b779156de)
+
+[Back to top](#project-changelog) · [Return to the project index](README.md)

@@ -1,8 +1,8 @@
 # Ryan Musante · Systems Engineering
 
-**Version 1.8.5** <span>·</span> 2026-12-15 <span>·</span> [Changelog](CHANGELOG.md)
+**Version 1.8.6** <span>·</span> 2026-12-17 <span>·</span> [Changelog](CHANGELOG.md)
 
-<a id="systems-field-notes"></a><a id="start-here"></a>Browse 24 projects by task. Each project title opens its GitHub repository. [Check versions and downloads](#version-and-file-checks) before installing or updating software.
+<a id="systems-field-notes"></a><a id="start-here"></a>Browse 24 projects by task. Each title opens the current repository. Each description links to the revision reviewed for this index. [Check versions and downloads](#version-and-file-checks) before installing.
 
 <nav aria-label="Project index sections" markdown="1">
 
@@ -17,21 +17,21 @@
 
 ## CachyOS on the GTR9 Pro
 
-The reference system is a Beelink GTR9 Pro with an AMD Ryzen AI Max+ 395 and Radeon 8060S graphics. The standalone installer and verifier use profile **7.310.0**. Run both fish scripts as your normal user with sudo access.
+The reference system is a Beelink GTR9 Pro with an AMD Ryzen AI Max+ 395 and Radeon 8060S graphics. The standalone installer and verifier share profile **7.311.0**. Run both fish scripts as your normal user. Cache sudo credentials with `sudo -v` before each run.
 
 - **[ry-install]**
 
-  Check the [boot and root filesystem requirements](https://github.com/ryanmusante/ry-install#requirements). Before installation or a kernel upgrade, back up custom and other operating systems’ boot entries outside `/boot/loader/entries/`. With this profile, [boot entry regeneration][sdboot-regeneration] can remove those files. The installer checks for a Ryzen AI Max CPU by default, upgrades the system, changes packages, updates `fstab` and systemd units, and rebuilds boot files.
+  Check the [boot and root filesystem requirements][install-requirements]. Before running the installer, upgrading a kernel or [regenerating boot entries][sdboot-regeneration], back up custom entries and those for other operating systems outside `/boot/loader/entries/`. Regeneration can delete them. The unattended installer checks for a Ryzen AI Max CPU by default, upgrades the system, adds and removes packages, rewrites `fstab`, changes systemd units and rebuilds boot files.
 
-  **Stop before rebooting** on exit `4` or a `DO NOT REBOOT` warning. Also stop if a boot file failed to write, a restore is uncertain or an intended boot entry is missing. A failed boot-file readback in single-file mode can return `1`.
+  **Do not reboot** after exit `4`, a `DO NOT REBOOT` warning, a failed boot-file write or an uncertain restore. A single-file readback failure can return `1` before the rebuild. Resolve any failure, confirm all expected entries exist and check that the CachyOS entry points to the correct root device.
 
 - **[ry-verify]**
 
-  After a successful install and reboot, use `--verify` for the full report. Review warnings even on exit `0`. The silent `--check` probe covers managed files, the running kernel’s parameters, unit states and the firewall input policy. Check the boot entries on disk separately. Run `sudo -v` first. After the probe, read fish’s `$status` immediately. For this probe, `0` means no drift detected, `10` means drift and `3` means no verdict.
+  After rebooting, run [the full audit][verify-checks] with `--verify`. It checks boot entries on disk, packages and `fstab` options. Review warnings even on exit `0`. The silent `--check` covers managed files, live kernel parameters, unit states and the firewall input policy. Read fish’s `$status` immediately after the probe. For `--check`, `0` means no drift detected, `10` means drift and `3` means no verdict.
 
 - **[Post-boot log analysis][gtr9-postboot-log-analysis]**
 
-  Decline the bug report tool’s upload prompt. Build the PDF locally from the CachyOS report and the JSONL log from `--verify`. The builder rejects `--check` logs. Add an installer log with `--install PATH` or export findings with `--json PATH`. The PDF embeds unmasked inputs by default. Use `--no-attach` and review the report before sharing.
+  Decline the CachyOS bug report tool’s upload prompt. [Builder 7.41.0][report-usage] needs the local report and a JSONL log from the verifier’s `--verify` mode. It rejects `--check` logs. Use `--install PATH` to add an installer log and `--json PATH` to export findings. The PDF embeds unmasked inputs by default. Use `--no-attach` and review the PDF and any JSON before sharing.
 
 - **[ry-dashboard]**
 
@@ -41,51 +41,51 @@ The reference system is a Beelink GTR9 Pro with an AMD Ryzen AI Max+ 395 and Rad
 
 - **[GTR9 Pro UEFI reference][gtr9-pro-bios-reference]**
 
-  Match your board, Ethernet controller and firmware first. [Version 1.11.1][bios-guide] covers GTRPRPI1001C on the v2.2 board with RTL8127 Ethernet and compares GTRPR07 and GTRPR09. The catalog includes hidden controls and read-only fields. Check the machine for saved values.
+  [Reference 1.11.3][bios-guide] lists 918 settings from GTRPRPI1001C on the v2.2 board with RTL8127 Ethernet. It includes hidden and read-only fields. Check saved values on your machine. Pages 78 and 97 compare GTRPR07 and GTRPR09. Ask Beelink to confirm the upgrade path from GTRPRPI1001C before flashing either image.
 
 - **[CachyOS tuning audit][cachyos-tuning-audit]**
 
-  [Profile 7.310.0, revision 2][tuning-r2] covers boot entry checks, recovery limits and 26 proposed changes for gaming workloads. Review your boot entries before the next kernel upgrade. Measure frame times on your system before and after each change.
+  [Profile 7.310.0, revision 2][tuning-r2] covers boot entry checks, recovery limits and 26 proposed changes for gaming workloads. Its findings apply to the script revisions cited in the audit. Review boot entries before a kernel upgrade and measure frame times before and after each change.
 
 - **[CachyOS ISO kit][cachyos-gtr9-iso]**
 
-  Prepare a build tree on a configured GTR9 Pro using the [pinned 7.309.0 scripts][iso-sources]. The `fish setup.fish --dry-run` preview skips full host verification. Choose `--replace` for a checked rebuild. Both replacement modes retain the old tree. The `--force` option skips the host verifier and accepts unpinned sources, but the installer and verifier must still match in version and extracted declarations. Calamares needs internet access to download packages and installs both scripts on the target.
+  Prepare the build tree on a configured GTR9 Pro with the [pinned 7.309.0 scripts][iso-sources]. The `fish setup.fish --dry-run` preview skips full host verification. For a checked rebuild, use `--replace`. Both replacement modes retain the old tree. With `--force`, setup skips the host verifier and accepts unpinned sources, but both scripts must still agree on version and extracted declarations. Calamares needs internet access to download packages and installs both scripts on the target.
 
 - **[CachyOS KVM configuration][cachyos-kvm-configuration]**
 
-  The [7.2.0 PDF][kvm-guide-720] and [fish companion][kvm-fish-720] cover 74 numbered steps and separate recovery helpers. Stage the companion and both pinned 7.309.0 checkouts in the guest before removing its temporary network adapter. Verify isolation, shut down and back up the disk, domain XML, writable UEFI variables and firmware digest record. Test a separately named restore.
+  The [7.2.0 PDF][kvm-guide-720] and [fish companion][kvm-fish-720] cover 74 numbered steps. Stage the companion and both pinned 7.309.0 checkouts in the guest before removing its temporary network adapter. Verify isolation and shut down the guest. On the host, load the recovery helpers and back up the disk, domain XML, writable UEFI variables and firmware digest record. Test a separately named restore.
 
 - **[Strix Halo local LLM guide][strix-halo-guide]**
 
-  This July 29, 2026 snapshot covers Ollama, llama.cpp, GPU backends and benchmarks on Ubuntu 24.04 with the Ryzen AI Max+ 395 and Radeon 8060S. See the [upstream guide](https://github.com/hogeheer499-commits/strix-halo-guide) for later changes.
+  The [July 29, 2026 snapshot][strix-snapshot] covers Ollama, llama.cpp, GPU backends and benchmarks on Ubuntu 24.04 with the Ryzen AI Max+ 395 and Radeon 8060S. See the [upstream guide](https://github.com/hogeheer499-commits/strix-halo-guide) for later changes.
 
 ## Network
 
 - **[RT-BE92U SSH audit][rt-be92u-ssh-audit]**
 
-  Review WAN exposure, firmware, DNS over TLS and file sharing on stock Asuswrt. The guide gives commands, pass criteria and fixes for 20 checks, plus four baseline observations. Back up the USB SSD before testing TRIM.
+  The [stock Asuswrt runbook][router-guide] covers 20 graded checks and four baseline observations. Start with C-01 in the local web interface. Stop on unexplained changes. SSH is optional. Use it only if C-01 and C-02 pass and key access already works over the LAN alone. For a USB SSD, check documented discard support. **Do not run TRIM or force UNMAP during the audit.** Local checks cannot rule out compromise.
 
 - **[RT-BE92U Wi-Fi expansion][rt-be92u-wifi-expansion-report]**
 
-  [Report 1.12.1][wifi-guide] compares 22 network designs. Start on page 5 for Ethernet, MoCA over coax and wireless backhaul. Compare options on page 7, then record field measurements on page 20.
+  [Report 1.12.1][wifi-guide] compares 22 designs. Page 5 covers Ethernet, MoCA over coax and wireless backhaul. Compare options on page 7, run the field tests on pages 10–12 and see how to interpret the results in the worked example on page 20.
 
 ## Input and audio
 
 - **[Mechanical keyboards][mechanical-keyboards-and-accessories]**
 
-  Compare 180 accessories, 32 assembled keyboards and three KBDfans builds for US buyers. Pages 89–95 of [revision 55][keyboard-55] cover Mecha 65 connection modes, lighting, key testing and switch inspection.
+  Compare 180 accessories, 32 assembled keyboards and three configurable builds for US buyers. Pages 89–95 of [revision 56][keyboard-guide] cover the Dry Studio Mecha 65, from connection modes and lighting to switch inspection and a ten-tap key test.
 
 - **[Keychron and Lemokey Launcher][keychron-udev]**
 
-  Installation requires `jq` and systemd-udev 258 or later. The rule grants the active user on the local seat read and write access to matching USB HID interfaces and DFU bootloaders. Use `--check` to inspect the rule and `--verify` in the active desktop session to test each device mode separately. The guide covers Chrome, Edge and Opera.
+  [Installation][launcher-requirements] requires `jq` and systemd-udev 258 or later. The rule grants the active local user read and write access to matching USB HID interfaces and DFU bootloaders. Use `--check` to inspect the rule. Run `--verify` in the active desktop session to test normal and DFU modes separately. The guide covers Chrome, Edge and Opera.
 
 - **[Proton joystick check][joystick-ignore-check]**
 
-  This read-only Python tool flags possible keyboard and mouse interfaces among joystick devices. It checks Steam launch options and Steam Input settings. Use `--proton-log` to distinguish ignored devices, creation attempts and controllers created in Wine. Confirm actual input in the game.
+  This read-only Python tool flags possible keyboard and mouse interfaces among joystick devices. It checks Steam launch options and Steam Input settings. Use `--proton-log` to read the [runtime trace][joystick-trace]. Distinguish ignored devices and creation attempts from controllers Wine actually created. Confirm input in the game.
 
 - **[Yamaha SR-C20A reconnection][reconnect-soundbar]**
 
-  Pair and trust the soundbar. If its address differs, set `RECONNECT_SOUNDBAR_MAC` in a systemd user service drop-in. The fish script checks Bluetooth and a configured A2DP transport, which can be idle. With lingering enabled the service can start before desktop audio. Check `wpctl status` and play a track.
+  Pair and trust the soundbar. If its address differs, set `RECONNECT_SOUNDBAR_MAC` in a systemd user service drop-in. The fish script checks the Bluetooth connection and a configured A2DP transport, which can be idle. With lingering enabled, the service can start before desktop audio. [Check playback][soundbar-test] with `wpctl status` and a test track.
 
 ## Games and other devices
 
@@ -93,80 +93,87 @@ The reference system is a Beelink GTR9 Pro with an AMD Ryzen AI Max+ 395 and Rad
 
 - **[RetroArch setup][retroarch-appletv4k]**
 
-  The global v5.8 `retroarch.cfg` targets a third-generation Apple TV 4K running tvOS 27. [Edition 5][retroarch-edition-5] covers BIOS files, controllers, shaders and recovery. Back up saves, states, Favorites and History off-device over WebDAV first. This profile disables cloud sync and limits each list to ten entries. tvOS can reclaim cached files.
+  [Edition 5][retroarch-edition-5] covers controllers, BIOS files, shaders and recovery on Apple TV 4K (3rd generation) with tvOS 27. The optional v5.8 `retroarch.cfg` disables cloud sync and limits Favorites and History to ten entries each. tvOS can reclaim cached files. Back up settings, saves, states and both lists off the TV first. Use WebDAV only on a trusted LAN.
 
 - **[RetroArch per-core profiles][retroarch-configs]**
 
-  Revision 6 supplies seven pairs of overrides (`.cfg`) and core options (`.opt`). Keep the global `retroarch.cfg` separate. Back up existing files, then [install each pair][core-install] in its matching `<Config>/<core>/` folder on the Apple TV. Merge only the settings you want. Keep any populated FinalBurn Neo `.opt` file because the supplied one contains only comments.
+  The [v5.8 guide][core-guide] covers seven cores. Back up existing files. If replacing the global profile, turn off **Save Configuration on Quit** before uploading it. Fully relaunch RetroArch before saving or [testing Mesen][core-install]. Merge settings in `<Config>/<core>/`. Copy only the `.cfg` when keeping shared options. For per-core options, add the matching `.opt` only if it contains settings. Always skip the comment-only `FinalBurn Neo.opt`.
 
 - <a id="steam-link-on-apple-tv-4k"></a>**[Steam Link streaming][pc-to-tv-game-streaming-1440p]**
 
-  Request 2560 × 1440 SDR at 60 fps with a 40 Mbit/s cap from a CachyOS PC through an RT-BE92U. Record the stream dimensions and client frame rate when reported. “Capture” describes the host. Check the Apple TV’s 4K SDR, 60 Hz HDMI output separately on a compatible Sony BRAVIA. The guide includes codec comparisons and a session worksheet.
+  [Revision R22][stream-guide] starts with a 2560 × 1440 SDR request at 60 fps and a 40 Mbit/s cap from a CachyOS PC through an RT-BE92U. Record the received dimensions and client frame rate when available. “Capture” describes the host. Check the Apple TV’s 4K SDR, 60 Hz HDMI output separately on the Sony BRAVIA. Page 20 compares trials at 40 and 35 Mbit/s.
 
 ### <a id="platform-guides"></a><a id="civilization-v-on-cachyos"></a>Strategy games on CachyOS
 
 - **[Civilization V with Vox Populi][vox-populi-linux-guide]**
 
-  Set up Vox Populi 5.5.1 with the Windows game under Proton. Check the ten required DLC folders, installer and profile paths, then save and reload a game. The guide covers alternate Steam setups, add-ons, multiplayer packs and campaign recovery.
+  Set up [Vox Populi 5.5.1][vox-guide] with the Windows game under Proton. Back up the profile and check the ten DLC folders. Finish 5.4.x campaigns on their original setup. Start a new game for the 5.5 series, then save, quit, reload and advance one turn. The guide also covers alternate Steam setups, add-ons and multiplayer packs.
 
 - <a id="zero-hour-reforged-on-cachyos"></a>**[Zero Hour Reforged][zero-hour-reforged-linux-guide]**
 
-  The native x86-64 guide covers KDE Plasma, Vulkan, configuration, LAN and online play, and profile backups. It requires licensed *Generals* and *Zero Hour* data. Steam’s *Zero Hour* normally includes the base archives in `ZH_Generals`.
+  [Revision 58][zero-guide] covers native x86-64 play with KDE Plasma and Vulkan. Back up your profile and use licensed *Generals* and *Zero Hour* data. Steam’s *Zero Hour* normally includes the base archives in `ZH_Generals`. Page 20 compares Linux downloads with source builds. Pages 3–7 illustrate v4.5.2. For a v5.1.0 build, follow page 3 and the page 16 section of the PDF attachment `Commands.txt`.
 
 ### Other devices
 
 - **[Crostini on the Lenovo Duet 5][ry-crostini]**
 
-  Back up Linux before configuring an existing ARM64 Debian 12 or 13 container on ChromeOS. The Bash installer checks the script version, Debian release and resource settings before resuming a tagged checkpoint. Use `--verify` to check the setup without installing packages.
+  Back up Linux outside the container before configuring ARM64 Debian 12 or 13 on ChromeOS. The Bash installer checks the script version, Debian release and resource settings before resuming a tagged checkpoint. After setup, restart Linux and use [`--verify`][crostini-verify] to check the new session without installing packages.
 
 - **[Kenwood DDX57 firmware][kenwood-ddx57-firmware-update-guide]**
 
-  [Guide 1.2.1][kenwood-guide] covers only the DDX5707S and DDX57S. Compare both full version strings, APP and MCU, with the table on page 2. Check for an exact MCU match in row A before considering row B. Pages 4–6 cover USB preparation on Linux, macOS and Windows. Verify both results on page 8.
+  [Guide 1.2.2][kenwood-guide] covers only the DDX5707S and DDX57S. After any update attempt, go to page 8 first for results and recovery. Before a new update, compare both full version strings on page 2. Check APP eligibility, then look for an exact MCU match in row A before considering row B. Stop if the pair is unclear. Pages 3–6 cover the download and USB preparation. Read the safety and update steps on page 7 before connecting the drive.
 
 ## Reading and collecting
 
 - **[Horror and Rome in Comics][reading-collecting-horror-rome-comics]**
 
-  In [Reading & Collecting, revision 17][reading-17], start on page 5 for horror or page 77 for Rome. Find titles and creators on pages 108–113. Print page 115 to compare a hardcover with a seller’s listing. The guide distinguishes asking prices from completed sales.
+  In [Reading & Collecting, revision 17][reading-17], start on page 5 for horror or page 77 for Rome. Find titles on pages 108–110 and creators on pages 111–113. Page 115 compares two booksellers’ asking prices with a completed auction sale and explains how condition, signatures and fees affect the comparison.
 
 - **[Print Plan & Collector’s Guide][print-plan-and-collectors-guide]**
 
-  Compare one-copy quotes for a 120-page US Letter interior. Page 5 of the [40-page guide][print-guide] has a 26-field worksheet for Lulu, Mixam and Printivity. The catalog covers 66 horror-comic campaign and resale records. Find titles and sources on pages 29–40.
+  Compare printing costs for one US Letter book with 120 interior pages. Page 5 of the [40-page guide][print-guide] uses three hypothetical quotes to show how shipping and delivery dates affect the choice. Find the 66 horror-comic campaign and resale records through the title and source index on pages 29–40.
 
 ## <a id="engineering-conventions"></a>Version and file checks
 
-- **Match the release.** Repository contents can change after the date above. Use the exact script revisions specified by the ISO kit or KVM guide. Check each project’s license and third-party notices.
-- **Verify the download.** Compare the SHA-256 digest with the published value for that filename and edition. The BIOS, router audit, Wi-Fi, keyboard, Steam Link, Vox Populi, Zero Hour, Kenwood and Reading & Collecting projects publish PDF digests. The RetroArch setup guide provides a digest for `retroarch.cfg`.
-- **Reproduce a report.** The post-boot project lists the input files, filenames, fonts, library versions and zlib build needed to reproduce its PDF.
+- **Match the release.** Use the exact installer and verifier revisions specified by the ISO kit or KVM guide. Check each project’s license and third-party notices.
+- **Verify the download.** Compare its SHA-256 digest with the value in the README at the same commit. Twelve of the 13 linked PDFs have published checksums. KVM is the exception. The RetroArch projects also list checksums for the global profile and all 14 per-core files.
+- **Reproduce a report.** The post-boot project lists the inputs, filenames, fonts, library versions and zlib build needed to reproduce its PDF.
 
 [Back to top](#ryan-musante--systems-engineering) · [Website](https://ryanmusante.github.io/) · [GitHub profile](https://github.com/ryanmusante) · [All repositories](https://github.com/ryanmusante?tab=repositories) · [Index source](https://github.com/ryanmusante/ryanmusante.github.io) · [MIT license](https://github.com/ryanmusante/ryanmusante.github.io/blob/main/LICENSE)
 
-[bios-guide]: https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/427d10061d1fd48dfbab573d04f07697d919a900/GTR9Pro_BIOS_Settings.pdf
+[bios-guide]: https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/a5ca3248d90cd3f332f8d6f4646748b1559bb2de/GTR9Pro_BIOS_Settings.pdf
 [cachyos-gtr9-iso]: https://github.com/ryanmusante/cachyos-gtr9-iso
 [cachyos-kvm-configuration]: https://github.com/ryanmusante/cachyos-kvm-configuration
 [cachyos-tuning-audit]: https://github.com/ryanmusante/cachyos-tuning-audit
-[core-install]: https://github.com/ryanmusante/retroarch-configs/blob/fe7435986755a6187afca264f6d896368aa5f636/README.md#install-one-profile
+[core-guide]: https://github.com/ryanmusante/retroarch-configs/blob/1410112f8a024baca1fe51a291c0d521c0609d6e/retroarch-configs-v5.8.pdf
+[core-install]: https://github.com/ryanmusante/retroarch-configs/blob/1410112f8a024baca1fe51a291c0d521c0609d6e/README.md#install-one-profile
+[crostini-verify]: https://github.com/ryanmusante/ry-crostini/blob/8d1c632441f5265a05e7b3b21d98101cd3951be4/README.md#verification
 [dashboard-baseline]: https://github.com/ryanmusante/ry-dashboard/blob/44ae2877a47c566f6bd6ad6475624c4653a8a857/README.md#profile-baseline
 [gtr9-postboot-log-analysis]: https://github.com/ryanmusante/gtr9-postboot-log-analysis
 [gtr9-pro-bios-reference]: https://github.com/ryanmusante/gtr9-pro-bios-reference
+[install-requirements]: https://github.com/ryanmusante/ry-install/blob/484f3d16459c77a0d9546f2469a4f93037932c33/README.md#requirements
 [iso-sources]: https://github.com/ryanmusante/cachyos-gtr9-iso/blob/eccccd3431fbf21c6215a27e6871047388908af8/README.md#source-revisions
 [joystick-ignore-check]: https://github.com/ryanmusante/joystick-ignore-check
+[joystick-trace]: https://github.com/ryanmusante/joystick-ignore-check/blob/b8e2f7315bd465c522975e40b8a567e260a58523/README.md#runtime-trace
 [kenwood-ddx57-firmware-update-guide]: https://github.com/ryanmusante/kenwood-ddx57-firmware-update-guide
-[kenwood-guide]: https://github.com/ryanmusante/kenwood-ddx57-firmware-update-guide/blob/66b6b20c37bce1fc7641991f76b362e8b16b2aa7/ddx57-firmware-update-guide.pdf
-[keyboard-55]: https://github.com/ryanmusante/mechanical-keyboards-and-accessories/blob/abb9b2fcb97b493437fe148efb9bcc1c2bf03751/Mechanical_Keyboards_and_Field_Guide.pdf
+[kenwood-guide]: https://github.com/ryanmusante/kenwood-ddx57-firmware-update-guide/blob/b0f0bc5056516842726184814d51bf7e1bedde8a/ddx57-firmware-update-guide.pdf
+[keyboard-guide]: https://github.com/ryanmusante/mechanical-keyboards-and-accessories/blob/75b337c6d1ba8e624cdb8ca1da7e65207e47a482/Mechanical_Keyboards_and_Field_Guide.pdf
 [keychron-udev]: https://github.com/ryanmusante/keychron-udev
 [kvm-fish-720]: https://github.com/ryanmusante/cachyos-kvm-configuration/blob/cbcd483a17ded5c849421f17fb9e20748d7f4552/cachyos-kvm-configuration.fish
 [kvm-guide-720]: https://github.com/ryanmusante/cachyos-kvm-configuration/blob/cbcd483a17ded5c849421f17fb9e20748d7f4552/cachyos-kvm-configuration.pdf
+[launcher-requirements]: https://github.com/ryanmusante/keychron-udev/blob/6267cb707ae28d9fe78ffc881c4d3b38ece0c22f/README.md#commands-and-requirements
 [mechanical-keyboards-and-accessories]: https://github.com/ryanmusante/mechanical-keyboards-and-accessories
 [pc-to-tv-game-streaming-1440p]: https://github.com/ryanmusante/pc-to-tv-game-streaming-1440p
-[print-guide]: https://github.com/ryanmusante/print-plan-and-collectors-guide/blob/d5e54bcf730dc0a9531756d6439b82779c403979/Print_Plan_and_Collectors_Guide.pdf
+[print-guide]: https://github.com/ryanmusante/print-plan-and-collectors-guide/blob/213652418179338263d59e1011435175ab6ab170/Print_Plan_and_Collectors_Guide.pdf
 [print-plan-and-collectors-guide]: https://github.com/ryanmusante/print-plan-and-collectors-guide
-[reading-17]: https://github.com/ryanmusante/reading-collecting-horror-rome-comics/blob/ea29d89ad99ec11995ab02f3e05091e758d6fcc4/Reading_and_Collecting_Horror_and_Rome_Rev17.pdf
+[reading-17]: https://github.com/ryanmusante/reading-collecting-horror-rome-comics/blob/030525d2831689afe0a3f8551760cf707cd0c908/Reading_and_Collecting_Horror_and_Rome_Rev17.pdf
 [reading-collecting-horror-rome-comics]: https://github.com/ryanmusante/reading-collecting-horror-rome-comics
 [reconnect-soundbar]: https://github.com/ryanmusante/reconnect-soundbar
+[report-usage]: https://github.com/ryanmusante/gtr9-postboot-log-analysis/blob/dd5c5227ce2dd26ab488ed01b54876d35ebc63db/README.md#usage
 [retroarch-appletv4k]: https://github.com/ryanmusante/retroarch-appletv4k
 [retroarch-configs]: https://github.com/ryanmusante/retroarch-configs
-[retroarch-edition-5]: https://github.com/ryanmusante/retroarch-appletv4k/blob/73b0b231ef6ec2d3ee5059d01d77e2ccd9c7beb2/RetroArch_Apple_TV_4K_v5.8_Edition_5.pdf
+[retroarch-edition-5]: https://github.com/ryanmusante/retroarch-appletv4k/blob/6e999941a5db9af72b193027d940cefeda17f1fc/RetroArch_Apple_TV_4K_v5.8_Edition_5.pdf
+[router-guide]: https://github.com/ryanmusante/rt-be92u-ssh-audit/blob/0bbf1b331cadb8621981dfd5f59161a729289eae/rt-be92u-ssh-audit.pdf
 [rt-be92u-ssh-audit]: https://github.com/ryanmusante/rt-be92u-ssh-audit
 [rt-be92u-wifi-expansion-report]: https://github.com/ryanmusante/rt-be92u-wifi-expansion-report
 [ry-crostini]: https://github.com/ryanmusante/ry-crostini
@@ -174,8 +181,14 @@ The reference system is a Beelink GTR9 Pro with an AMD Ryzen AI Max+ 395 and Rad
 [ry-install]: https://github.com/ryanmusante/ry-install
 [ry-verify]: https://github.com/ryanmusante/ry-verify
 [sdboot-regeneration]: https://github.com/CachyOS/CachyOS-PKGBUILDS/blob/de9c1e4b59dd8671e1d61b5b9e1fd07aa684ed19/systemd-boot-manager/sdboot-manage#L382-L389
+[soundbar-test]: https://github.com/ryanmusante/reconnect-soundbar/blob/736a791476f4a9d5d2d5a561cb47092057562c8c/README.md#verify-on-the-host
+[stream-guide]: https://github.com/ryanmusante/pc-to-tv-game-streaming-1440p/blob/e6e25c9b016a865c5ab9232d4a74d53a6c734c9f/Steam_Link_Apple_TV_1440p.pdf
 [strix-halo-guide]: https://github.com/ryanmusante/strix-halo-guide
+[strix-snapshot]: https://github.com/ryanmusante/strix-halo-guide/blob/f4eb9ee1729fb0b257e7b960b2a1a8a154fb9090/README.md
 [tuning-r2]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/6360cb000e7518cd27c9184d2d5533a8bbfcbec9/cachyos-tuning-audit.md
+[verify-checks]: https://github.com/ryanmusante/ry-verify/blob/373f440c1b13bb6f45f3b322ec27a4906115c5b5/README.md#checks
+[vox-guide]: https://github.com/ryanmusante/vox-populi-linux-guide/blob/0bd4795fdf0fe6a8b664156299af25a187c374b7/vox-populi-linux.pdf
 [vox-populi-linux-guide]: https://github.com/ryanmusante/vox-populi-linux-guide
-[wifi-guide]: https://github.com/ryanmusante/rt-be92u-wifi-expansion-report/blob/41d2b182edf8d5434393dfd60935c5f9af9bc53a/wifi-expansion-report-v1.12.1.pdf
+[wifi-guide]: https://github.com/ryanmusante/rt-be92u-wifi-expansion-report/blob/c49ace151f0900e226c4db7dbe1d8ad38812402c/wifi-expansion-report-v1.12.1.pdf
+[zero-guide]: https://github.com/ryanmusante/zero-hour-reforged-linux-guide/blob/528b6e8968b9c3de03b8947a87eda4d9eb47fd5e/Zero_Hour_Reforged_Guide.pdf
 [zero-hour-reforged-linux-guide]: https://github.com/ryanmusante/zero-hour-reforged-linux-guide
