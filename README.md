@@ -83,10 +83,6 @@ The reference system is a Beelink GTR9 Pro with an AMD Ryzen AI Max+ 395 and Rad
 
   This read-only Python tool flags possible keyboard and mouse interfaces among joystick devices. It checks Steam launch options and Steam Input for Deathtrap (`310510`) by default. For another game, pass `--appid ID` to both checks. Save your launch options, [enable `PROTON_LOG=+hid`][joystick-setup], test input and quit the game. Add `--proton-log` to read the [runtime trace][joystick-trace]. Distinguish creation attempts from controllers Wine actually created. Restore your launch options afterward.
 
-- **[Yamaha SR-C20A reconnection][reconnect-soundbar]**
-
-  Pair and trust the soundbar. Set `RECONNECT_SOUNDBAR_MAC` in a systemd user service drop-in if the address differs. The enabled service runs once and can start before desktop audio if lingering is enabled. To retry from the desktop, run `systemctl --user start reconnect-soundbar.service`. The fish script checks Bluetooth and a configured A2DP transport, which can be idle. [Check playback][soundbar-test] with `wpctl status` and a test track.
-
 ## Games and other devices
 
 ### <a id="retroarch-on-apple-tv-4k"></a>Apple TV 4K
