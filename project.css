@@ -309,7 +309,10 @@ main :is(p, li) code {
   .main-content h2 { margin-top: 1em; font-size: 14pt !important; }
   .main-content h3 { margin-top: 0.9em; font-size: 12pt !important; }
   main a[href] { color: #143c6b; }
-  main li, main > ul:not(:has(> li:nth-child(3))) { break-inside: avoid; }
+  /* Keep the closing checklist or release history together with its heading. */
+  main li, main > ul:last-of-type, main > ul:not(:has(> li:nth-child(3))) {
+    break-inside: avoid;
+  }
   main > ul > li > p { display: inline; margin: 0; }
   main > ul > li:has(> p) + li { margin-top: 0.52em; }
   #project-changelog ~ h2 { margin-block: 0.8em 0.28em; }
@@ -321,6 +324,8 @@ main :is(p, li) code {
     break-before: avoid;
     break-inside: avoid;
   }
+  /* Keep the index link at the top. Omit repeated navigation on paper. */
+  #project-changelog ~ p:last-child:has(> a[href="#project-changelog"]),
   #project-changelog + p + p + p,
   .skip-to-main, main nav, main .anchor-heading,
   main + hr, main + hr + footer { display: none; }
