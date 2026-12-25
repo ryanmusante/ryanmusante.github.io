@@ -1,6 +1,6 @@
 # Ryan Musante · Systems Engineering
 
-**Version 1.9.3** <span>·</span> 2026-12-25 <span>·</span> [Changelog](CHANGELOG.md)
+**Version 1.9.4** <span>·</span> 2026-12-25 <span>·</span> [Changelog](CHANGELOG.md)
 
 <a id="systems-field-notes"></a><a id="start-here"></a>Browse 23 engineering and reference projects by task—accounting, alongside this index and the [profile overview][ryanmusante-profile], for all 25 public repositories on `ryanmusante`. Each title opens the live repository; each description links to the exact revision reviewed for this index. [Verify versions and file digests](#version-and-file-checks) before deploying.
 
@@ -45,7 +45,7 @@ The reference platform is a Beelink GTR9 Pro with an AMD Ryzen AI Max+ 395 and R
 
 - **[CachyOS tuning audit][cachyos-tuning-audit]**
 
-  The [audit of the 7.312.0 scripts][tuning-audit] verifies byte parity across all 18 generated files (`6,314 B`), reviews `systemd-boot-manager` `26-1` entry deletion and recovery copies, flags the Linux `7.3.0`–`7.3.10` and `7.4-rc` `gfx1151` second-pipe GPU-hang window (resolved in `7.4.0+` and `7.3.11`) alongside DCN `0x08000800` display-sleep resets, and evaluates [40 source-rated gaming levers][tuning-gaming] (`G-1`–`G-40`) at `3440 × 1440` `60 Hz`. Run the [read-only host checks][tuning-host], back up boot entries before kernel upgrades and measure frame times before and after each trial.
+  The [audit of the 7.312.0 scripts][tuning-audit] ([table of contents][tuning-toc] · [reference index][tuning-index]) verifies byte parity across all 18 generated files (`6,314 B`), reviews `systemd-boot-manager` `26-1` entry deletion and recovery copies, flags the Linux `7.3.0`–`7.3.10` and `7.4-rc` `gfx1151` second-pipe GPU-hang window (resolved in `7.4.0+` and `7.3.11`) alongside DCN `0x08000800` display-sleep resets, and evaluates [40 source-rated gaming levers][tuning-gaming] (`G-1`–`G-40`) at `3440 × 1440` `60 Hz`. Run the [read-only host checks][tuning-host], back up boot entries before kernel upgrades and measure frame times before and after each trial.
 
 - **[CachyOS ISO kit][cachyos-gtr9-iso]**
 
@@ -63,7 +63,7 @@ The reference platform is a Beelink GTR9 Pro with an AMD Ryzen AI Max+ 395 and R
 
 - **[RT-BE92U Wi-Fi expansion][rt-be92u-wifi-expansion-report]**
 
-  [US edition v1.13][wifi-guide] (`1.13.0`, 20 PDF/UA-1 pages) evaluates [18 recommended routers and mesh systems][wifi-benchmark] across seven brands (`$127.99`–`$624.99`); pull Ethernet first if only the GTR9 Pro needs a steadier link, noting that each RT-BE92U carries a single `10G` port and Wi-Fi 7 MLO wireless backhaul supports one direct same-model hop. Page 5 covers `10G` or `2.5G` Ethernet, MoCA 2.5 over coax and 6 GHz wireless backhaul, while page 17 covers US FCC Covered List rules, the 2029 firmware waiver (`DA 26-454`) and Conditional Approvals (`DA 26-957`). Follow page 9 to export and encrypt router settings and back up USB SSD data separately, capture a baseline, repeat the trials on pages 10–12 and evaluate medians with page 20.
+  [US edition v1.13][wifi-guide] (`1.13.0`, 20 PDF/UA-1 pages) evaluates [18 recommended routers and mesh systems][wifi-benchmark] across seven brands (`$127.99`–`$624.99`); pull Ethernet first if only the GTR9 Pro needs a steadier link, noting that each RT-BE92U carries a single `10G` port and Wi-Fi 7 MLO wireless backhaul supports one direct same-model hop. Pages 5–6 cover `10G` or `2.5G` Ethernet, MoCA 2.5 over coax and 6 GHz wireless backhaul, while pages 8 and 18 cover US FCC Covered List rules, the 2029 firmware waiver (`DA 26-454`) and Conditional Approvals (`DA 26-957`). Follow page 9 to export and encrypt router settings and back up USB SSD data separately, capture a baseline, repeat the [CachyOS `mt7925` MLO and roaming trials][wifi-cachyos] on pages 10–12 (`WFDMA0` TX-stall fix in Linux `7.4+`) and evaluate medians with page 20.
 
 ## <a id="input-and-audio"></a>Keyboards and input
 
@@ -197,16 +197,19 @@ The reference platform is a Beelink GTR9 Pro with an AMD Ryzen AI Max+ 395 and R
 [ryanmusante-profile]: https://github.com/ryanmusante/ryanmusante
 [sdboot-regeneration]: https://github.com/CachyOS/CachyOS-PKGBUILDS/blob/de9c1e4b59dd8671e1d61b5b9e1fd07aa684ed19/systemd-boot-manager/sdboot-manage#L382-L389
 [stream-guide]: https://github.com/ryanmusante/pc-to-tv-game-streaming-1440p/blob/e6e25c9b016a865c5ab9232d4a74d53a6c734c9f/Steam_Link_Apple_TV_1440p.pdf
-[tuning-audit]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/602ec1df258a755d00004e509a6458e5543ef89f/cachyos-tuning-audit.md
-[tuning-gaming]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/602ec1df258a755d00004e509a6458e5543ef89f/cachyos-tuning-audit.md#gaming
-[tuning-host]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/602ec1df258a755d00004e509a6458e5543ef89f/cachyos-tuning-audit.md#host
+[tuning-audit]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/384fc136c14e1f50ac8e9a5f383482d02ce39ba2/cachyos-tuning-audit.md
+[tuning-gaming]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/384fc136c14e1f50ac8e9a5f383482d02ce39ba2/cachyos-tuning-audit.md#gaming
+[tuning-host]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/384fc136c14e1f50ac8e9a5f383482d02ce39ba2/cachyos-tuning-audit.md#host
+[tuning-index]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/384fc136c14e1f50ac8e9a5f383482d02ce39ba2/cachyos-tuning-audit.md#index
+[tuning-toc]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/384fc136c14e1f50ac8e9a5f383482d02ce39ba2/cachyos-tuning-audit.md#toc
 [verify-checks]: https://github.com/ryanmusante/ry-verify/blob/b179ac7684b4d2e9bcb17cbf57a0a9ba9d2a9359/README.md#checks
 [verify-guide]: https://github.com/ryanmusante/ry-verify/blob/b179ac7684b4d2e9bcb17cbf57a0a9ba9d2a9359/README.pdf
 [vox-check]: https://github.com/ryanmusante/vox-populi-linux-guide/blob/860dbb6c4640094beb96a0c09a3ad3802720590c/README.md#check-an-installation
 [vox-guide]: https://github.com/ryanmusante/vox-populi-linux-guide/blob/860dbb6c4640094beb96a0c09a3ad3802720590c/vox-populi-linux.pdf
 [vox-populi-linux-guide]: https://github.com/ryanmusante/vox-populi-linux-guide
-[wifi-benchmark]: https://github.com/ryanmusante/rt-be92u-wifi-expansion-report/blob/79d456626516354692399b592973fb352f128fd0/README.md#curated-18-router-multi-brand-benchmark
-[wifi-guide]: https://github.com/ryanmusante/rt-be92u-wifi-expansion-report/blob/79d456626516354692399b592973fb352f128fd0/wifi-expansion-report-v1.13.pdf
+[wifi-benchmark]: https://github.com/ryanmusante/rt-be92u-wifi-expansion-report/blob/94e3bc50a7e3277210ec2558f855e7f279eb2f09/README.md#curated-18-router-multi-brand-benchmark
+[wifi-cachyos]: https://github.com/ryanmusante/rt-be92u-wifi-expansion-report/blob/94e3bc50a7e3277210ec2558f855e7f279eb2f09/README.md#field-notes-for-cachyos
+[wifi-guide]: https://github.com/ryanmusante/rt-be92u-wifi-expansion-report/blob/94e3bc50a7e3277210ec2558f855e7f279eb2f09/wifi-expansion-report-v1.13.pdf
 [zero-backup]: https://github.com/ryanmusante/zero-hour-reforged-linux-guide/blob/53afa5c4caeb7242db51e67f773543f0a70e6a1e/README.md#back-up-and-restore-a-profile
 [zero-guide]: https://github.com/ryanmusante/zero-hour-reforged-linux-guide/blob/53afa5c4caeb7242db51e67f773543f0a70e6a1e/Zero_Hour_Reforged_Guide.pdf
 [zero-hour-reforged-linux-guide]: https://github.com/ryanmusante/zero-hour-reforged-linux-guide

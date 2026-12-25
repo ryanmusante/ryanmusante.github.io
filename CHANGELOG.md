@@ -4,9 +4,24 @@
 
 This history of the project index follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) and uses Pacific dates. Version 1.4.0 assigned release numbers to 1.0.0–1.3.0 using their original commit dates. Four groups of releases each share a commit — 1.5.0–1.5.2, 1.7.1–1.7.2, 1.8.3–1.8.5 and 1.8.7–1.8.10.
 
-**Earlier releases** [1.9.x](#192---2026-12-25) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
+**Earlier releases** [1.9.x](#193---2026-12-25) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
 
 ## \[Unreleased\]
+
+## \[1.9.4\] - 2026-12-25
+
+### Added <a id="added-in-194"></a>
+
+- Linked the hierarchical table of contents (`#toc`) and three-part reference index (`#index`) in `cachyos-tuning-audit` alongside the CachyOS `mt7925` MLO and `WFDMA0` fieldwork section (`#field-notes-for-cachyos`) in `rt-be92u-wifi-expansion-report`.
+
+### Changed <a id="changed-in-194"></a>
+
+- Re-pinned [`cachyos-tuning-audit`](https://github.com/ryanmusante/cachyos-tuning-audit/tree/384fc136c14e1f50ac8e9a5f383482d02ce39ba2) (`7.312.0`, native Markdown tables, uniform `0a`–`13c` section numbering, `#toc` and `#index`) and [`rt-be92u-wifi-expansion-report`](https://github.com/ryanmusante/rt-be92u-wifi-expansion-report/tree/94e3bc50a7e3277210ec2558f855e7f279eb2f09) (`1.13.0` and US edition `v1.13`, native Markdown path thresholds and Linux `7.4+` `mt7925` `WFDMA0` TX-stall notes) to their latest `2026-12-25` commits, and synchronized the companion [`ryanmusante` profile repository](https://github.com/ryanmusante/ryanmusante) (`REV 1.9.4` blueprint header and deep links to `#toc`, `#index`, `#curated-18-router-multi-brand-benchmark` and `#field-notes-for-cachyos`).
+
+### Fixed <a id="fixed-in-194"></a>
+
+- Updated `wifi-expansion-report-v1.13.pdf` page references from `v1.12.1` pagination (`page 5` and `page 17`) to `v1.13` pagination (`pages 5–6` for Ethernet, MoCA 2.5 and 6 GHz backhaul; `pages 8 and 18` for US FCC Covered List rules, `DA 26-454` and `DA 26-957`).
+- Recorded commit [cf9d422](https://github.com/ryanmusante/ryanmusante.github.io/commit/cf9d4221b00781d993fe28eec0eb5977980c38bc) for version 1.9.3.
 
 ## \[1.9.3\] - 2026-12-25
 
@@ -24,6 +39,8 @@ This history of the project index follows [Keep a Changelog 1.1.0](https://keepa
 
 - Cleared all six ID-scoped domain section vector backgrounds under `@media screen and (forced-colors: active)` and preserved domain icons across `375px` mobile viewports down to `19rem`.
 - Recorded commit [afdc4eb](https://github.com/ryanmusante/ryanmusante.github.io/commit/afdc4eb49f3d3f09dec4f4862268a8127f77f6ac) for version 1.9.2.
+
+Source commit · [cf9d422](https://github.com/ryanmusante/ryanmusante.github.io/commit/cf9d4221b00781d993fe28eec0eb5977980c38bc)
 
 ## \[1.9.2\] - 2026-12-25
 
