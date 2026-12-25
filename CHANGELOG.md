@@ -4,9 +4,28 @@
 
 This history of the project index follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) and uses Pacific dates. Version 1.4.0 assigned release numbers to 1.0.0–1.3.0 using their original commit dates. Four groups of releases each share a commit — 1.5.0–1.5.2, 1.7.1–1.7.2, 1.8.3–1.8.5 and 1.8.7–1.8.10.
 
-**Earlier releases** [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
+**Earlier releases** [1.9.0](#190---2026-12-25) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
 
 ## \[Unreleased\]
+
+## \[1.9.1\] - 2026-12-25
+
+### Added <a id="added-in-191"></a>
+
+- Linked the CachyOS Proton and Wayland joystick filter notes (`#proton-and-cachyos`), Keychron WebHID and DFU device IDs (`#devices-covered`), KVM Fish companion workflow (`#using-the-fish-companion`), Vox Populi `vp-check` verification (`#check-an-installation`), CachyOS tuning audit host and 33-candidate gaming sections (`#host` and `#gaming`) and Zero Hour `profile-backup.fish` (`#back-up-and-restore-a-profile`).
+- Added aspect-ratio-locked multi-layer inline SVG schematics to `project.css` and refined the eight-pin silicon-die reticle favicon in `head_custom.html`: a three-layer masthead (left octagonal IC die and 45-degree differential PCB traces, repeating calibrated Vernier scale rail and right synchronous telemetry transceiver), circuit-node project markers, a centered diamond footer termination medallion and semantic Keep a Changelog category indicators (`+`, `~`, `−` and `✓`) plus a clean `[Unreleased]` status pill.
+
+### Changed <a id="changed-in-191"></a>
+
+- Expanded operational safeguards across the catalog: `XBOOTLDR` and lock exit `5` in `ry-install`; `~/ry-install` mode gates and `RY_INSTALL_SKIP_HARDWARE_CHECK=1` in `ry-verify`; `--brief` and `SOURCE_DATE_EPOCH` in `gtr9-postboot-log-analysis`; `60 × 20` TTY and `TERM=dumb` preflight behavior in `ry-dashboard`; v2.2 RTL8127 versus v1 E610 board scope in the BIOS reference; `7.176.0`–`7.308.x` recovery-copy warnings in the tuning audit; `CVE-2026-99312` host kernel floors and Squid TCP `443` allowlisting in KVM; forensic no-factory-reset and BusyBox `Status` checks in the router SSH audit; single `10G` port and single-hop MLO limits in the Wi-Fi report; `$394.00` versus `$255.00` single-store totals and split-spacebar exclusions in the Blush guide; USB data-cable mode in `keychron-udev`; `PROTON_NO_STEAMINPUT=1` behavior and `INCONCLUSIVE` exit `1` in `joystick-ignore-check`; Apple TV 4K 3rd-generation (`A2737` / `A2843`) eligibility, unauthenticated WebDAV warnings, `300 s` autosave interval and `Beetle PCE Fast` mixed-case naming in RetroArch; Launcher `2.2.0+` mod-order floors in Vox Populi; `fish -N` and `Sources.txt` extraction in Zero Hour; and `5 GiB` / `2 GiB` disk floors in `ry-crostini`.
+- Expanded **Version and file checks** to document repository license variations (`MIT`, `CC BY 4.0`, combined `SIL OFL 1.1` font terms, third-party exclusions and unlicensed repositories) alongside the October Asuswrt firmware digest and `SOURCE_DATE_EPOCH` report reproduction.
+- Upgraded the companion [`ryanmusante` profile overview](https://github.com/ryanmusante/ryanmusante) into three aligned `01`–`06` domain tables covering all 24 sibling repositories.
+
+### Fixed <a id="fixed-in-191"></a>
+
+- Eliminated horizontal aspect-ratio distortion (`preserveAspectRatio="none"`) across mobile and desktop viewports so circles, octagons, diamonds and 45-degree PCB traces remain geometrically `1:1` at every width, hiding the right masthead transceiver below `28rem` to prevent narrow-screen collisions.
+- Removed empty legacy bookmark anchors from flex and grid flow while keeping every fragment addressable, raised subheading `//` markers to WCAG AAA contrast (`8.12:1`), reset reserved icon padding in `forced-colors` mode and allowed multi-item verification lists to paginate naturally in `@media print`.
+- Recorded commit [a973c1e](https://github.com/ryanmusante/ryanmusante.github.io/commit/a973c1edac2faf81913f1ff5d274a6f15008208c) for version 1.9.0 and added explicit anchors to earlier `Removed` subsections.
 
 ## \[1.9.0\] - 2026-12-25
 
@@ -34,6 +53,8 @@ This history of the project index follows [Keep a Changelog 1.1.0](https://keepa
 - Replaced the positional `li > p:nth-child(3)` warning selector—which falsely styled the third paragraph of `RetroArch per-core profiles` as a hazard—with a semantic selector matching only body paragraphs that open with bold stop/warning text.
 - Replaced inline run-on paragraph concatenation in `@media print` with a clean two-column specification grid that preserves paragraph boundaries, section numbers and hazard callout rules on paper, and suppressed screen background artwork in print and forced-colors modes.
 - Recorded the December 23 commits shared by versions 1.8.7–1.8.10.
+
+Source commit · [a973c1e](https://github.com/ryanmusante/ryanmusante.github.io/commit/a973c1edac2faf81913f1ff5d274a6f15008208c)
 
 ## \[1.8.10\] - 2026-12-23
 
@@ -147,7 +168,7 @@ Versions 1.8.3–1.8.5 share commit [9cbce88](https://github.com/ryanmusante/rya
 - Clarified log privacy, device access, Bluetooth playback, firmware applicability and the difference between requested and measured stream quality.
 - Linked missing index commits and identified releases that shared an upload.
 
-### Removed
+### Removed <a id="removed-in-182"></a>
 
 - Removed stylesheet links from both Markdown files while preserving section bookmarks.
 
@@ -323,7 +344,7 @@ Source commit · [ed708df](https://github.com/ryanmusante/ryanmusante.github.io/
 - Grouped the four host projects by task and documented that the installer and verifier release as a pair.
 - Added task labels to builds, network and platform entries. Centralized repository links and shortened descriptions.
 
-### Removed
+### Removed <a id="removed-in-120"></a>
 
 - Removed the worked CPU example and its deep links.
 - Withdrew “Quick start,” “Field notes,” “Reference platform” and “Release index” the same evening they first appeared.

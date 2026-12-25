@@ -31,7 +31,7 @@ search_enabled: false
 
 title: "Ryan Musante · Systems Engineering"
 tagline: "Project index"
-description: "Systems engineering index by Ryan Musante covering 23 verified repositories for CachyOS on the Beelink GTR9 Pro, ASUS RT-BE92U networking, mechanical keyboards and Linux input, Apple TV and Linux gaming, device firmware, book printing, and comics."
+description: "Systems engineering index by Ryan Musante covering 23 verified repositories for CachyOS on the Beelink GTR9 Pro, ASUS RT-BE92U networking, mechanical keyboards and Linux input, Apple TV and Linux gaming, device firmware, book printing and comics."
 url: "https://ryanmusante.github.io"
 baseurl: ""
 lang: en-US
@@ -56,4 +56,4 @@ defaults:
     values:
       layout: default
       has_toc: false
-      description: "Release history of the Ryan Musante · Systems Engineering project index, including 25-repository catalog reconciliations, pinned source revisions, stylesheet architecture, and historical commits."
+      description: "Release history of the Ryan Musante · Systems Engineering project index, including 25-repository catalog reconciliations, pinned source revisions, stylesheet architecture and historical commits."
