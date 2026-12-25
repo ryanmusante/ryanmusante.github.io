@@ -1,6 +1,6 @@
 # Ryan Musante · Systems Engineering
 
-**Version 1.9.2** <span>·</span> 2026-12-25 <span>·</span> [Changelog](CHANGELOG.md)
+**Version 1.9.3** <span>·</span> 2026-12-25 <span>·</span> [Changelog](CHANGELOG.md)
 
 <a id="systems-field-notes"></a><a id="start-here"></a>Browse 23 engineering and reference projects by task—accounting, alongside this index and the [profile overview][ryanmusante-profile], for all 25 public repositories on `ryanmusante`. Each title opens the live repository; each description links to the exact revision reviewed for this index. [Verify versions and file digests](#version-and-file-checks) before deploying.
 
@@ -17,7 +17,7 @@
 
 ## CachyOS on the GTR9 Pro
 
-The reference platform is a Beelink GTR9 Pro with an AMD Ryzen AI Max+ 395 and Radeon 8060S (`gfx1151`) graphics. Deploy **7.312.0** for both the standalone installer and verifier—the dashboard (`1.9.0`), ISO kit (`7.312.0`) and KVM companion (`7.3.0`) all align to this baseline. Run both scripts as your regular desktop user with fish 3.6 or later and fish’s default `regex-easyesc` feature enabled; never launch either script directly with `sudo`. Cache credentials with `sudo -v` before each full run or silent probe.
+The reference platform is a Beelink GTR9 Pro with an AMD Ryzen AI Max+ 395 and Radeon 8060S (`gfx1151`) graphics. Deploy **7.312.0** for both the standalone installer and verifier—the dashboard (`1.9.0`), tuning audit (`7.312.0`), ISO kit (`7.312.0`) and KVM companion (`7.3.0`) all align to this baseline. Run both scripts as your regular desktop user with fish 3.6 or later and fish’s default `regex-easyesc` feature enabled; never launch either script directly with `sudo`. Cache credentials with `sudo -v` before each full run or silent probe.
 
 - **[ry-install]**
 
@@ -45,7 +45,7 @@ The reference platform is a Beelink GTR9 Pro with an AMD Ryzen AI Max+ 395 and R
 
 - **[CachyOS tuning audit][cachyos-tuning-audit]**
 
-  The [audit of the 7.311.0 scripts][tuning-audit] verifies all 18 managed configuration bodies, reviews boot entries and recovery copies (`7.176.0`–`7.308.x` recovery files can hold `ry-install`’s own content), warns against the Linux `7.3.0`–`7.3.10` and `7.4-rc` GPU-hang window (use `7.4.0+` alongside LTS) and evaluates [33 gaming test candidates][tuning-gaming]. Run the [read-only host checks][tuning-host], back up boot entries before kernel upgrades and measure frame times before and after each trial.
+  The [audit of the 7.312.0 scripts][tuning-audit] verifies byte parity across all 18 generated files (`6,314 B`), reviews `systemd-boot-manager` `26-1` entry deletion and recovery copies, flags the Linux `7.3.0`–`7.3.10` and `7.4-rc` `gfx1151` second-pipe GPU-hang window (resolved in `7.4.0+` and `7.3.11`) alongside DCN `0x08000800` display-sleep resets, and evaluates [40 source-rated gaming levers][tuning-gaming] (`G-1`–`G-40`) at `3440 × 1440` `60 Hz`. Run the [read-only host checks][tuning-host], back up boot entries before kernel upgrades and measure frame times before and after each trial.
 
 - **[CachyOS ISO kit][cachyos-gtr9-iso]**
 
@@ -63,7 +63,7 @@ The reference platform is a Beelink GTR9 Pro with an AMD Ryzen AI Max+ 395 and R
 
 - **[RT-BE92U Wi-Fi expansion][rt-be92u-wifi-expansion-report]**
 
-  [Report 1.12.1][wifi-guide] compares 22 designs across 20 pages; try Ethernet first if only the workstation needs a faster link, noting that each RT-BE92U carries a single `10G` port and Wi-Fi 7 MLO wireless backhaul supports one direct same-model hop. Page 5 covers Ethernet, MoCA over coax and wireless backhaul; page 7 compares candidate paths and page 17 covers US FCC model grants. Before changing hardware, follow page 9 to export and encrypt router settings and back up USB SSD data separately. Capture a baseline, repeat the applicable trials on pages 10–12 after adding the node and evaluate medians with page 20.
+  [US edition v1.13][wifi-guide] (`1.13.0`, 20 PDF/UA-1 pages) evaluates [18 recommended routers and mesh systems][wifi-benchmark] across seven brands (`$127.99`–`$624.99`); pull Ethernet first if only the GTR9 Pro needs a steadier link, noting that each RT-BE92U carries a single `10G` port and Wi-Fi 7 MLO wireless backhaul supports one direct same-model hop. Page 5 covers `10G` or `2.5G` Ethernet, MoCA 2.5 over coax and 6 GHz wireless backhaul, while page 17 covers US FCC Covered List rules, the 2029 firmware waiver (`DA 26-454`) and Conditional Approvals (`DA 26-957`). Follow page 9 to export and encrypt router settings and back up USB SSD data separately, capture a baseline, repeat the trials on pages 10–12 and evaluate medians with page 20.
 
 ## <a id="input-and-audio"></a>Keyboards and input
 
@@ -111,7 +111,7 @@ The reference platform is a Beelink GTR9 Pro with an AMD Ryzen AI Max+ 395 and R
 
 - <a id="zero-hour-reforged-on-cachyos"></a>**[Zero Hour Reforged][zero-hour-reforged-linux-guide]**
 
-  [Revision 58][zero-guide] covers native x86-64 play on CachyOS with KDE Plasma and Vulkan across 25 pages. Back up and verify profiles via `fish -N` with the bundled [`profile-backup.fish` helper][zero-backup] and supply licensed *Generals* and *Zero Hour* data (Steam’s *Zero Hour* normally includes base archives in `ZH_Generals`). Page 20 compares prebuilt Linux downloads with source builds, and pages 3–7 illustrate `v4.5.2`. Keep profiles and licensed data outside `build-linux/ZeroHourReforged`, which the build script replaces; for `v5.1.0`, follow page 3 and the page 16 section of the embedded `Commands.txt` PDF attachment (extractable alongside `Sources.txt` via `pdfdetach`).
+  [Revision 59][zero-guide] (25 PDF/UA-1 pages) covers native x86-64 play on CachyOS with KDE Plasma 6 and Vulkan through upstream `v6.0.1` and launcher `2.1.0` (`v6.0.0` and `v6.0.1` do not cross-play, and Type-2 AppImages require `extra/fuse2` or `--appimage-extract`). Back up and verify profiles (including `v6.0.0+` `HotkeyProfiles/`) via `fish -N` with the bundled [`profile-backup.fish` helper][zero-backup] (`--self-test`) and supply licensed *Generals* and *Zero Hour* data (`ZH_Generals` on Steam). Pages 16 and 20 cover `v6.0.1` and `v5.1.0` alongside the illustrated `v4.5.2` walkthrough on pages 3–7; keep personal files outside `build-linux/ZeroHourReforged`, which source builds replace, and extract `Commands.txt` and `Sources.txt` via `pdfdetach`.
 
 ### Other devices
 
@@ -135,8 +135,8 @@ The reference platform is a Beelink GTR9 Pro with an AMD Ryzen AI Max+ 395 and R
 
 ## <a id="engineering-conventions"></a>Version and file checks
 
-- **Match the pinned baseline, checkout target and license terms.** `ry-install`, `ry-verify`, `cachyos-gtr9-iso`, `ry-dashboard` (`1.9.0`) and `cachyos-kvm-configuration` (`7.3.0`) all target profile **7.312.0**, while `cachyos-tuning-audit` evaluates **7.311.0**. Clone `main` or check out the pinned commit SHA directly (older repository tags can point to superseded releases), invoke `fish`, `bash` or `python3` explicitly because web-uploaded scripts carry `0644` file modes, and review each repository’s `LICENSE` and third-party notices (`MIT`, `CC BY 4.0`, combined `CC BY 4.0` + `SIL OFL 1.1` font terms or custom exclusions; `cachyos-tuning-audit` and `ryanmusante` publish no `LICENSE` file).
-- **Verify downloaded files.** Download PDFs locally to use internal bookmarks, links and attachments, then compare SHA-256 digests against the README at the same commit. Thirteen of the 14 standalone PDF guides publish SHA-256 checksums (`cachyos-kvm-configuration.pdf` is the lone exception, alongside the three workstation `README.pdf` companions). Repositories also publish SHA-256 digests for `ry-install.fish`, `ry-verify.fish` and `STATIC_SHA` in `cachyos-gtr9-iso`, the October Asuswrt firmware archive in `rt-be92u-ssh-audit`, `profile-backup.fish` and release archives in `zero-hour-reforged-linux-guide`, installer downloads in `vox-populi-linux-guide`, `retroarch.cfg` and all 14 per-core `.cfg` and `.opt` files.
+- **Match the pinned baseline, checkout target and license terms.** All six GTR9 Pro profile repositories—`ry-install`, `ry-verify`, `cachyos-gtr9-iso`, `cachyos-tuning-audit`, `ry-dashboard` (`1.9.0`) and `cachyos-kvm-configuration` (`7.3.0`)—align to profile **7.312.0** alongside `gtr9-postboot-log-analysis` (`7.42.0`). Clone `main` or check out the pinned commit SHA directly (older repository tags can point to superseded releases), invoke `fish`, `bash` or `python3` explicitly because web-uploaded scripts carry `0644` file modes, and review each repository’s `LICENSE` and third-party notices (`MIT`, `CC BY 4.0`, combined `CC BY 4.0` + `SIL OFL 1.1` font terms or custom exclusions; `cachyos-tuning-audit` and `ryanmusante` publish no `LICENSE` file).
+- **Verify downloaded files.** Download PDFs locally to use internal bookmarks, links and attachments, then compare SHA-256 digests against the README at the same commit. Thirteen of the 14 standalone PDF guides publish SHA-256 checksums (`cachyos-kvm-configuration.pdf` is the lone exception, alongside the three workstation `README.pdf` companions). Repositories also publish SHA-256 digests for `ry-install.fish`, `ry-verify.fish` and `STATIC_SHA` in `cachyos-gtr9-iso`, the generated 18-file manifest and stream digests in `cachyos-tuning-audit`, the October Asuswrt firmware archive in `rt-be92u-ssh-audit`, `profile-backup.fish` and `v6.0.1` / `2.1.0` downloads in `zero-hour-reforged-linux-guide`, installer downloads in `vox-populi-linux-guide`, `retroarch.cfg` and all 14 per-core `.cfg` and `.opt` files.
 - **Reproduce generated reports.** `gtr9-postboot-log-analysis` honors `SOURCE_DATE_EPOCH` and specifies the Python `3.12`–`3.14`, ReportLab `5.0+`, matplotlib `3.11+`, svglib `2.2+`, Pillow `12+`, nine IBM Plex TTF files and matching `zlib` build requirements needed to reproduce byte-identical PDFs.
 
 [Back to top](#ryan-musante--systems-engineering) <span>·</span> [Website](https://ryanmusante.github.io/) · [GitHub profile](https://github.com/ryanmusante) · [All repositories](https://github.com/ryanmusante?tab=repositories) · [Index source](https://github.com/ryanmusante/ryanmusante.github.io) · [MIT license](https://github.com/ryanmusante/ryanmusante.github.io/blob/main/LICENSE)
@@ -197,15 +197,16 @@ The reference platform is a Beelink GTR9 Pro with an AMD Ryzen AI Max+ 395 and R
 [ryanmusante-profile]: https://github.com/ryanmusante/ryanmusante
 [sdboot-regeneration]: https://github.com/CachyOS/CachyOS-PKGBUILDS/blob/de9c1e4b59dd8671e1d61b5b9e1fd07aa684ed19/systemd-boot-manager/sdboot-manage#L382-L389
 [stream-guide]: https://github.com/ryanmusante/pc-to-tv-game-streaming-1440p/blob/e6e25c9b016a865c5ab9232d4a74d53a6c734c9f/Steam_Link_Apple_TV_1440p.pdf
-[tuning-audit]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/46092d895650e488e1e8788167e5b05616d7fab7/cachyos-tuning-audit.md
-[tuning-gaming]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/46092d895650e488e1e8788167e5b05616d7fab7/cachyos-tuning-audit.md#gaming
-[tuning-host]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/46092d895650e488e1e8788167e5b05616d7fab7/cachyos-tuning-audit.md#host
+[tuning-audit]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/602ec1df258a755d00004e509a6458e5543ef89f/cachyos-tuning-audit.md
+[tuning-gaming]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/602ec1df258a755d00004e509a6458e5543ef89f/cachyos-tuning-audit.md#gaming
+[tuning-host]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/602ec1df258a755d00004e509a6458e5543ef89f/cachyos-tuning-audit.md#host
 [verify-checks]: https://github.com/ryanmusante/ry-verify/blob/b179ac7684b4d2e9bcb17cbf57a0a9ba9d2a9359/README.md#checks
 [verify-guide]: https://github.com/ryanmusante/ry-verify/blob/b179ac7684b4d2e9bcb17cbf57a0a9ba9d2a9359/README.pdf
 [vox-check]: https://github.com/ryanmusante/vox-populi-linux-guide/blob/860dbb6c4640094beb96a0c09a3ad3802720590c/README.md#check-an-installation
 [vox-guide]: https://github.com/ryanmusante/vox-populi-linux-guide/blob/860dbb6c4640094beb96a0c09a3ad3802720590c/vox-populi-linux.pdf
 [vox-populi-linux-guide]: https://github.com/ryanmusante/vox-populi-linux-guide
-[wifi-guide]: https://github.com/ryanmusante/rt-be92u-wifi-expansion-report/blob/c49ace151f0900e226c4db7dbe1d8ad38812402c/wifi-expansion-report-v1.12.1.pdf
-[zero-backup]: https://github.com/ryanmusante/zero-hour-reforged-linux-guide/blob/528b6e8968b9c3de03b8947a87eda4d9eb47fd5e/README.md#back-up-and-restore-a-profile
-[zero-guide]: https://github.com/ryanmusante/zero-hour-reforged-linux-guide/blob/528b6e8968b9c3de03b8947a87eda4d9eb47fd5e/Zero_Hour_Reforged_Guide.pdf
+[wifi-benchmark]: https://github.com/ryanmusante/rt-be92u-wifi-expansion-report/blob/79d456626516354692399b592973fb352f128fd0/README.md#curated-18-router-multi-brand-benchmark
+[wifi-guide]: https://github.com/ryanmusante/rt-be92u-wifi-expansion-report/blob/79d456626516354692399b592973fb352f128fd0/wifi-expansion-report-v1.13.pdf
+[zero-backup]: https://github.com/ryanmusante/zero-hour-reforged-linux-guide/blob/53afa5c4caeb7242db51e67f773543f0a70e6a1e/README.md#back-up-and-restore-a-profile
+[zero-guide]: https://github.com/ryanmusante/zero-hour-reforged-linux-guide/blob/53afa5c4caeb7242db51e67f773543f0a70e6a1e/Zero_Hour_Reforged_Guide.pdf
 [zero-hour-reforged-linux-guide]: https://github.com/ryanmusante/zero-hour-reforged-linux-guide

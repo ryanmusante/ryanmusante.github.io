@@ -4,9 +4,26 @@
 
 This history of the project index follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) and uses Pacific dates. Version 1.4.0 assigned release numbers to 1.0.0–1.3.0 using their original commit dates. Four groups of releases each share a commit — 1.5.0–1.5.2, 1.7.1–1.7.2, 1.8.3–1.8.5 and 1.8.7–1.8.10.
 
-**Earlier releases** [1.9.x](#191---2026-12-25) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
+**Earlier releases** [1.9.x](#192---2026-12-25) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
 
 ## \[Unreleased\]
+
+## \[1.9.3\] - 2026-12-25
+
+### Added <a id="added-in-193"></a>
+
+- Added a sculpted `116px` (`7.25rem`) multi-die systems-architecture blueprint deck on the index and a `72px` (`4.5rem`) ledger header bar on the changelog (`--art-hero-left`, `--art-hero-rail` and `--art-hero-right` depicting the dual-CCD Ryzen AI Max+ 395 and 40-CU Radeon 8060S `gfx1151` package, four-lane 45-degree differential PCB traces, calibrated Vernier millimeter rail, 6 GHz and Wi-Fi 7 MLO RF phase arcs, logic-analyzer waveform, 10GbE transceiver and verification shield), six domain section vector icons (`--ico-cpu`, `--ico-iso`, `--ico-net`, `--ico-kbd`, `--ico-media` and `--ico-book`) and a standalone `1200 × 356` `hero-blueprint.svg` architectural schematic plus `7.312.0` lockstep callout in the companion [`ryanmusante` profile repository](https://github.com/ryanmusante/ryanmusante).
+- Linked the 18-router multi-brand benchmark section (`#curated-18-router-multi-brand-benchmark`) in `rt-be92u-wifi-expansion-report`.
+
+### Changed <a id="changed-in-193"></a>
+
+- Re-styled the index and changelog surfaces onto a deeper `#0b131b` dark-blueprint palette (matching `head_custom.html` `theme-color` and favicon base), framed `<h2>` section banners, elevated individual project specification cards with vertical title-to-detail dividers and hover telemetry rails, framed section lead callouts and pill-badged Keep a Changelog category headers (`+ Added`, `~ Changed`, `✓ Fixed` and `− Removed`).
+- Re-pinned three updated repositories to their latest `2026-12-25` commits and synchronized **Version and file checks**: [`cachyos-tuning-audit`](https://github.com/ryanmusante/cachyos-tuning-audit/tree/602ec1df258a755d00004e509a6458e5543ef89f) (`7.312.0`, byte parity across all 18 generated files totaling `6,314 B`, Linux `7.3.0`–`7.3.10` and `7.4-rc` `gfx1151` second-pipe GPU-hang resolution in `7.4.0+` and `7.3.11`, DCN `0x08000800` display-sleep resets and 40 source-rated gaming levers `G-1`–`G-40`, aligning all six GTR9 Pro profile repositories to `7.312.0`), [`rt-be92u-wifi-expansion-report`](https://github.com/ryanmusante/rt-be92u-wifi-expansion-report/tree/79d456626516354692399b592973fb352f128fd0) (`1.13.0` and US edition `v1.13`, `wifi-expansion-report-v1.13.pdf` benchmarking 18 recommended routers across seven brands from `$127.99` to `$624.99` with `DA 26-454` and `DA 26-957` US FCC compliance checks) and [`zero-hour-reforged-linux-guide`](https://github.com/ryanmusante/zero-hour-reforged-linux-guide/tree/53afa5c4caeb7242db51e67f773543f0a70e6a1e) (Revision 59, native CachyOS Vulkan guide through `v6.0.1` and launcher `2.1.0`, `extra/fuse2` or `--appimage-extract` Type-2 AppImage execution, `v6.0.0` versus `v6.0.1` multiplayer incompatibility and `HotkeyProfiles/` support plus 15-check `--self-test` in `profile-backup.fish`).
+
+### Fixed <a id="fixed-in-193"></a>
+
+- Cleared all six ID-scoped domain section vector backgrounds under `@media screen and (forced-colors: active)` and preserved domain icons across `375px` mobile viewports down to `19rem`.
+- Recorded commit [afdc4eb](https://github.com/ryanmusante/ryanmusante.github.io/commit/afdc4eb49f3d3f09dec4f4862268a8127f77f6ac) for version 1.9.2.
 
 ## \[1.9.2\] - 2026-12-25
 
@@ -25,6 +42,8 @@ This history of the project index follows [Keep a Changelog 1.1.0](https://keepa
 - Removed opaque `#0d161e` background rectangles from the masthead and footer SVG schematics and split the footer datum line into two outer gradients (`calc(50% - 2.35rem)`), eliminating dark rectangular cutouts across the top radial glow and blueprint micro-grid.
 - Restored link color inheritance and underline propagation on linked `<code>` tokens (`a[href] code`) across screen, print and `forced-colors` modes, aligned `.anchor-heading` permalink icons to the first line of wrapped headings (`height: 1.3em`), removed dead `< 16rem` anchor-width rules and neutralized Just the Docs’s `.main-content a` `overflow: hidden` clipping.
 - Recorded commit [c86549c](https://github.com/ryanmusante/ryanmusante.github.io/commit/c86549c22c81f112812b3cf743a49c9fa612e6df) for version 1.9.1.
+
+Source commit · [afdc4eb](https://github.com/ryanmusante/ryanmusante.github.io/commit/afdc4eb49f3d3f09dec4f4862268a8127f77f6ac)
 
 ## \[1.9.1\] - 2026-12-25
 
