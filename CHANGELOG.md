@@ -4,9 +4,27 @@
 
 This history of the project index follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) and uses Pacific dates. Version 1.4.0 assigned release numbers to 1.0.0–1.3.0 using their original commit dates. Four groups of releases each share a commit — 1.5.0–1.5.2, 1.7.1–1.7.2, 1.8.3–1.8.5 and 1.8.7–1.8.10.
 
-**Earlier releases** [1.9.0](#190---2026-12-25) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
+**Earlier releases** [1.9.x](#191---2026-12-25) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
 
 ## \[Unreleased\]
+
+## \[1.9.2\] - 2026-12-25
+
+### Added <a id="added-in-192"></a>
+
+- Documented explicit `main` or pinned-commit checkouts (avoiding superseded repository tags) and explicit `fish`, `bash` or `python3` interpreter invocation for `0644` web-uploaded scripts in **Version and file checks**; per-`HOME` lock scope, `C.UTF-8` entry regeneration and four-boot-file plus `/etc/fstab` backup scope in `ry-install`; silent exit `3` when `--check` runs as root in `ry-verify`; required `--compare PATH` arity in `gtr9-postboot-log-analysis`; `LC_ALL=C` ASCII border fallback and `--log [PATH]` recording in `ry-dashboard`; separate normal and DFU USB enumeration in `keychron-udev`; and `PROTON_NO_STEAMINPUT=0` versus `sdlinput` plus optional `--proton-log [PATH]` behavior in `joystick-ignore-check`.
+- Mirrored Keep a Changelog category prefixes (`+`, `~`, `✓` and `−`) and a monochrome `▲` safety-stop hazard marker into `@media print` so black-and-white laser printouts preserve visual differentiation across all 49 changelog subsections and the installer’s reboot warning.
+
+### Changed <a id="changed-in-192"></a>
+
+- Isolated the masthead’s repeating Vernier scale inside `content-box` (`padding-inline: 12.5rem`) while painting both `12.5rem` schematic end-caps in `border-box`, and raised the single-cap threshold from `28rem` to `32rem` so at least one full `64px` major-tick cycle appears whenever both caps render and zero Vernier ticks bleed behind the left IC die or PCB traces.
+- Re-engineered the companion [`ryanmusante` profile overview](https://github.com/ryanmusante/ryanmusante) into two-column domain tables (`Repository & Release` and `Engineering Role & Primary Artifacts`) with direct links to primary scripts and PDFs, eliminating horizontal table overflow inside GitHub’s narrow profile column.
+
+### Fixed <a id="fixed-in-192"></a>
+
+- Removed opaque `#0d161e` background rectangles from the masthead and footer SVG schematics and split the footer datum line into two outer gradients (`calc(50% - 2.35rem)`), eliminating dark rectangular cutouts across the top radial glow and blueprint micro-grid.
+- Restored link color inheritance and underline propagation on linked `<code>` tokens (`a[href] code`) across screen, print and `forced-colors` modes, aligned `.anchor-heading` permalink icons to the first line of wrapped headings (`height: 1.3em`), removed dead `< 16rem` anchor-width rules and neutralized Just the Docs’s `.main-content a` `overflow: hidden` clipping.
+- Recorded commit [c86549c](https://github.com/ryanmusante/ryanmusante.github.io/commit/c86549c22c81f112812b3cf743a49c9fa612e6df) for version 1.9.1.
 
 ## \[1.9.1\] - 2026-12-25
 
@@ -26,6 +44,8 @@ This history of the project index follows [Keep a Changelog 1.1.0](https://keepa
 - Eliminated horizontal aspect-ratio distortion (`preserveAspectRatio="none"`) across mobile and desktop viewports so circles, octagons, diamonds and 45-degree PCB traces remain geometrically `1:1` at every width, hiding the right masthead transceiver below `28rem` to prevent narrow-screen collisions.
 - Removed empty legacy bookmark anchors from flex and grid flow while keeping every fragment addressable, raised subheading `//` markers to WCAG AAA contrast (`8.12:1`), reset reserved icon padding in `forced-colors` mode and allowed multi-item verification lists to paginate naturally in `@media print`.
 - Recorded commit [a973c1e](https://github.com/ryanmusante/ryanmusante.github.io/commit/a973c1edac2faf81913f1ff5d274a6f15008208c) for version 1.9.0 and added explicit anchors to earlier `Removed` subsections.
+
+Source commit · [c86549c](https://github.com/ryanmusante/ryanmusante.github.io/commit/c86549c22c81f112812b3cf743a49c9fa612e6df)
 
 ## \[1.9.0\] - 2026-12-25
 

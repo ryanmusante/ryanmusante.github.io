@@ -10,6 +10,7 @@ main :is(p, li) code {
 }
 .main-content main > ul { list-style: disc; }
 .main-content main ul > li::before { content: none; }
+.main-content main a[href] { overflow: visible; text-overflow: clip; }
 .main-content main a[href]:not([class]) { text-decoration-color: currentColor; }
 /* Keep empty legacy bookmark targets addressable without consuming flex/grid gaps. */
 main a[id]:not([href]):empty {
@@ -39,26 +40,26 @@ main a[id]:not([href]):empty {
     --warn-bg: rgba(245, 188, 113, 0.082);
     --remove-ink: #f6b4b8;
     --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-    /* Aspect-ratio-true inline vector schematics (zero preserveAspectRatio="none" distortion across viewports):
+    /* Transparent, aspect-ratio-true inline vector schematics (zero opaque background cutouts over radial glow or blueprint grid):
        1. Orthographic 64px blueprint micro-grid with fiducial crosshairs
-       2. Masthead left cap (200x40): corner registration bracket, 8-pin octagonal IC die, 45-deg differential PCB traces & vias
-       3. Masthead repeating Vernier scale rail (64x40): calibrated 16px/32px/64px datum ticks
-       4. Masthead right cap (200x40): synchronous clock/telemetry waveform, bus tap & dual-channel transceiver module
+       2. Masthead left cap (200x40, border-box): corner registration bracket, 8-pin octagonal IC die, 45-deg differential PCB traces & vias
+       3. Masthead repeating Vernier scale rail (64x40, isolated in content-box so ticks never bleed behind caps)
+       4. Masthead right cap (200x40, border-box): synchronous clock/telemetry waveform, bus tap & dual-channel transceiver module
        5. Module directory corner reticle (12x12)
        6. Safety-stop hazard emblem (16x16)
        7. Verification shield schematic (20x20)
-       8. Footer diamond & solder-via termination medallion (72x14) */
+       8. Transparent footer diamond & solder-via termination medallion (72x14, flanked by split outer datum gradients) */
     --art-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M16 0v64M32 0v64M48 0v64M0 16h64M0 32h64M0 48h64' stroke='%2393d2fe' stroke-opacity='0.022' stroke-width='1'/%3E%3Cpath d='M64 0v64M0 64h64' stroke='%237fdfc8' stroke-opacity='0.046' stroke-width='1'/%3E%3Cpath d='M61 64h6M64 61v6M0 61v6M-3 64h6' stroke='%237fdfc8' stroke-opacity='0.14' stroke-width='1'/%3E%3C/svg%3E");
-    --art-masthead-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='40' viewBox='0 0 200 40'%3E%3Crect width='200' height='40' fill='%230d161e' fill-opacity='0.01'/%3E%3Cline x1='0' y1='31' x2='200' y2='31' stroke='%232b404e' stroke-width='1'/%3E%3Cline x1='0' y1='31' x2='184' y2='31' stroke='%237fdfc8' stroke-width='2.4'/%3E%3Cpath d='M2 13V4h11' fill='none' stroke='%237fdfc8' stroke-width='1.5'/%3E%3Cpath d='M23 4.5v3M29 4.5v3M23 26.5v3M29 26.5v3M14.5 13h3M14.5 19h3' stroke='%234d6e83' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpolygon points='22,8 30,8 35,13 35,19 30,24 22,24 17,19 17,13' fill='%23162530' stroke='%237fdfc8' stroke-width='1.45'/%3E%3Ccircle cx='26' cy='16' r='2.5' fill='%2393d2fe'/%3E%3Cpath d='M35 14h25l6-6h46l6 6h30M35 19h19l7 6h54l6-6h63' fill='none' stroke='%2393d2fe' stroke-opacity='0.76' stroke-width='1.2'/%3E%3Ccircle cx='66' cy='8' r='1.9' fill='%237fdfc8'/%3E%3Ccircle cx='112' cy='8' r='1.9' fill='%2393d2fe'/%3E%3Ccircle cx='148' cy='14' r='2' fill='%237fdfc8'/%3E%3Ccircle cx='184' cy='19' r='2.1' fill='%237fdfc8'/%3E%3C/svg%3E");
+    --art-masthead-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='40' viewBox='0 0 200 40'%3E%3Cline x1='0' y1='31' x2='200' y2='31' stroke='%232b404e' stroke-width='1'/%3E%3Cline x1='0' y1='31' x2='184' y2='31' stroke='%237fdfc8' stroke-width='2.4'/%3E%3Cpath d='M2 13V4h11' fill='none' stroke='%237fdfc8' stroke-width='1.5'/%3E%3Cpath d='M23 4.5v3M29 4.5v3M23 26.5v3M29 26.5v3M14.5 13h3M14.5 19h3' stroke='%234d6e83' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpolygon points='22,8 30,8 35,13 35,19 30,24 22,24 17,19 17,13' fill='%23162530' stroke='%237fdfc8' stroke-width='1.45'/%3E%3Ccircle cx='26' cy='16' r='2.5' fill='%2393d2fe'/%3E%3Cpath d='M35 14h25l6-6h46l6 6h30M35 19h19l7 6h54l6-6h63' fill='none' stroke='%2393d2fe' stroke-opacity='0.76' stroke-width='1.2'/%3E%3Ccircle cx='66' cy='8' r='1.9' fill='%237fdfc8'/%3E%3Ccircle cx='112' cy='8' r='1.9' fill='%2393d2fe'/%3E%3Ccircle cx='148' cy='14' r='2' fill='%237fdfc8'/%3E%3Ccircle cx='184' cy='19' r='2.1' fill='%237fdfc8'/%3E%3C/svg%3E");
     --art-masthead-rail: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='40' viewBox='0 0 64 40'%3E%3Cline x1='0' y1='31' x2='64' y2='31' stroke='%232b404e' stroke-width='1'/%3E%3Cpath d='M0 31v-11M16 31v-5M32 31v-7.5M48 31v-5' stroke='%234d6e83' stroke-width='1'/%3E%3C/svg%3E");
-    --art-masthead-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='40' viewBox='0 0 200 40'%3E%3Crect width='200' height='40' fill='%230d161e'/%3E%3Cline x1='0' y1='31' x2='200' y2='31' stroke='%232b404e' stroke-width='1'/%3E%3Cline x1='150' y1='31' x2='200' y2='31' stroke='%2393d2fe' stroke-opacity='0.55' stroke-width='1.8'/%3E%3Cpath d='M8 22h16v-10h16v10h12v-6h14v6h18l9 9' fill='none' stroke='%237fdfc8' stroke-opacity='0.76' stroke-width='1.25'/%3E%3Cpath d='M104 15h38l8 8' fill='none' stroke='%234d6e83' stroke-width='1.2'/%3E%3Ccircle cx='104' cy='15' r='1.9' fill='%2393d2fe'/%3E%3Ccircle cx='150' cy='23' r='1.9' fill='%237fdfc8'/%3E%3Crect x='158' y='12.5' width='30' height='11' rx='2.5' fill='%23162530' stroke='%234d6e83' stroke-width='1.05'/%3E%3Ccircle cx='166.5' cy='18' r='2' fill='%237fdfc8'/%3E%3Ccircle cx='179.5' cy='18' r='2' fill='%2393d2fe'/%3E%3Cpath d='M187 4h11v9' fill='none' stroke='%237fdfc8' stroke-width='1.5'/%3E%3C/svg%3E");
+    --art-masthead-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='40' viewBox='0 0 200 40'%3E%3Cline x1='0' y1='31' x2='200' y2='31' stroke='%232b404e' stroke-width='1'/%3E%3Cline x1='150' y1='31' x2='200' y2='31' stroke='%2393d2fe' stroke-opacity='0.55' stroke-width='1.8'/%3E%3Cpath d='M8 22h16v-10h16v10h12v-6h14v6h18l9 9' fill='none' stroke='%237fdfc8' stroke-opacity='0.76' stroke-width='1.25'/%3E%3Cpath d='M104 15h38l8 8' fill='none' stroke='%234d6e83' stroke-width='1.2'/%3E%3Ccircle cx='104' cy='15' r='1.9' fill='%2393d2fe'/%3E%3Ccircle cx='150' cy='23' r='1.9' fill='%237fdfc8'/%3E%3Crect x='158' y='12.5' width='30' height='11' rx='2.5' fill='%23162530' stroke='%234d6e83' stroke-width='1.05'/%3E%3Ccircle cx='166.5' cy='18' r='2' fill='%237fdfc8'/%3E%3Ccircle cx='179.5' cy='18' r='2' fill='%2393d2fe'/%3E%3Cpath d='M187 4h11v9' fill='none' stroke='%237fdfc8' stroke-width='1.5'/%3E%3C/svg%3E");
     --art-corner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 10L10 2M4.5 2H10v5.5' fill='none' stroke='%237fdfc8' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     --art-warn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.6L14.8 13.8H1.2L8 1.6z' fill='%23291f12' stroke='%23f5bc71' stroke-width='1.35' stroke-linejoin='round'/%3E%3Cpath d='M8 6v3.7' stroke='%23ffd499' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='11.8' r='0.85' fill='%23ffd499'/%3E%3C/svg%3E");
     --art-verify: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.8l6.8 2.7v4.9c0 4.4-2.9 7.9-6.8 9.1-3.9-1.2-6.8-4.7-6.8-9.1V4.5L10 1.8z' fill='%23162530' stroke='%237fdfc8' stroke-width='1.4'/%3E%3Cpath d='M6.9 10.1l2.1 2.1 4.2-4.4' fill='none' stroke='%237fdfc8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    --art-footer-node: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='14' viewBox='0 0 72 14'%3E%3Crect width='72' height='14' fill='%230d161e'/%3E%3Cline x1='2' y1='7' x2='22' y2='7' stroke='%237fdfc8' stroke-opacity='0.68' stroke-width='1.5'/%3E%3Cline x1='50' y1='7' x2='70' y2='7' stroke='%237fdfc8' stroke-opacity='0.68' stroke-width='1.5'/%3E%3Ccircle cx='18' cy='7' r='1.85' fill='%2393d2fe'/%3E%3Cpolygon points='36,1.8 41.5,7 36,12.2 30.5,7' fill='%23162530' stroke='%237fdfc8' stroke-width='1.35'/%3E%3Ccircle cx='36' cy='7' r='1.35' fill='%237fdfc8'/%3E%3Ccircle cx='54' cy='7' r='1.85' fill='%2393d2fe'/%3E%3C/svg%3E");
+    --art-footer-node: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='14' viewBox='0 0 72 14'%3E%3Cline x1='2' y1='7' x2='22' y2='7' stroke='%237fdfc8' stroke-opacity='0.68' stroke-width='1.5'/%3E%3Cline x1='50' y1='7' x2='70' y2='7' stroke='%237fdfc8' stroke-opacity='0.68' stroke-width='1.5'/%3E%3Ccircle cx='18' cy='7' r='1.85' fill='%2393d2fe'/%3E%3Cpolygon points='36,1.8 41.5,7 36,12.2 30.5,7' fill='%23162530' stroke='%237fdfc8' stroke-width='1.35'/%3E%3Ccircle cx='36' cy='7' r='1.35' fill='%237fdfc8'/%3E%3Ccircle cx='54' cy='7' r='1.85' fill='%2393d2fe'/%3E%3C/svg%3E");
     color-scheme: dark;
     font-size: 100% !important;
-    scroll-padding-block: 1.5rem;
+    scroll-padding-block: 1.75rem;
   }
   body {
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -91,6 +92,19 @@ main a[id]:not([href]):empty {
     text-decoration-thickness: 1px;
   }
   main a[href]:hover, footer a[href]:hover { color: #d0fbf0; }
+  /* Preserve link color and underline propagation inside inline-block code tokens. */
+  main :is(p, li) a[href] code {
+    color: inherit;
+    background: rgba(147, 210, 254, 0.085);
+    border-color: rgba(147, 210, 254, 0.46);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 1px;
+  }
+  main :is(p, li) a[href]:hover code {
+    background: rgba(127, 223, 200, 0.12);
+    border-color: currentColor;
+  }
   a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   a.skip-to-main:focus {
     position: fixed;
@@ -105,16 +119,18 @@ main a[id]:not([href]):empty {
     z-index: 10;
   }
 
-  /* Distortion-free 3-layer schematic masthead, title, and telemetry status bar. */
+  /* Seamless, bleed-free 3-layer schematic masthead using border-box caps and a content-box Vernier rail. */
   main::before {
     content: "";
     display: block;
+    box-sizing: border-box;
     height: 2.5rem;
+    padding-inline: 12.5rem;
     margin-bottom: clamp(0.95rem, 2.4vw, 1.45rem);
     background:
-      var(--art-masthead-left) left center / 12.5rem 2.5rem no-repeat,
-      var(--art-masthead-right) right center / 12.5rem 2.5rem no-repeat,
-      var(--art-masthead-rail) left 12.5rem center / 4rem 2.5rem repeat-x;
+      var(--art-masthead-left) left center / 12.5rem 2.5rem no-repeat border-box,
+      var(--art-masthead-right) right center / 12.5rem 2.5rem no-repeat border-box,
+      var(--art-masthead-rail) left center / 4rem 2.5rem repeat-x content-box;
   }
   .main-content h1:first-of-type {
     margin: 0 0 0.82rem;
@@ -240,17 +256,29 @@ main a[id]:not([href]):empty {
   }
   .main-content nav a:focus-visible { outline-offset: -3px; }
 
-  /* Section headings, calibrated schematic rules, and unobstructed permalink targets. */
+  /* Section headings, calibrated schematic rules, and first-line-aligned permalink targets. */
   .main-content :is(h1, h2, h3) {
     min-height: 24px;
     padding-inline-end: max(1.875rem, 30px);
   }
   .main-content .anchor-heading {
     inset: 0 0 auto auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     min-width: 24px;
     min-height: 24px;
+    height: 1.3em;
   }
-  .main-content .anchor-heading svg { color: currentColor; }
+  .main-content .anchor-heading svg {
+    width: 1rem;
+    height: 1rem;
+    color: currentColor;
+  }
+  .main-content .anchor-heading:focus-visible svg {
+    visibility: visible;
+    color: var(--accent);
+  }
   .main-content h2 {
     margin: 2.85rem 0 1.05rem;
     padding-bottom: 0.72rem;
@@ -274,7 +302,7 @@ main a[id]:not([href]):empty {
     white-space: nowrap;
     position: absolute;
     inset-inline-start: 0;
-    top: 0.18em;
+    top: 0.16em;
     padding: 0.14rem 0.46rem;
     border-radius: 0.28rem;
     background: var(--panel);
@@ -292,7 +320,7 @@ main a[id]:not([href]):empty {
     content: "";
     position: absolute;
     inset-inline-start: 0;
-    top: 0.22em;
+    top: 0.16em;
     width: 1.3rem;
     height: 1.3rem;
     background: var(--art-verify) center / contain no-repeat;
@@ -392,8 +420,13 @@ main a[id]:not([href]):empty {
   main > ul > li:has(> p) > p:has(> strong.stop) strong {
     color: var(--warn-ink);
   }
+  main > ul > li:has(> p) > p:has(> strong.stop) code {
+    background: rgba(29, 23, 16, 0.78);
+    border-color: rgba(245, 188, 113, 0.36);
+    color: #fff2de;
+  }
 
-  /* Verification checklist panel and aspect-ratio-true schematic footer termination. */
+  /* Verification checklist panel and transparent split-datum footer termination. */
   main:has(> nav) h2#version-and-file-checks + ul {
     margin: 1rem 0 0;
     padding: 1.08rem 1.3rem 1.08rem 2.35rem;
@@ -418,7 +451,8 @@ main a[id]:not([href]):empty {
     height: 0.875rem;
     background:
       var(--art-footer-node) center center / 4.5rem 0.875rem no-repeat,
-      linear-gradient(90deg, rgba(51, 76, 93, 0.35) 0%, #334c5d 18%, #4d6e83 44%, #4d6e83 56%, #334c5d 82%, rgba(51, 76, 93, 0.35) 100%) center center / 100% 1px no-repeat;
+      linear-gradient(90deg, rgba(51, 76, 93, 0.32) 0%, #334c5d 36%, #4d6e83 100%) left center / calc(50% - 2.35rem) 1px no-repeat,
+      linear-gradient(90deg, #4d6e83 0%, #334c5d 64%, rgba(51, 76, 93, 0.32) 100%) right center / calc(50% - 2.35rem) 1px no-repeat;
   }
   main:has(> nav) > p:last-child a { display: inline-block; vertical-align: middle; }
 
@@ -531,11 +565,12 @@ main a[id]:not([href]):empty {
 
 /* Container queries use the computed root size, including text-only zoom.
    The named container exists only on screen. */
-@container project (width < 28rem) {
+@container project (width < 32rem) {
   main::before {
+    padding-inline: 12.5rem 0;
     background:
-      var(--art-masthead-left) left center / 12.5rem 2.5rem no-repeat,
-      var(--art-masthead-rail) left 12.5rem center / 4rem 2.5rem repeat-x;
+      var(--art-masthead-left) left center / 12.5rem 2.5rem no-repeat border-box,
+      var(--art-masthead-rail) left center / 4rem 2.5rem repeat-x content-box;
   }
 }
 @container project (width < 24rem) {
@@ -552,7 +587,6 @@ main a[id]:not([href]):empty {
 @container project (width < 16rem) {
   .main-content-wrap { padding-inline: 4vw; }
   .main-content :is(h1, h2, h3) { padding-inline-end: max(1.125rem, 30px); }
-  .main-content .anchor-heading { width: 0.9rem; }
   .main-content h1:first-of-type { font-size: 1.22rem !important; text-wrap: pretty; }
   main:has(> nav) h2:not(#version-and-file-checks),
   main:has(> nav) h2#version-and-file-checks { padding-inline-start: 0; }
@@ -579,7 +613,7 @@ main a[id]:not([href]):empty {
 @container project (min-width: 50rem) {
   .main-content-wrap { padding-inline: max(36px, clamp(2.25rem, 4vw, 2.75rem)); }
   .main-content :is(h1, h2, h3) { padding-inline-end: 0; }
-  .main-content .anchor-heading { right: auto; left: min(-1.875rem, -30px); }
+  .main-content .anchor-heading { inset-inline: min(-1.875rem, -30px) auto; }
 }
 @media screen and (min-width: 50rem) {
   main + hr:has(+ footer > .d-md-none:only-child) { display: none; }
@@ -598,16 +632,22 @@ main a[id]:not([href]):empty {
     background: none !important;
     background-image: none !important;
   }
-  main::before { height: 0; margin: 0 0 1rem; border-top: 2px solid CanvasText; }
+  main::before { height: 0; padding: 0; margin: 0 0 1rem; border-top: 2px solid CanvasText; }
   .main-content h2 { border-bottom: 1px solid CanvasText; }
+  main:has(> nav) h2:not(#version-and-file-checks)::before { border-color: CanvasText; color: CanvasText; }
   main:has(> nav) h2#version-and-file-checks { padding-inline-start: 0; }
-  main > ul > li:has(> p) > p:has(> strong.stop) { padding-inline-start: 0.92rem; }
+  main > ul > li:has(> p) > p:has(> strong.stop) {
+    padding-inline-start: 0.92rem;
+    border: 1px solid CanvasText;
+    border-inline-start-width: 3px;
+  }
   main:has(> nav) > p:last-child,
   #project-changelog ~ p:last-child { border-top: 1px solid CanvasText; padding-top: 1rem; }
   .main-content .anchor-heading svg { color: LinkText; }
   .main-content nav a[href] { outline: 1px solid CanvasText; outline-offset: -1px; }
   .main-content nav a[href]:focus-visible { outline: 3px solid Highlight; outline-offset: -3px; }
   main > ul > li > p:first-child a[href] { text-decoration: underline; }
+  main :is(p, li) a[href] code { color: LinkText; border-color: LinkText; text-decoration: underline; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -624,7 +664,7 @@ main a[id]:not([href]):empty {
     background: #fff !important;
     background-image: none !important;
   }
-  main, .main-content-wrap { padding: 0; font-size: 10.5pt; line-height: 1.35; }
+  main, .main-content-wrap { padding: 0; font-size: 10.5pt; line-height: 1.32; }
   main {
     color: #181c20;
     border-top: 2pt solid #143c6b;
@@ -647,7 +687,7 @@ main a[id]:not([href]):empty {
     margin-bottom: 0.42em;
   }
   .main-content h2 {
-    margin-top: 0.82em;
+    margin-top: 0.72em;
     padding-bottom: 2pt;
     border-bottom: 0.75pt solid #9fb1c1;
     font-size: 13pt !important;
@@ -668,6 +708,12 @@ main a[id]:not([href]):empty {
     background: #f5f8fa !important;
     color: #12202e;
   }
+  main :is(p, li) a[href] code {
+    color: inherit;
+    background: #eef4fa !important;
+    border-color: #7ea0c4;
+    text-decoration: underline;
+  }
   /* Keep individual project entries and short two-item lists intact while letting multi-item checklists flow naturally. */
   main li, main > ul:not(:has(> li:nth-child(3))) {
     break-inside: avoid;
@@ -682,7 +728,7 @@ main a[id]:not([href]):empty {
     grid-template-columns: 11.25rem minmax(0, 1fr);
     gap: 0.16em 0.95rem;
     align-items: baseline;
-    padding-block: 0.26em;
+    padding-block: 0.21em;
   }
   main > ul > li:has(> p) + li { border-top: 0.5pt solid #d4dde5; }
   main > ul > li > p {
@@ -692,13 +738,27 @@ main a[id]:not([href]):empty {
   main > ul > li > p:not(:first-child) { grid-column: 2; }
   main > ul > li > p:not(:first-child) + p { margin-top: 0.24em; }
   main > ul > li:has(> p) > p:has(> strong.stop) {
-    border-inline-start: 1.75pt solid #7c4700;
+    border-inline-start: 2pt solid #7c4700;
     padding-inline-start: 6pt;
   }
+  main > ul > li:has(> p) > p:has(> strong.stop)::before {
+    content: "▲ ";
+    color: #7c4700;
+    font-weight: 700;
+  }
+  main > ul > li:has(> p) > p:has(> strong.stop) strong.stop { color: #7c4700; }
   #project-changelog ~ h2#unreleased:has(+ h2) { display: none; }
   #project-changelog ~ h2 { margin-block: 0.68em 0.22em; font-size: 12.25pt !important; }
   #project-changelog ~ h2 + h3 { margin-top: 0.24em; }
-  #project-changelog ~ h3 { margin-block: 0.48em 0.18em; font-size: 10.75pt !important; }
+  #project-changelog ~ h3 {
+    margin-block: 0.48em 0.18em;
+    font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    font-size: 10.5pt !important;
+  }
+  #project-changelog ~ h3:has(> a[id^="added"])::before { content: "+ "; }
+  #project-changelog ~ h3:has(> a[id^="changed"])::before { content: "~ "; }
+  #project-changelog ~ h3:has(> a[id^="fixed"])::before { content: "✓ "; }
+  #project-changelog ~ h3:has(> a[id^="removed"])::before { content: "− "; }
   #project-changelog ~ ul { margin-block: 0.26em; }
   #project-changelog ~ ul > li + li { margin-top: 0.18em; }
   #project-changelog ~ p { margin-block: 0.45em; }
