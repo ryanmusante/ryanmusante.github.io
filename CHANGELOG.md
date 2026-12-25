@@ -2,11 +2,38 @@
 
 <a id="changes-for-ryanmusantegithubio"></a>[Return to the project index](README.md)
 
-This history of the project index follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) and uses Pacific dates. Version 1.4.0 assigned release numbers to 1.0.0–1.3.0 using their original commit dates. Three groups of releases each share a commit — 1.5.0–1.5.2, 1.7.1–1.7.2 and 1.8.3–1.8.5.
+This history of the project index follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) and uses Pacific dates. Version 1.4.0 assigned release numbers to 1.0.0–1.3.0 using their original commit dates. Four groups of releases each share a commit — 1.5.0–1.5.2, 1.7.1–1.7.2, 1.8.3–1.8.5 and 1.8.7–1.8.10.
 
-**Earlier releases** [1.8.x](#189---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
+**Earlier releases** [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
 
 ## \[Unreleased\]
+
+## \[1.9.0\] - 2026-12-25
+
+### Added <a id="added-in-190"></a>
+
+- Added the [PBTfans Blush buying guide](https://github.com/ryanmusante/pbtfans-blush-buying-guide/tree/637cdd73012244166eae38aae731ea29cbd5b78f) (Revision 4, nine-page PDF/UA-1 US cart, row map, import fee and builder comparison) and linked the [`ryanmusante` profile overview](https://github.com/ryanmusante/ryanmusante) so the index accounts for all 25 public repositories (`23` indexed projects, this index and the profile repository).
+- Linked the companion documentation PDFs (`README.pdf`) added to `ry-install`, `ry-verify` and `gtr9-postboot-log-analysis`, plus the optional BusyBox `netstat -lntu` listener check in `rt-be92u-ssh-audit`.
+- Added an inline SVG blueprint reticle favicon and dark `theme-color` metadata to `head_custom.html` without adding extra files to the six-file root tree.
+- Added systems-engineering vector artwork to `project.css`: an orthographic blueprint micro-grid backdrop, a calibrated schematic masthead with Vernier scale ticks, section telemetry badges, directional card reticles, a verification shield emblem and changelog navigation pills.
+
+### Changed <a id="changed-in-190"></a>
+
+- Re-pinned eight project references to their current commits and synchronized companion baselines to **7.312.0**: `ry-install` ([82d7513](https://github.com/ryanmusante/ry-install/tree/82d7513c05cd9b9bd527f99461a3b078e2c1503b)), `ry-verify` ([b179ac7](https://github.com/ryanmusante/ry-verify/tree/b179ac7684b4d2e9bcb17cbf57a0a9ba9d2a9359)), `gtr9-postboot-log-analysis` `7.42.0` ([663a185](https://github.com/ryanmusante/gtr9-postboot-log-analysis/tree/663a1856e2df57debcbb368f89ee6177eb168fde)), `ry-dashboard` `1.9.0` ([7a587f9](https://github.com/ryanmusante/ry-dashboard/tree/7a587f9bfaa8bae7e7ea290dbb6868b5c093127b)), `cachyos-gtr9-iso` `7.312.0` ([eec5804](https://github.com/ryanmusante/cachyos-gtr9-iso/tree/eec5804cbc15d136fc105981e168574e12a04e92)), `cachyos-kvm-configuration` `7.3.0` ([7ddbe83](https://github.com/ryanmusante/cachyos-kvm-configuration/tree/7ddbe8337e4c558c00c2282390a55ffe041d91a4)), `rt-be92u-ssh-audit` December 23 revision ([ab20794](https://github.com/ryanmusante/rt-be92u-ssh-audit/tree/ab20794662c1c7d3428ef79d959a4224afcaeb88)) and `keychron-udev` `1.7.4` ([7c8972d](https://github.com/ryanmusante/keychron-udev/tree/7c8972d231e89935f706e61f60440d3a8a4605c4)).
+- Documented Strix Halo UMA `GTT` and Wi-Fi 7 MLO reporting in `ry-dashboard` `1.9.0`, non-interactive `sudo -n` `/boot` probing in `cachyos-gtr9-iso` `7.312.0`, 75 indexed listings and `--self-test` in `cachyos-kvm-configuration` `7.3.0`, and root/daemon preflight checks plus incomplete-inventory exit `5` in `keychron-udev` `1.7.4`.
+- Renamed section `04` from “Input and audio” to “Keyboards and input” while preserving the `#input-and-audio` bookmark, and updated the standalone PDF checksum tally to 13 of 14 guides (plus raw script digests in `cachyos-gtr9-iso` and the three unhashed workstation `README.pdf` companions).
+- Declared `jekyll-relative-links` and `jekyll-seo-tag` explicitly alongside `jekyll-include-cache` in `_config.yml` so local Jekyll builds match hosted GitHub Pages link rewriting and SEO tag output.
+
+### Removed <a id="removed-in-190"></a>
+
+- Removed the retired `strix-halo-guide` fork entry and purged the orphaned `[reconnect-soundbar]` and `[soundbar-test]` reference definitions left after the December 23 README edit.
+
+### Fixed <a id="fixed-in-190"></a>
+
+- Reconciled the opening project count (`23` indexed projects rather than `24`) with the rendered entries.
+- Replaced the positional `li > p:nth-child(3)` warning selector—which falsely styled the third paragraph of `RetroArch per-core profiles` as a hazard—with a semantic selector matching only body paragraphs that open with bold stop/warning text.
+- Replaced inline run-on paragraph concatenation in `@media print` with a clean two-column specification grid that preserves paragraph boundaries, section numbers and hazard callout rules on paper, and suppressed screen background artwork in print and forced-colors modes.
+- Recorded the December 23 commits shared by versions 1.8.7–1.8.10.
 
 ## \[1.8.10\] - 2026-12-23
 
@@ -57,6 +84,8 @@ This history of the project index follows [Keep a Changelog 1.1.0](https://keepa
 - Corrected page references for the Mecha 65 and comics guides, and updated the Vox Populi installation paths.
 - Clarified which bootloader IDs the Keychron rules cover.
 - Kept the final checklist and the earliest changelog entries with their headings in print.
+
+Versions 1.8.7–1.8.10 share commit [272ba3d](https://github.com/ryanmusante/ryanmusante.github.io/commit/272ba3d2f7b7aa11eeba0558c12a120f131203e7). Commit [391a576](https://github.com/ryanmusante/ryanmusante.github.io/commit/391a57622237215937b5b5fc246529e0196aab63) later removed the Yamaha soundbar entry from the README while retaining version 1.8.10.
 
 ## \[1.8.6\] - 2026-12-17
 

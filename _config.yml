@@ -1,13 +1,19 @@
-# README.md is the GitHub README and the Pages home page.
-# Just the Docs 0.12.0 is pinned to a specific commit.
+# README.md serves both as the GitHub repository README and the Pages home page.
+# Just the Docs 0.12.0 is pinned to an immutable commit.
 remote_theme: just-the-docs/just-the-docs@2ed4c0af735e95af5c0dcf7a605b07d903005b4e
 plugins:
   - jekyll-include-cache
+  - jekyll-relative-links
+  - jekyll-seo-tag
 
-# All six source files belong in the repository root. Jekyll checks this
+relative_links:
+  enabled: true
+  collections: false
+
+# All six source files remain in the repository root. Jekyll checks this
 # directory for head_custom.html before falling back to the theme's includes.
 includes_dir: "."
-# Keep the head fragment out of the public site. Retain the Pages exclusions.
+# Keep the head fragment out of the public site. Retain standard Pages exclusions.
 exclude:
   - head_custom.html
   - CNAME
@@ -25,7 +31,7 @@ search_enabled: false
 
 title: "Ryan Musante · Systems Engineering"
 tagline: "Project index"
-description: "Project guides by Ryan Musante for CachyOS on the Beelink GTR9 Pro, home networking, peripherals, Apple TV, Linux games, book printing, and comics."
+description: "Systems engineering index by Ryan Musante covering 23 verified repositories for CachyOS on the Beelink GTR9 Pro, ASUS RT-BE92U networking, mechanical keyboards and Linux input, Apple TV and Linux gaming, device firmware, book printing, and comics."
 url: "https://ryanmusante.github.io"
 baseurl: ""
 lang: en-US
@@ -50,4 +56,4 @@ defaults:
     values:
       layout: default
       has_toc: false
-      description: "Release history of the project index, including catalog additions, repository renames, site changes, and historical commits."
+      description: "Release history of the Ryan Musante · Systems Engineering project index, including 25-repository catalog reconciliations, pinned source revisions, stylesheet architecture, and historical commits."
