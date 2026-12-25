@@ -2,11 +2,23 @@
 
 <a id="changes-for-ryanmusantegithubio"></a>[Return to the project index](README.md)
 
-This history of the project index follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) and uses Pacific dates. Version 1.4.0 assigned release numbers to 1.0.0–1.3.0 using their original commit dates. Four groups of releases each share a commit — 1.5.0–1.5.2, 1.7.1–1.7.2, 1.8.3–1.8.5 and 1.8.7–1.8.10.
+This history of the project index follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) and uses Pacific dates. Version 1.4.0 assigned release numbers to 1.0.0–1.3.0 using their original commit dates. Four groups of releases each share a commit—1.5.0–1.5.2, 1.7.1–1.7.2, 1.8.3–1.8.5 and 1.8.7–1.8.10.
 
-**Earlier releases** [1.9.x](#193---2026-12-25) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
+**Earlier releases** [1.9.x](#195---2026-12-25) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
 
 ## \[Unreleased\]
+
+## \[1.9.5\] - 2026-12-25
+
+### Changed <a id="changed-in-195"></a>
+
+- Raised structural card, banner, code, navigation and pill borders across `project.css`, `head_custom.html` and the companion `hero-blueprint.svg` to clear WCAG 2.2 non-text UI contrast (`>= 3.0:1` under 1.4.11 across both GitHub Dark `#0d1117` and Light `#ffffff` surfaces) while elevating subheading `//` markers (`#96bed7`) and SVG coordinate labels (`#95bad2` and `#b4cadb`) above `7.0:1` WCAG AAA.
+- Aligned `reading-collecting-horror-rome-comics` format descriptions to its primary specification (`122 tagged PDF 1.7 pages`), refined `hero-blueprint.svg` node telemetry to `13/14 PDFs · SHA256` with exact `33px` bilateral PCB bus symmetry, clarified `0644` versus `0755` executable-bit guidance in **Version and file checks** and used `Mesen (1).cfg` for the WebDAV duplicate-upload example.
+
+### Fixed <a id="fixed-in-195"></a>
+
+- Raised the dual-cap hero deck container threshold from `46rem` to `50rem` so the index’s repeating `6rem` Vernier scale always renders at least one complete cycle (`>= 102px` `content-box`), vertically aligned `.anchor-heading` permalink icons with padded `<h2>` and `<h3>` text baselines, enforced a `24px` minimum target height on changelog range pills and added `CanvasText` borders to changelog and checklist containers under `forced-colors: active`.
+- Pointed the `Earlier releases` `[1.9.x]` quick-jump pill to the top of the `1.9.x` series (`#195---2026-12-25`), removed spaces around the introductory em-dash and recorded commit [713b4e8](https://github.com/ryanmusante/ryanmusante.github.io/commit/713b4e89b036100a08356a3b0e382254b39a2665) for version 1.9.4.
 
 ## \[1.9.4\] - 2026-12-25
 
@@ -22,6 +34,8 @@ This history of the project index follows [Keep a Changelog 1.1.0](https://keepa
 
 - Updated `wifi-expansion-report-v1.13.pdf` page references from `v1.12.1` pagination (`page 5` and `page 17`) to `v1.13` pagination (`pages 5–6` for Ethernet, MoCA 2.5 and 6 GHz backhaul; `pages 8 and 18` for US FCC Covered List rules, `DA 26-454` and `DA 26-957`).
 - Recorded commit [cf9d422](https://github.com/ryanmusante/ryanmusante.github.io/commit/cf9d4221b00781d993fe28eec0eb5977980c38bc) for version 1.9.3.
+
+Source commit · [713b4e8](https://github.com/ryanmusante/ryanmusante.github.io/commit/713b4e89b036100a08356a3b0e382254b39a2665)
 
 ## \[1.9.3\] - 2026-12-25
 

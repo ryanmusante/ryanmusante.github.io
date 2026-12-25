@@ -30,12 +30,12 @@ main a[id]:not([href]):empty {
     --ink: #f4f8fc;
     --body: #d0dce6;
     --quiet: #abc0cf;
-    --comment: #8fb6ce;
+    --comment: #96bed7;
     --accent: #7fdfc8;
     --accent-soft: rgba(127, 223, 200, 0.12);
     --link: #93d2fe;
-    --rule: #294153;
-    --border-strong: #496c82;
+    --rule: #4c748f;
+    --border-strong: #5c88a6;
     --warn: #f5bc71;
     --warn-ink: #ffd499;
     --warn-bg: rgba(245, 188, 113, 0.088);
@@ -89,7 +89,7 @@ main a[id]:not([href]):empty {
   main strong { color: var(--ink); font-weight: 650; }
   main :is(p, li) code {
     background: #132330;
-    border: 1px solid #355064;
+    border: 1px solid #557f9b;
     border-radius: 0.28rem;
     color: #e7f1f8;
     font-family: var(--mono);
@@ -136,7 +136,7 @@ main a[id]:not([href]):empty {
     height: 7.25rem;
     padding-inline: 21rem 18rem;
     margin-bottom: clamp(1.15rem, 2.6vw, 1.65rem);
-    border: 1px solid #335268;
+    border: 1px solid #4f7996;
     border-radius: 0.72rem;
     box-shadow:
       inset 0 1px 0 rgba(147, 210, 254, 0.2),
@@ -148,7 +148,7 @@ main a[id]:not([href]):empty {
       var(--art-hero-rail) left center / 6rem 7.25rem repeat-x content-box,
       linear-gradient(135deg, rgba(16, 30, 43, 0.96) 0%, rgba(21, 39, 55, 0.88) 50%, rgba(13, 25, 36, 0.96) 100%) border-box;
   }
-  /* Compact 68px blueprint header bar on the secondary Changelog view. */
+  /* Compact 72px blueprint header bar on the secondary Changelog view. */
   main:has(> #project-changelog)::before {
     height: 4.5rem;
     background:
@@ -176,7 +176,7 @@ main a[id]:not([href]):empty {
     gap: 0.38rem 0.6rem;
     padding: 0.4rem 0.9rem;
     background: linear-gradient(180deg, rgba(24, 42, 56, 0.95) 0%, rgba(17, 31, 42, 0.95) 100%);
-    border: 1px solid #39586d;
+    border: 1px solid #537e9c;
     border-inline-start: 3px solid var(--accent);
     border-radius: 0.42rem;
     box-shadow: inset 0 1px 0 rgba(147, 210, 254, 0.12), 0 8px 20px -12px rgba(0, 0, 0, 0.75);
@@ -223,7 +223,7 @@ main a[id]:not([href]):empty {
     margin: 0;
     min-width: 0;
     list-style: none;
-    border: 1px solid #355267;
+    border: 1px solid #537e9c;
     border-radius: 0.55rem;
     background: linear-gradient(165deg, #192c3b 0%, #12212d 100%);
     box-shadow:
@@ -298,6 +298,9 @@ main a[id]:not([href]):empty {
     min-height: 24px;
     height: 1.35em;
   }
+  .main-content h2 > .anchor-heading { top: 0.68rem; }
+  #project-changelog ~ h2 > .anchor-heading { top: 0.54rem; }
+  #project-changelog ~ h3 > .anchor-heading { top: 0.18rem; }
   .main-content .anchor-heading svg {
     width: 1rem;
     height: 1rem;
@@ -310,7 +313,7 @@ main a[id]:not([href]):empty {
   .main-content h2 {
     margin: 2.85rem 0 1.15rem;
     padding: 0.68rem 2.2rem 0.68rem 0.95rem;
-    border: 1px solid #304c60;
+    border: 1px solid #4d7691;
     border-inline-start: 3px solid var(--accent);
     border-radius: 0.55rem;
     background-color: var(--panel-deep);
@@ -384,7 +387,7 @@ main a[id]:not([href]):empty {
     margin: 0 0 1.15rem;
     padding: 0.88rem 1.15rem;
     background: rgba(18, 32, 44, 0.72);
-    border: 1px solid #284052;
+    border: 1px solid #4a728d;
     border-inline-start: 2px solid #5784a1;
     border-radius: 0.48rem;
     color: var(--body);
@@ -426,8 +429,8 @@ main a[id]:not([href]):empty {
     margin: 0;
     padding: 1.15rem 1.3rem;
     background: linear-gradient(165deg, rgba(22, 38, 51, 0.92) 0%, rgba(15, 27, 37, 0.96) 100%);
-    border: 1px solid #2a4356;
-    border-inline-start: 3px solid #48738f;
+    border: 1px solid #4c7591;
+    border-inline-start: 3px solid #5d8dab;
     border-radius: 0.58rem;
     box-shadow:
       inset 0 1px 0 rgba(147, 210, 254, 0.08),
@@ -438,7 +441,7 @@ main a[id]:not([href]):empty {
   .main-content main > ul > li:has(> p):hover,
   .main-content main > ul > li:has(> p):focus-within {
     background: linear-gradient(165deg, rgba(27, 47, 63, 0.96) 0%, rgba(18, 33, 45, 0.98) 100%);
-    border-color: #3b5f78;
+    border-color: #6596b5;
     border-inline-start-color: var(--accent);
     box-shadow:
       inset 0 1px 0 rgba(127, 223, 200, 0.16),
@@ -510,7 +513,7 @@ main a[id]:not([href]):empty {
     margin: 0;
     padding: 1.18rem 1.35rem 1.18rem 2.4rem;
     background: linear-gradient(165deg, rgba(23, 40, 54, 0.92) 0%, rgba(15, 27, 37, 0.96) 100%);
-    border: 1px solid #355469;
+    border: 1px solid #4f7996;
     border-inline-start: 3px solid var(--accent);
     border-radius: 0.58rem;
     box-shadow: inset 0 1px 0 rgba(147, 210, 254, 0.1), 0 12px 28px -18px rgba(0, 0, 0, 0.84);
@@ -546,7 +549,7 @@ main a[id]:not([href]):empty {
     padding: 0.72rem 0.95rem;
     margin-top: 1.2rem;
     background: linear-gradient(180deg, rgba(23, 40, 54, 0.9) 0%, rgba(16, 28, 39, 0.92) 100%);
-    border: 1px solid #365367;
+    border: 1px solid #4f7996;
     border-radius: 0.5rem;
     box-shadow: inset 0 1px 0 rgba(147, 210, 254, 0.09);
     font-size: 0.88rem;
@@ -559,12 +562,15 @@ main a[id]:not([href]):empty {
     color: var(--accent);
   }
   #project-changelog + p + p + p a {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     min-width: 2rem;
+    min-height: 24px;
     padding: 0.15rem 0.54rem;
     border-radius: 0.28rem;
     background: #111e29;
-    border: 1px solid #365164;
+    border: 1px solid #4e7894;
     font-family: var(--mono);
     font-size: 0.81rem;
     text-decoration: none;
@@ -590,7 +596,7 @@ main a[id]:not([href]):empty {
     padding: 0.14rem 0.54rem;
     border-radius: 0.28rem;
     background: #162836;
-    border: 1px solid #385569;
+    border: 1px solid #527d99;
     font: 500 0.74rem/1.3 var(--mono);
     color: var(--quiet);
     vertical-align: middle;
@@ -602,7 +608,7 @@ main a[id]:not([href]):empty {
     padding: 0.18rem 0.62rem;
     border-radius: 0.32rem;
     background: rgba(21, 37, 50, 0.88);
-    border: 1px solid #324e62;
+    border: 1px solid #4e7894;
     font-family: var(--mono);
     font-size: 0.88rem !important;
     letter-spacing: 0.025em;
@@ -644,13 +650,13 @@ main a[id]:not([href]):empty {
   }
   #project-changelog ~ ul {
     padding-inline-start: 1.35rem;
-    border-inline-start: 1px solid #263d4e;
+    border-inline-start: 1px solid #4a728d;
     margin-inline-start: 0.3rem;
   }
   #project-changelog ~ p:has(a[href*="/commit/"]) {
     padding: 0.5rem 0.84rem;
     background: rgba(20, 35, 47, 0.78);
-    border: 1px solid #2c4558;
+    border: 1px solid #4c748f;
     border-inline-start: 3px solid #57829e;
     border-radius: 0.38rem;
     color: var(--quiet);
@@ -669,7 +675,7 @@ main a[id]:not([href]):empty {
 
 /* Container queries use the computed root size, including text-only zoom.
    The named container exists only on screen. */
-@container project (width < 46rem) {
+@container project (width < 50rem) {
   main::before {
     height: 5.8rem;
     padding-inline: 16.8rem 0;
@@ -782,7 +788,11 @@ main a[id]:not([href]):empty {
   main:has(> nav) > p:last-child,
   #project-changelog ~ p:last-child { border-top: 1px solid CanvasText; padding-top: 1rem; }
   .main-content .anchor-heading svg { color: LinkText; }
-  .main-content nav ol > li { border: 1px solid CanvasText; }
+  .main-content nav ol > li,
+  main:has(> nav) h2#version-and-file-checks + ul,
+  #project-changelog + p + p + p,
+  #project-changelog ~ h3,
+  #project-changelog ~ p:has(a[href*="/commit/"]) { border: 1px solid CanvasText; }
   .main-content nav a[href]:focus-visible { outline: 3px solid Highlight; outline-offset: -3px; }
   main > ul > li > p:first-child a[href] { text-decoration: underline; }
   main :is(p, li) a[href] code { color: LinkText; border-color: LinkText; text-decoration: underline; }

@@ -1,6 +1,6 @@
 # Ryan Musante · Systems Engineering
 
-**Version 1.9.4** <span>·</span> 2026-12-25 <span>·</span> [Changelog](CHANGELOG.md)
+**Version 1.9.5** <span>·</span> 2026-12-25 <span>·</span> [Changelog](CHANGELOG.md)
 
 <a id="systems-field-notes"></a><a id="start-here"></a>Browse 23 engineering and reference projects by task—accounting, alongside this index and the [profile overview][ryanmusante-profile], for all 25 public repositories on `ryanmusante`. Each title opens the live repository; each description links to the exact revision reviewed for this index. [Verify versions and file digests](#version-and-file-checks) before deploying.
 
@@ -95,7 +95,7 @@ The reference platform is a Beelink GTR9 Pro with an AMD Ryzen AI Max+ 395 and R
 
   The [21-page v5.8 guide][core-guide] covers seven emulator cores on Apple TV 4K 3rd generation. Back up existing files off the Apple TV first. If you keep [your own global configuration][core-settings], enable **Integer Scale** and set `run_ahead_secondary_instance = "false"` in a working copy of each 2D core’s `.cfg` except `Beetle PCE Fast.cfg`, which already sets it.
 
-  With no game open, check the loading switches and enable **Don’t Overwrite SaveRAM on Loading Save State** before [testing Mesen][core-install]. Enable **Use Global Core Options File** to keep shared options, then choose **Save Current Configuration**. Merge settings under `/config/<core>/` over WebDAV (browser uploads rename duplicates to `Name (1).cfg` and `Beetle PCE Fast` uses mixed case despite the `Beetle PCE FAST` menu label): copy only `.cfg` for shared options, or add the matching `.opt` for per-core options while skipping the comment-only `FinalBurn Neo.opt`.
+  With no game open, check the loading switches and enable **Don’t Overwrite SaveRAM on Loading Save State** before [testing Mesen][core-install]. Enable **Use Global Core Options File** to keep shared options, then choose **Save Current Configuration**. Merge settings under `/config/<core>/` over WebDAV (browser uploads rename duplicates such as `Mesen (1).cfg` and `Beetle PCE Fast` uses mixed case despite the `Beetle PCE FAST` menu label): copy only `.cfg` for shared options, or add the matching `.opt` for per-core options while skipping the comment-only `FinalBurn Neo.opt`.
 
   `Genesis Plus GX.opt` switches Sega CD memory to per-game files and `Mupen64Plus-Next.opt` selects Rumble Paks for Nintendo 64. If earlier saves disappear, do not save or format memory—[check the memory settings][core-saves] first.
 
@@ -127,7 +127,7 @@ The reference platform is a Beelink GTR9 Pro with an AMD Ryzen AI Max+ 395 and R
 
 - **[Horror and Rome in Comics][reading-collecting-horror-rome-comics]**
 
-  In [Reading & Collecting, Revision 18][reading-18] (122 tagged PDF/UA-1 pages), open page 5 for horror or page 79 for ancient Rome across 323 entries under 296 title headings (95 horror hardcovers on pages 43–77 and Roman editions on pages 106–111). Locate titles on pages 116–118 and creators on pages 119–122. Page 112 compares two booksellers’ asking prices against a completed auction sale and shows how condition, signatures and buyer fees affect valuation.
+  In [Reading & Collecting, Revision 18][reading-18] (122 tagged PDF 1.7 pages), open page 5 for horror or page 79 for ancient Rome across 323 entries under 296 title headings (95 horror hardcovers on pages 43–77 and Roman editions on pages 106–111). Locate titles on pages 116–118 and creators on pages 119–122. Page 112 compares two booksellers’ asking prices against a completed auction sale and shows how condition, signatures and buyer fees affect valuation.
 
 - **[Print Plan & Collector’s Guide][print-plan-and-collectors-guide]**
 
@@ -135,7 +135,7 @@ The reference platform is a Beelink GTR9 Pro with an AMD Ryzen AI Max+ 395 and R
 
 ## <a id="engineering-conventions"></a>Version and file checks
 
-- **Match the pinned baseline, checkout target and license terms.** All six GTR9 Pro profile repositories—`ry-install`, `ry-verify`, `cachyos-gtr9-iso`, `cachyos-tuning-audit`, `ry-dashboard` (`1.9.0`) and `cachyos-kvm-configuration` (`7.3.0`)—align to profile **7.312.0** alongside `gtr9-postboot-log-analysis` (`7.42.0`). Clone `main` or check out the pinned commit SHA directly (older repository tags can point to superseded releases), invoke `fish`, `bash` or `python3` explicitly because web-uploaded scripts carry `0644` file modes, and review each repository’s `LICENSE` and third-party notices (`MIT`, `CC BY 4.0`, combined `CC BY 4.0` + `SIL OFL 1.1` font terms or custom exclusions; `cachyos-tuning-audit` and `ryanmusante` publish no `LICENSE` file).
+- **Match the pinned baseline, checkout target and license terms.** All six GTR9 Pro profile repositories—`ry-install`, `ry-verify`, `cachyos-gtr9-iso`, `cachyos-tuning-audit`, `ry-dashboard` (`1.9.0`) and `cachyos-kvm-configuration` (`7.3.0`)—align to profile **7.312.0** alongside `gtr9-postboot-log-analysis` (`7.42.0`). Clone `main` or check out the pinned commit SHA directly (older repository tags can point to superseded releases), invoke `fish`, `bash` or `python3` explicitly because GitHub web uploads can strip executable bits to `0644`, and review each repository’s `LICENSE` and third-party notices (`MIT`, `CC BY 4.0`, combined `CC BY 4.0` + `SIL OFL 1.1` font terms or custom exclusions; `cachyos-tuning-audit` and `ryanmusante` publish no `LICENSE` file).
 - **Verify downloaded files.** Download PDFs locally to use internal bookmarks, links and attachments, then compare SHA-256 digests against the README at the same commit. Thirteen of the 14 standalone PDF guides publish SHA-256 checksums (`cachyos-kvm-configuration.pdf` is the lone exception, alongside the three workstation `README.pdf` companions). Repositories also publish SHA-256 digests for `ry-install.fish`, `ry-verify.fish` and `STATIC_SHA` in `cachyos-gtr9-iso`, the generated 18-file manifest and stream digests in `cachyos-tuning-audit`, the October Asuswrt firmware archive in `rt-be92u-ssh-audit`, `profile-backup.fish` and `v6.0.1` / `2.1.0` downloads in `zero-hour-reforged-linux-guide`, installer downloads in `vox-populi-linux-guide`, `retroarch.cfg` and all 14 per-core `.cfg` and `.opt` files.
 - **Reproduce generated reports.** `gtr9-postboot-log-analysis` honors `SOURCE_DATE_EPOCH` and specifies the Python `3.12`–`3.14`, ReportLab `5.0+`, matplotlib `3.11+`, svglib `2.2+`, Pillow `12+`, nine IBM Plex TTF files and matching `zlib` build requirements needed to reproduce byte-identical PDFs.
 
