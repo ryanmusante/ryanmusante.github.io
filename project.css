@@ -19,6 +19,9 @@ main a[id]:not([href]):empty {
   height: 0;
   overflow: hidden;
 }
+/* Stack card metadata onto its own block line across all media modes and hide the inline fallback middot. */
+main > ul > li > p:first-child > span.card-meta { display: block; }
+main > ul > li > p:first-child > span.card-meta > span { display: none; }
 
 @media screen {
   :root {
@@ -34,8 +37,8 @@ main a[id]:not([href]):empty {
     --accent: #7fdfc8;
     --accent-soft: rgba(127, 223, 200, 0.13);
     --link: #93d2fe;
-    --rule: #4f7996;
-    --border-strong: #6596b5;
+    --rule: #537e9c;
+    --border-strong: #699bba;
     --warn: #f5bc71;
     --warn-ink: #ffd499;
     --warn-bg: rgba(245, 188, 113, 0.088);
@@ -140,8 +143,8 @@ main a[id]:not([href]):empty {
       var(--art-hero-rail) left center / 6rem 7.25rem repeat-x content-box,
       linear-gradient(135deg, rgba(16, 30, 43, 0.96) 0%, rgba(21, 39, 55, 0.88) 50%, rgba(13, 25, 36, 0.96) 100%) border-box;
   }
-  /* Compact 72px blueprint header bar on secondary Changelog and 404 views. */
-  main:has(> :is(#project-changelog, #page-not-found))::before {
+  /* Compact 72px blueprint header bar on the secondary Changelog view. */
+  main:has(> #project-changelog)::before {
     height: 4.5rem;
     background:
       var(--art-hero-left) left center / 13rem 4.5rem no-repeat border-box,
@@ -178,7 +181,7 @@ main a[id]:not([href]):empty {
     color: var(--quiet);
     margin: 0;
   }
-  main:has(> nav):not(:has(> #page-not-found)) h1 + p::before {
+  main:has(> nav) h1 + p::before {
     content: "";
     width: 0.48rem;
     height: 0.48rem;
@@ -447,7 +450,6 @@ main a[id]:not([href]):empty {
     letter-spacing: -0.01em;
   }
   main > ul > li > p:first-child > span.card-meta {
-    display: block;
     margin-top: 0.34rem;
     padding-inline-start: 1.24rem;
     font-family: var(--mono);
@@ -483,7 +485,7 @@ main a[id]:not([href]):empty {
   }
   main > ul > li > p:not(:first-child) + p { margin-top: 0.6rem; }
 
-  /* Semantic safety-stop hazard callout: targets only paragraphs explicitly marked with strong.stop (WCAG 1.4.11 >= 3.45:1). */
+  /* Semantic safety-stop hazard callout: targets only paragraphs explicitly marked with strong.stop (WCAG 1.4.11 >= 3.54:1). */
   main > ul > li:has(> p) > p:has(> strong.stop) {
     position: relative;
     margin-top: 0.68rem;
@@ -511,7 +513,7 @@ main a[id]:not([href]):empty {
     color: #fff2de;
   }
 
-  /* Defensive Blueprint Markdown Table Styling. */
+  /* Defensive Blueprint Markdown Table Styling (all cell borders WCAG 1.4.11 >= 3.61:1). */
   .main-content .table-wrapper {
     box-shadow: none;
     border: 1px solid var(--rule);
@@ -527,7 +529,7 @@ main a[id]:not([href]):empty {
   .main-content :is(th, td) {
     background: transparent;
     border-bottom: 1px solid var(--rule);
-    border-inline-start: 1px solid rgba(79, 121, 150, 0.45);
+    border-inline-start: 1px solid var(--rule);
     padding: 0.62rem 0.85rem;
     color: var(--body);
   }
@@ -569,8 +571,8 @@ main a[id]:not([href]):empty {
   }
   main:has(> nav) > p:last-child a { display: inline-block; vertical-align: middle; }
 
-  /* Keep a Changelog 1.1.0 Release Milestone Ledger & Pill Category Badges (WCAG 1.4.11 >= 3.20:1). */
-  main:has(> :is(#project-changelog, #page-not-found)) { max-width: 80ch; margin-inline: auto; }
+  /* Keep a Changelog 1.1.0 Release Milestone Ledger & Pill Category Badges (WCAG 1.4.11 >= 3.48:1). */
+  main:has(> #project-changelog) { max-width: 80ch; margin-inline: auto; }
   #project-changelog + p + p + p {
     display: flex;
     align-items: center;
@@ -722,7 +724,7 @@ main a[id]:not([href]):empty {
       var(--art-hero-rail) left center / 4.8rem 5.8rem repeat-x content-box,
       linear-gradient(135deg, rgba(16, 30, 43, 0.96) 0%, rgba(21, 39, 55, 0.88) 50%, rgba(13, 25, 36, 0.96) 100%) border-box;
   }
-  main:has(> :is(#project-changelog, #page-not-found))::before {
+  main:has(> #project-changelog)::before {
     height: 4rem;
     padding-inline: 11.6rem 0;
     background:
@@ -781,7 +783,7 @@ main a[id]:not([href]):empty {
   }
   main > ul > li:has(> p) > p:first-child {
     padding-inline-end: 1rem;
-    border-inline-end: 1px solid rgba(79, 121, 150, 0.42);
+    border-inline-end: 1px solid var(--rule);
     height: 100%;
   }
   main > ul > li > p:not(:first-child) { grid-column: 2; }
@@ -892,7 +894,7 @@ main a[id]:not([href]):empty {
   html .main-content h2 {
     margin-top: 0.72em;
     padding-bottom: 2pt;
-    border-bottom: 0.75pt solid #9fb1c1;
+    border-bottom: 0.75pt solid #6d8294;
     font-size: 13pt;
   }
   main:has(> nav) h2:not(#version-and-file-checks)::before {
@@ -905,7 +907,7 @@ main a[id]:not([href]):empty {
   html .main-content h3 { margin-top: 0.65em; font-size: 11.25pt; color: #143c6b; }
   main a[href] { color: #143c6b; text-decoration: underline; }
   main :is(p, li) code {
-    border: 0.5pt solid #c6d2dc;
+    border: 0.5pt solid #708598;
     border-radius: 2pt;
     padding-inline: 2pt;
     background: #f5f8fa !important;
@@ -914,11 +916,11 @@ main a[id]:not([href]):empty {
   main :is(p, li) a[href] code {
     color: inherit;
     background: #eef4fa !important;
-    border-color: #7ea0c4;
+    border-color: #5b7fa6;
     text-decoration: underline;
   }
   .main-content table { width: 100%; border-collapse: collapse; margin-block: 0.5em; }
-  .main-content :is(th, td) { border: 0.5pt solid #9fb1c1; padding: 3pt 5pt; text-align: start; }
+  .main-content :is(th, td) { border: 0.5pt solid #6d8294; padding: 3pt 5pt; text-align: start; }
   /* Keep individual project entries and short two-item lists intact while letting multi-item checklists flow naturally. */
   main li, main > ul:not(:has(> li:nth-child(3))) {
     break-inside: avoid;
@@ -936,13 +938,12 @@ main a[id]:not([href]):empty {
     padding-block: 0.21em;
   }
   main > ul > li > p:first-child > span.card-meta {
-    display: block;
     margin-top: 1pt;
     font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
     font-size: 8.25pt;
     color: #3d4b57;
   }
-  main > ul > li:has(> p) + li { border-top: 0.5pt solid #d4dde5; }
+  main > ul > li:has(> p) + li { border-top: 0.5pt solid #7b8fa1; }
   main > ul > li > p {
     display: block;
     margin: 0;

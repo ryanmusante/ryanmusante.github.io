@@ -1,6 +1,6 @@
-# README.md serves both as the GitHub repository README and the Pages home page.
-# Just the Docs 0.12.0 is pinned to an immutable commit.
+# Pinned to the released v0.12.0 commit so upstream pushes cannot alter the site.
 remote_theme: just-the-docs/just-the-docs@2ed4c0af735e95af5c0dcf7a605b07d903005b4e
+
 plugins:
   - jekyll-include-cache
   - jekyll-relative-links
@@ -11,7 +11,7 @@ relative_links:
   enabled: true
   collections: false
 
-# All root source files remain in the repository root. Jekyll checks this
+# All six source files remain in the repository root. Jekyll checks this
 # directory for head_custom.html before falling back to the theme's includes.
 includes_dir: "."
 # Keep the head fragment out of the public site. Retain standard Jekyll 3 Pages exclusions.
@@ -25,17 +25,16 @@ exclude:
   - vendor/gems/
   - vendor/ruby/
 
-color_scheme: dark
-nav_enabled: false
-search_enabled: false
+# Keep Markdown quotes and dashes intact so pasted shell syntax stays plain ASCII.
+kramdown:
+  gfm_quirks: [paragraph_end, no_auto_typographic]
+  smart_quotes: ["apos", "apos", "quot", "quot"]
 
-title: "Ryan Musante · Systems Engineering"
-tagline: "Project index"
-description: "Systems engineering index by Ryan Musante covering 23 verified repositories for CachyOS on the Beelink GTR9 Pro, ASUS RT-BE92U networking, mechanical keyboards and Linux input, Apple TV and Linux gaming, device firmware, book printing and comics."
+title: "Project index"
+description: "Index of Ryan Musante's open-source CachyOS tools, router audits, device profiles and technical guides."
 url: "https://ryanmusante.github.io"
 baseurl: ""
 lang: en-US
-logo: "/apple-touch-icon.png"
 
 author:
   name: "Ryan Musante"
@@ -47,36 +46,29 @@ social:
     - "https://github.com/ryanmusante"
     - "https://orcid.org/0009-0005-6764-258X"
     - "https://www.linkedin.com/in/ryan-musante"
+    - "https://ryanmusante.com"
 
-# Markdown pages supply their own visible first-level heading.
+# Both Markdown files supply their own visible first-level heading.
 titles_from_headings:
   strip_title: false
 
-# Match the punctuation in the GitHub-rendered Markdown.
-kramdown:
-  gfm_quirks: [paragraph_end, no_auto_typographic]
-  smart_quotes: ["apos", "apos", "quot", "quot"]
+# Single-page index with an inline section list. No sidebar or client-side search index.
+color_scheme: dark
+nav_enabled: false
+search_enabled: false
+heading_anchors: true
+back_to_top: false
+enable_copy_code_button: false
 
 defaults:
   - scope:
-      path: README.md
+      path: ""
     values:
       layout: default
       has_toc: false
-      image: "/social-card.png"
   - scope:
       path: CHANGELOG.md
     values:
       layout: default
       has_toc: false
-      image: "/social-card.png"
       description: "Release history of the Ryan Musante · Systems Engineering project index, including 25-repository catalog reconciliations, pinned source revisions, stylesheet architecture and historical commits."
-  - scope:
-      path: 404.md
-    values:
-      layout: default
-      has_toc: false
-      nav_exclude: true
-      search_exclude: true
-      image: "/social-card.png"
-      description: "Directory navigation for Ryan Musante · Systems Engineering repositories and verified project sections."

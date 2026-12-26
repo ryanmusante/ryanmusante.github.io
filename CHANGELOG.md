@@ -4,22 +4,39 @@
 
 This history of the project index follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) and uses Pacific dates. Version 1.4.0 assigned release numbers to 1.0.0–1.3.0 using their original commit dates. Four groups of releases each share a commit—1.5.0–1.5.2, 1.7.1–1.7.2, 1.8.3–1.8.5 and 1.8.7–1.8.10.
 
-**Earlier releases** [1.9.x](#196---2026-12-25) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
+**Earlier releases** [1.9.x](#197---2026-12-25) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
 
 ## [Unreleased]
+
+## [1.9.7] - 2026-12-25
+
+### Added <a id="added-in-197"></a>
+
+- Appended a release cache-buster (`?v=1.9.7`) to `project.css` in `head_custom.html`, added an inline fallback metadata separator (`span.meta-sep`) across all 23 project cards for GitHub’s class-stripping Markdown viewer and Reader Mode, and linked `https://ryanmusante.com` in Schema.org `sameAs` and `_config.yml` `social.links`.
+
+### Changed <a id="changed-in-197"></a>
+
+- Restored the strict six-file root layout in `ryanmusante.github.io` and two-file root layout in the companion [`ryanmusante` profile overview](https://github.com/ryanmusante/ryanmusante) (`REV 1.9.7`, following commit [`ddc0cd1`](https://github.com/ryanmusante/ryanmusante/commit/ddc0cd1f0ec992fd0012707269a4c617bff58fa6)), replaced asymmetric per-row `[notes]` links in `ryanmusante/README.md` with symmetric domain-heading deep links across all six numbered sections, and promoted `span.card-meta { display: block }` into the unscoped base stylesheet.
+
+### Removed <a id="removed-in-197"></a>
+
+- Removed the five extra files introduced in `1.9.6` (`404.md`, `apple-touch-icon.png`, `robots.txt` and `social-card.png` from `ryanmusante.github.io`, plus `LICENSE` from `ryanmusante`) along with their `_config.yml`, `head_custom.html` and `#page-not-found` stylesheet references, and removed redundant repository slugs from the `ry-install`, `ry-verify` and `ry-dashboard` card headers.
+
+### Fixed <a id="fixed-in-197"></a>
+
+- Eliminated inline title concatenation across all 23 project cards, scoped Schema.org `ProfilePage` JSON-LD strictly to `/` (`page.url == "/"`), raised `--rule` (`#537e9c`), card/table vertical dividers and all `@media print` structural borders above WCAG 2.2 SC 1.4.11 (`>= 3.0:1`), restored the `ryanmusante` no-`LICENSE` note in **Version and file checks**, corrected the version 1.9.5 commit URL to [`ec606c5`](https://github.com/ryanmusante/ryanmusante.github.io/commit/ec606c5a2bc13431652767336a4b350eb1d18fb8) and recorded commit [`e8c8760`](https://github.com/ryanmusante/ryanmusante.github.io/commit/e8c87604377811ec967be4907f4214f535428c96) for version 1.9.6.
 
 ## [1.9.6] - 2026-12-25
 
 ### Added <a id="added-in-196"></a>
 
-- Enabled `jekyll-sitemap` in `_config.yml`, added a blueprint-styled custom `404.md` (`/404.html`) and `robots.txt`, and generated `1200 × 630` `social-card.png` and `180 × 180` `apple-touch-icon.png` assets for OpenGraph and iOS Home Screen previews.
-- Added `<meta name="color-scheme" content="dark">`, `<link rel="me">` identity verification tags (`github.com/ryanmusante` and ORCID `0009-0005-6764-258X`) and Schema.org `ProfilePage` / `Person` JSON-LD structured data to `head_custom.html` alongside `author` and `social` links in `_config.yml`.
-- Added `@media screen and (prefers-contrast: more)` accessibility rules and defensive Markdown `<table>` styles to `project.css`, canonical repository slug and release metadata (`span.card-meta`) on every project card, Keep a Changelog `1.1.0` `/compare/` reference links across all tagged releases, an `MIT` `LICENSE` file in the companion [`ryanmusante` profile repository](https://github.com/ryanmusante/ryanmusante) and ISO 14289-1:2014 (PDF/UA-1) versus ISO 32000-1 (PDF 1.7) guidance in **Version and file checks**.
+- Enabled `jekyll-sitemap` alongside `author` and `social` metadata in `_config.yml`, added `<meta name="color-scheme" content="dark">`, `<link rel="me">` identity verification tags (`github.com/ryanmusante` and ORCID `0009-0005-6764-258X`) and Schema.org `ProfilePage` / `Person` JSON-LD structured data to `head_custom.html`, and briefly introduced `404.md`, `robots.txt`, `apple-touch-icon.png`, `social-card.png` and a profile `LICENSE` file (removed in `1.9.7` to preserve the six-file and two-file root layouts).
+- Added `@media screen and (prefers-contrast: more)` accessibility rules and defensive Markdown `<table>` styles to `project.css`, release metadata (`span.card-meta`) on every project card, Keep a Changelog `1.1.0` `/compare/` reference links across all tagged releases and ISO 14289-1:2014 (PDF/UA-1) versus ISO 32000-1 (PDF 1.7) guidance in **Version and file checks**.
 
 ### Changed <a id="changed-in-196"></a>
 
-- Consolidated all five `:root` surface and border custom properties (`--paper-elev`, `--panel`, `--accent-soft`, `--rule` and `--border-strong`) across `project.css`, normalized intermediate font weights to standard OpenType `600` and `700` steps, harmonized the **Networking** heading (`#networking` while preserving `#network`) and noted Fish `4.x` (`4.10.0`) compatibility plus CachyOS `7.3.9`–`7.3.10` kernel mirror checks.
-- Synchronized the companion [`ryanmusante` profile overview](https://github.com/ryanmusante/ryanmusante) (`REV 1.9.6`) with immutable reviewed commit SHAs, index section deep links, aligned `01–02` row ordering and a dedicated **Architecture Index & Profile Repositories** table accounting explicitly for all 25 public repositories.
+- Consolidated `:root` surface and border custom properties (`--paper-elev`, `--panel`, `--accent-soft`, `--rule` and `--border-strong`) across `project.css`, normalized intermediate font weights to standard OpenType `600` and `700` steps, harmonized the **Networking** heading (`#networking` while preserving `#network`) and noted Fish `4.x` (`4.10.0`) compatibility plus CachyOS `7.3.9`–`7.3.10` kernel mirror checks.
+- Synchronized the companion [`ryanmusante` profile overview](https://github.com/ryanmusante/ryanmusante) (`REV 1.9.6`) with immutable reviewed commit SHAs, aligned `01–02` row ordering and a dedicated **Architecture Index & Profile Repositories** table accounting explicitly for all 25 public repositories.
 
 ### Removed <a id="removed-in-196"></a>
 
@@ -27,8 +44,9 @@ This history of the project index follows [Keep a Changelog 1.1.0](https://keepa
 
 ### Fixed <a id="fixed-in-196"></a>
 
-- Raised all seven remaining translucent `rgba(...)` pill and safety-hazard borders in `project.css` (`.stop` reboot callout, navigation and section number badges and Keep a Changelog `+ Added`, `~ Changed`, `✓ Fixed` and `− Removed` category pills) above `3.20:1` to clear WCAG 2.2 SC 1.4.11 (`>= 3.0:1`), hardened `.skip-to-main` focus visibility (`z-index: 100`) and declared `color-scheme: light` in `@media print`.
-- Replaced multi-node title coordinates and collapsed whitespace in `hero-blueprint.svg` with unified `<tspan>` flow, right-anchored `text-anchor="end"` node telemetry, exact `140px = 140px` bilateral node symmetry and an exact `14` standalone + `3` companion PDF `<desc>` tally, and recorded commit [ec606c5](https://github.com/ryanmusante/ryanmusante.github.io/commit/ec606c5a2bc12f1db9c4b0e9e4c8044e4a5b2c1a) for version 1.9.5.
+- Raised seven translucent `rgba(...)` pill and safety-hazard borders in `project.css` (`.stop` reboot callout, navigation and section number badges and Keep a Changelog `+ Added`, `~ Changed`, `✓ Fixed` and `− Removed` category pills) above `3.20:1` to clear WCAG 2.2 SC 1.4.11 (`>= 3.0:1`), hardened `.skip-to-main` focus visibility (`z-index: 100`), declared `color-scheme: light` in `@media print`, unified `<tspan>` title coordinates and `140px = 140px` bilateral node symmetry in `hero-blueprint.svg` and recorded commit [`ec606c5`](https://github.com/ryanmusante/ryanmusante.github.io/commit/ec606c5a2bc13431652767336a4b350eb1d18fb8) for version 1.9.5.
+
+Source commit · [e8c8760](https://github.com/ryanmusante/ryanmusante.github.io/commit/e8c87604377811ec967be4907f4214f535428c96)
 
 ## [1.9.5] - 2026-12-25
 
@@ -42,7 +60,7 @@ This history of the project index follows [Keep a Changelog 1.1.0](https://keepa
 - Raised the dual-cap hero deck container threshold from `46rem` to `50rem` so the index’s repeating `6rem` Vernier scale always renders at least one complete cycle (`>= 102px` `content-box`), vertically aligned `.anchor-heading` permalink icons with padded `<h2>` and `<h3>` text baselines, enforced a `24px` minimum target height on changelog range pills and added `CanvasText` borders to changelog and checklist containers under `forced-colors: active`.
 - Pointed the `Earlier releases` `[1.9.x]` quick-jump pill to the top of the `1.9.x` series (`#195---2026-12-25`), removed spaces around the introductory em-dash and recorded commit [713b4e8](https://github.com/ryanmusante/ryanmusante.github.io/commit/713b4e89b036100a08356a3b0e382254b39a2665) for version 1.9.4.
 
-Source commit · [ec606c5](https://github.com/ryanmusante/ryanmusante.github.io/commit/ec606c5a2bc1)
+Source commit · [ec606c5](https://github.com/ryanmusante/ryanmusante.github.io/commit/ec606c5a2bc13431652767336a4b350eb1d18fb8)
 
 ## [1.9.4] - 2026-12-25
 
@@ -477,8 +495,9 @@ Source commit · [eaafc15](https://github.com/ryanmusante/ryanmusante.github.io/
 
 [Back to top](#project-changelog) · [Return to the project index](README.md)
 
-[Unreleased]: https://github.com/ryanmusante/ryanmusante.github.io/compare/ec606c5...HEAD
-[1.9.6]: https://github.com/ryanmusante/ryanmusante.github.io/compare/ec606c5...HEAD
+[Unreleased]: https://github.com/ryanmusante/ryanmusante.github.io/compare/e8c8760...HEAD
+[1.9.7]: https://github.com/ryanmusante/ryanmusante.github.io/compare/e8c8760...HEAD
+[1.9.6]: https://github.com/ryanmusante/ryanmusante.github.io/compare/ec606c5...e8c8760
 [1.9.5]: https://github.com/ryanmusante/ryanmusante.github.io/compare/713b4e8...ec606c5
 [1.9.4]: https://github.com/ryanmusante/ryanmusante.github.io/compare/cf9d422...713b4e8
 [1.9.3]: https://github.com/ryanmusante/ryanmusante.github.io/compare/afdc4eb...cf9d422
