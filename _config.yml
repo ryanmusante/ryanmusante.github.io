@@ -5,18 +5,18 @@ plugins:
   - jekyll-include-cache
   - jekyll-relative-links
   - jekyll-seo-tag
+  - jekyll-sitemap
 
 relative_links:
   enabled: true
   collections: false
 
-# All six source files remain in the repository root. Jekyll checks this
+# All root source files remain in the repository root. Jekyll checks this
 # directory for head_custom.html before falling back to the theme's includes.
 includes_dir: "."
-# Keep the head fragment out of the public site. Retain standard Pages exclusions.
+# Keep the head fragment out of the public site. Retain standard Jekyll 3 Pages exclusions.
 exclude:
   - head_custom.html
-  - CNAME
   - Gemfile
   - Gemfile.lock
   - node_modules
@@ -35,8 +35,20 @@ description: "Systems engineering index by Ryan Musante covering 23 verified rep
 url: "https://ryanmusante.github.io"
 baseurl: ""
 lang: en-US
+logo: "/apple-touch-icon.png"
 
-# Both Markdown files supply their own visible first-level heading.
+author:
+  name: "Ryan Musante"
+  url: "https://ryanmusante.github.io"
+
+social:
+  name: "Ryan Musante"
+  links:
+    - "https://github.com/ryanmusante"
+    - "https://orcid.org/0009-0005-6764-258X"
+    - "https://www.linkedin.com/in/ryan-musante"
+
+# Markdown pages supply their own visible first-level heading.
 titles_from_headings:
   strip_title: false
 
@@ -51,9 +63,20 @@ defaults:
     values:
       layout: default
       has_toc: false
+      image: "/social-card.png"
   - scope:
       path: CHANGELOG.md
     values:
       layout: default
       has_toc: false
+      image: "/social-card.png"
       description: "Release history of the Ryan Musante · Systems Engineering project index, including 25-repository catalog reconciliations, pinned source revisions, stylesheet architecture and historical commits."
+  - scope:
+      path: 404.md
+    values:
+      layout: default
+      has_toc: false
+      nav_exclude: true
+      search_exclude: true
+      image: "/social-card.png"
+      description: "Directory navigation for Ryan Musante · Systems Engineering repositories and verified project sections."

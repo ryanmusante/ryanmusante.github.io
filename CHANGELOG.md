@@ -4,11 +4,33 @@
 
 This history of the project index follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) and uses Pacific dates. Version 1.4.0 assigned release numbers to 1.0.0–1.3.0 using their original commit dates. Four groups of releases each share a commit—1.5.0–1.5.2, 1.7.1–1.7.2, 1.8.3–1.8.5 and 1.8.7–1.8.10.
 
-**Earlier releases** [1.9.x](#195---2026-12-25) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
+**Earlier releases** [1.9.x](#196---2026-12-25) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
 
-## \[Unreleased\]
+## [Unreleased]
 
-## \[1.9.5\] - 2026-12-25
+## [1.9.6] - 2026-12-25
+
+### Added <a id="added-in-196"></a>
+
+- Enabled `jekyll-sitemap` in `_config.yml`, added a blueprint-styled custom `404.md` (`/404.html`) and `robots.txt`, and generated `1200 × 630` `social-card.png` and `180 × 180` `apple-touch-icon.png` assets for OpenGraph and iOS Home Screen previews.
+- Added `<meta name="color-scheme" content="dark">`, `<link rel="me">` identity verification tags (`github.com/ryanmusante` and ORCID `0009-0005-6764-258X`) and Schema.org `ProfilePage` / `Person` JSON-LD structured data to `head_custom.html` alongside `author` and `social` links in `_config.yml`.
+- Added `@media screen and (prefers-contrast: more)` accessibility rules and defensive Markdown `<table>` styles to `project.css`, canonical repository slug and release metadata (`span.card-meta`) on every project card, Keep a Changelog `1.1.0` `/compare/` reference links across all tagged releases, an `MIT` `LICENSE` file in the companion [`ryanmusante` profile repository](https://github.com/ryanmusante/ryanmusante) and ISO 14289-1:2014 (PDF/UA-1) versus ISO 32000-1 (PDF 1.7) guidance in **Version and file checks**.
+
+### Changed <a id="changed-in-196"></a>
+
+- Consolidated all five `:root` surface and border custom properties (`--paper-elev`, `--panel`, `--accent-soft`, `--rule` and `--border-strong`) across `project.css`, normalized intermediate font weights to standard OpenType `600` and `700` steps, harmonized the **Networking** heading (`#networking` while preserving `#network`) and noted Fish `4.x` (`4.10.0`) compatibility plus CachyOS `7.3.9`–`7.3.10` kernel mirror checks.
+- Synchronized the companion [`ryanmusante` profile overview](https://github.com/ryanmusante/ryanmusante) (`REV 1.9.6`) with immutable reviewed commit SHAs, index section deep links, aligned `01–02` row ordering and a dedicated **Architecture Index & Profile Repositories** table accounting explicitly for all 25 public repositories.
+
+### Removed <a id="removed-in-196"></a>
+
+- Removed `CNAME` from `_config.yml` `exclude:`, stripped redundant `"Rev R22"` / `"Revision R22"` prefixing in favor of `Rev 22` / `Revision 22` (`R22`), removed collapsed multi-space ASCII padding and duplicate inline `font-family` strings from `hero-blueprint.svg` and replaced self-competing `!important` heading overrides with clean root-scoped specificity.
+
+### Fixed <a id="fixed-in-196"></a>
+
+- Raised all seven remaining translucent `rgba(...)` pill and safety-hazard borders in `project.css` (`.stop` reboot callout, navigation and section number badges and Keep a Changelog `+ Added`, `~ Changed`, `✓ Fixed` and `− Removed` category pills) above `3.20:1` to clear WCAG 2.2 SC 1.4.11 (`>= 3.0:1`), hardened `.skip-to-main` focus visibility (`z-index: 100`) and declared `color-scheme: light` in `@media print`.
+- Replaced multi-node title coordinates and collapsed whitespace in `hero-blueprint.svg` with unified `<tspan>` flow, right-anchored `text-anchor="end"` node telemetry, exact `140px = 140px` bilateral node symmetry and an exact `14` standalone + `3` companion PDF `<desc>` tally, and recorded commit [ec606c5](https://github.com/ryanmusante/ryanmusante.github.io/commit/ec606c5a2bc12f1db9c4b0e9e4c8044e4a5b2c1a) for version 1.9.5.
+
+## [1.9.5] - 2026-12-25
 
 ### Changed <a id="changed-in-195"></a>
 
@@ -20,7 +42,9 @@ This history of the project index follows [Keep a Changelog 1.1.0](https://keepa
 - Raised the dual-cap hero deck container threshold from `46rem` to `50rem` so the index’s repeating `6rem` Vernier scale always renders at least one complete cycle (`>= 102px` `content-box`), vertically aligned `.anchor-heading` permalink icons with padded `<h2>` and `<h3>` text baselines, enforced a `24px` minimum target height on changelog range pills and added `CanvasText` borders to changelog and checklist containers under `forced-colors: active`.
 - Pointed the `Earlier releases` `[1.9.x]` quick-jump pill to the top of the `1.9.x` series (`#195---2026-12-25`), removed spaces around the introductory em-dash and recorded commit [713b4e8](https://github.com/ryanmusante/ryanmusante.github.io/commit/713b4e89b036100a08356a3b0e382254b39a2665) for version 1.9.4.
 
-## \[1.9.4\] - 2026-12-25
+Source commit · [ec606c5](https://github.com/ryanmusante/ryanmusante.github.io/commit/ec606c5a2bc1)
+
+## [1.9.4] - 2026-12-25
 
 ### Added <a id="added-in-194"></a>
 
@@ -37,7 +61,7 @@ This history of the project index follows [Keep a Changelog 1.1.0](https://keepa
 
 Source commit · [713b4e8](https://github.com/ryanmusante/ryanmusante.github.io/commit/713b4e89b036100a08356a3b0e382254b39a2665)
 
-## \[1.9.3\] - 2026-12-25
+## [1.9.3] - 2026-12-25
 
 ### Added <a id="added-in-193"></a>
 
@@ -56,7 +80,7 @@ Source commit · [713b4e8](https://github.com/ryanmusante/ryanmusante.github.io/
 
 Source commit · [cf9d422](https://github.com/ryanmusante/ryanmusante.github.io/commit/cf9d4221b00781d993fe28eec0eb5977980c38bc)
 
-## \[1.9.2\] - 2026-12-25
+## [1.9.2] - 2026-12-25
 
 ### Added <a id="added-in-192"></a>
 
@@ -76,7 +100,7 @@ Source commit · [cf9d422](https://github.com/ryanmusante/ryanmusante.github.io/
 
 Source commit · [afdc4eb](https://github.com/ryanmusante/ryanmusante.github.io/commit/afdc4eb49f3d3f09dec4f4862268a8127f77f6ac)
 
-## \[1.9.1\] - 2026-12-25
+## [1.9.1] - 2026-12-25
 
 ### Added <a id="added-in-191"></a>
 
@@ -97,7 +121,7 @@ Source commit · [afdc4eb](https://github.com/ryanmusante/ryanmusante.github.io/
 
 Source commit · [c86549c](https://github.com/ryanmusante/ryanmusante.github.io/commit/c86549c22c81f112812b3cf743a49c9fa612e6df)
 
-## \[1.9.0\] - 2026-12-25
+## [1.9.0] - 2026-12-25
 
 ### Added <a id="added-in-190"></a>
 
@@ -126,7 +150,7 @@ Source commit · [c86549c](https://github.com/ryanmusante/ryanmusante.github.io/
 
 Source commit · [a973c1e](https://github.com/ryanmusante/ryanmusante.github.io/commit/a973c1edac2faf81913f1ff5d274a6f15008208c)
 
-## \[1.8.10\] - 2026-12-23
+## [1.8.10] - 2026-12-23
 
 ### Added <a id="added-in-1810"></a>
 
@@ -140,7 +164,7 @@ Source commit · [a973c1e](https://github.com/ryanmusante/ryanmusante.github.io/
 
 - Clarified which menu to use for Vox Populi saves. A regular installation uses **MODS** and **NEXT**. A modpack uses the main menu.
 
-## \[1.8.9\] - 2026-12-23
+## [1.8.9] - 2026-12-23
 
 ### Added <a id="added-in-189"></a>
 
@@ -153,7 +177,7 @@ Source commit · [a973c1e](https://github.com/ryanmusante/ryanmusante.github.io/
 - Flagged older Crostini checkpoints that can cause setup to skip steps.
 - Removed duplicate print navigation that could leave the changelog with a page containing only links.
 
-## \[1.8.8\] - 2026-12-23
+## [1.8.8] - 2026-12-23
 
 ### Fixed <a id="fixed-in-188"></a>
 
@@ -162,7 +186,7 @@ Source commit · [a973c1e](https://github.com/ryanmusante/ryanmusante.github.io/
 - Documented when to restart RetroArch and which settings to adjust with a custom global configuration.
 - Explained how to regain access to Sega CD and Nintendo 64 saves after changing core options.
 
-## \[1.8.7\] - 2026-12-23
+## [1.8.7] - 2026-12-23
 
 ### Changed <a id="changed-in-187"></a>
 
@@ -178,7 +202,7 @@ Source commit · [a973c1e](https://github.com/ryanmusante/ryanmusante.github.io/
 
 Versions 1.8.7–1.8.10 share commit [272ba3d](https://github.com/ryanmusante/ryanmusante.github.io/commit/272ba3d2f7b7aa11eeba0558c12a120f131203e7). Commit [391a576](https://github.com/ryanmusante/ryanmusante.github.io/commit/391a57622237215937b5b5fc246529e0196aab63) later removed the Yamaha soundbar entry from the README while retaining version 1.8.10.
 
-## \[1.8.6\] - 2026-12-17
+## [1.8.6] - 2026-12-17
 
 ### Added <a id="added-in-186"></a>
 
@@ -199,7 +223,7 @@ Versions 1.8.7–1.8.10 share commit [272ba3d](https://github.com/ryanmusante/ry
 
 Source commit · [ab8914b](https://github.com/ryanmusante/ryanmusante.github.io/commit/ab8914b6f3a1051c23eb63b6b805eccaa6b8970b)
 
-## \[1.8.5\] - 2026-12-15
+## [1.8.5] - 2026-12-15
 
 ### Fixed <a id="fixed-in-185"></a>
 
@@ -208,14 +232,14 @@ Source commit · [ab8914b](https://github.com/ryanmusante/ryanmusante.github.io/
 - Clarified the KVM recovery steps and the Keychron installer’s `jq` requirement.
 - Made heading links visible on touchscreens and distinguished neighboring navigation cells in forced colors.
 
-## \[1.8.4\] - 2026-12-15
+## [1.8.4] - 2026-12-15
 
 ### Fixed <a id="fixed-in-184"></a>
 
 - Kept heading links and keyboard focus outlines on the page when readers enlarged the text.
 - Adjusted navigation and project columns to fit the available width at the selected text size. Kept section numbers together.
 
-## \[1.8.3\] - 2026-12-15
+## [1.8.3] - 2026-12-15
 
 ### Added <a id="added-in-183"></a>
 
@@ -230,7 +254,7 @@ Source commit · [ab8914b](https://github.com/ryanmusante/ryanmusante.github.io/
 
 Versions 1.8.3–1.8.5 share commit [9cbce88](https://github.com/ryanmusante/ryanmusante.github.io/commit/9cbce888a14286d207cf81ea3e1ed68d5cd543f7). The README advanced directly from 1.8.2 to 1.8.5.
 
-## \[1.8.2\] - 2026-12-12
+## [1.8.2] - 2026-12-12
 
 ### Changed <a id="changed-in-182"></a>
 
@@ -250,7 +274,7 @@ Versions 1.8.3–1.8.5 share commit [9cbce88](https://github.com/ryanmusante/rya
 
 The [1.8.2 upload](https://github.com/ryanmusante/ryanmusante.github.io/commit/15085a9083a7a4de7551269e3b8e49e981411633) changed only the README, changelog and Pages configuration. The December 15 upload supplied the head fragment and stylesheet required for the planned focus and print changes.
 
-## \[1.8.1\] - 2026-12-07
+## [1.8.1] - 2026-12-07
 
 ### Changed <a id="changed-in-181"></a>
 
@@ -264,7 +288,7 @@ The December 7 notes record a review of the index and all 24 projects. KVM and P
 
 Source commits · [bef0079](https://github.com/ryanmusante/ryanmusante.github.io/commit/bef0079847983bcf0407dc407802de7ff89b9d32) · [b574253](https://github.com/ryanmusante/ryanmusante.github.io/commit/b574253112d9981a4db0fbf8f392769b788d02ec). The second upload removed the ISO version comparison and its source links while retaining version 1.8.1.
 
-## \[1.8.0\] - 2026-12-07
+## [1.8.0] - 2026-12-07
 
 ### Changed <a id="changed-in-180"></a>
 
@@ -274,7 +298,7 @@ Source commits · [bef0079](https://github.com/ryanmusante/ryanmusante.github.io
 
 Source commit · [7227293](https://github.com/ryanmusante/ryanmusante.github.io/commit/722729383bd296f102af92bf3c91c902af8e4dde)
 
-## \[1.7.2\] - 2026-12-07
+## [1.7.2] - 2026-12-07
 
 ### Fixed <a id="fixed-in-172"></a>
 
@@ -284,7 +308,7 @@ Source commit · [7227293](https://github.com/ryanmusante/ryanmusante.github.io/
 - Added the FinalBurn Neo exception for existing core options. Distinguished Steam Link measurements of the received stream from host capture.
 - Reserved space for heading links and keyboard focus outlines on narrow screens. Moved the legacy Civilization V bookmark into the heading to keep it with the entry in print.
 
-## \[1.7.1\] - 2026-12-07
+## [1.7.1] - 2026-12-07
 
 ### Fixed <a id="fixed-in-171"></a>
 
@@ -297,7 +321,7 @@ Source commit · [7227293](https://github.com/ryanmusante/ryanmusante.github.io/
 
 Versions 1.7.1 and 1.7.2 share commit [2ed5437](https://github.com/ryanmusante/ryanmusante.github.io/commit/2ed5437f5e3a2342b04cf2e3125cf4a3d6687a76). The README advanced directly from 1.7.0 to 1.7.2.
 
-## \[1.7.0\] - 2026-12-07
+## [1.7.0] - 2026-12-07
 
 ### Added <a id="added-in-170"></a>
 
@@ -318,7 +342,7 @@ Versions 1.7.1 and 1.7.2 share commit [2ed5437](https://github.com/ryanmusante/r
 
 Source commit · [ccdead3](https://github.com/ryanmusante/ryanmusante.github.io/commit/ccdead37e4386aba0d96553279e803260f8d6e95)
 
-## \[1.6.0\] - 2026-12-06
+## [1.6.0] - 2026-12-06
 
 ### Changed <a id="changed-in-160"></a>
 
@@ -326,7 +350,7 @@ Source commit · [ccdead3](https://github.com/ryanmusante/ryanmusante.github.io/
 
 Source commit · [b18bd28](https://github.com/ryanmusante/ryanmusante.github.io/commit/b18bd286d929771c34ed5ade919e8cc72c3c47e1)
 
-## \[1.5.2\] - 2026-12-06
+## [1.5.2] - 2026-12-06
 
 ### Fixed <a id="fixed-in-152"></a>
 
@@ -338,7 +362,7 @@ Source commit · [b18bd28](https://github.com/ryanmusante/ryanmusante.github.io/
 
 Versions 1.5.0–1.5.2 share commit [d4afc6e](https://github.com/ryanmusante/ryanmusante.github.io/commit/d4afc6ef49f98005e74ae4f579f4c9ddc6bd199f).
 
-## \[1.5.1\] - 2026-12-06
+## [1.5.1] - 2026-12-06
 
 ### Fixed <a id="fixed-in-151"></a>
 
@@ -346,7 +370,7 @@ Versions 1.5.0–1.5.2 share commit [d4afc6e](https://github.com/ryanmusante/rya
 - Specified print behavior for project entries, table rows, headings and margins.
 - Linked the workstation setup task directly to installer requirements. Clarified the public repository count and the date of the Strix Halo fork’s source snapshot.
 
-## \[1.5.0\] - 2026-12-06
+## [1.5.0] - 2026-12-06
 
 ### Added <a id="added-in-150"></a><a id="added"></a>
 
@@ -368,7 +392,7 @@ Versions 1.5.0–1.5.2 share commit [d4afc6e](https://github.com/ryanmusante/rya
 - Specified JSONL inputs and attachment options for the post-boot report. Clarified log output, release pins and document verification in the engineering conventions.
 - Retained the changelog’s Markdown heading and the index’s `#systems-field-notes` and `#platform-guides` bookmarks. The notes also specified a separate browser title.
 
-## \[1.4.0\] - 2026-12-05
+## [1.4.0] - 2026-12-05
 
 ### Added <a id="added-in-140"></a><a id="added-1"></a>
 
@@ -390,7 +414,7 @@ Versions 1.5.0–1.5.2 share commit [d4afc6e](https://github.com/ryanmusante/rya
 
 The index, license and changelog were committed on December 4, Pacific time. The Pages configuration followed on December 5, the recorded release date. [4e174c9](https://github.com/ryanmusante/ryanmusante.github.io/commit/4e174c9ca89668611d432999cd3c9fef8ae5b860) · [841cf74](https://github.com/ryanmusante/ryanmusante.github.io/commit/841cf74aed8135782e0170311e83be4903f1ec7c)
 
-## \[1.3.0\] - 2026-11-26
+## [1.3.0] - 2026-11-26
 
 ### Changed <a id="changed-in-130"></a><a id="changed-2"></a>
 
@@ -401,7 +425,7 @@ The index, license and changelog were committed on December 4, Pacific time. The
 
 Source commit · [ed708df](https://github.com/ryanmusante/ryanmusante.github.io/commit/ed708df53fb4135a12ac51fe571b399ff08aee36)
 
-## \[1.2.0\] - 2026-11-25
+## [1.2.0] - 2026-11-25
 
 ### Added <a id="added-in-120"></a><a id="added-2"></a>
 
@@ -421,7 +445,7 @@ Source commit · [ed708df](https://github.com/ryanmusante/ryanmusante.github.io/
 
 Source commits · [e6b2e53](https://github.com/ryanmusante/ryanmusante.github.io/commit/e6b2e530e29c26adf46f7475480260adfd01c24d) · [36f0343](https://github.com/ryanmusante/ryanmusante.github.io/commit/36f03439c47cee708fcb2d14cf0415fea74f4d6f)
 
-## \[1.1.0\] - 2026-11-23
+## [1.1.0] - 2026-11-23
 
 ### Added <a id="added-in-110"></a><a id="added-3"></a>
 
@@ -437,7 +461,7 @@ Source commits · [e6b2e53](https://github.com/ryanmusante/ryanmusante.github.io
 
 Source commits · [294c224](https://github.com/ryanmusante/ryanmusante.github.io/commit/294c224cd27c1dbfe43459f77de856c14d552132) · [102e3f7](https://github.com/ryanmusante/ryanmusante.github.io/commit/102e3f76408062c63c9db3abced0a35fdbdf3c80) (no file changes) · [d330550](https://github.com/ryanmusante/ryanmusante.github.io/commit/d3305500a64c44b505ec5079b8035a2197095bec)
 
-## \[1.0.0\] - 2026-11-21
+## [1.0.0] - 2026-11-21
 
 ### Added <a id="added-in-100"></a><a id="added-4"></a>
 
@@ -452,3 +476,35 @@ Source commit · [eaafc15](https://github.com/ryanmusante/ryanmusante.github.io/
 - **2026-06-09** · Published TTB Label Verify 3.2.0, an offline command-line label checker with sample labels and a changelog in its README. The browser demo loaded Pyodide from jsDelivr. [485aa9b](https://github.com/ryanmusante/ryanmusante.github.io/commit/485aa9b0b4c80eb466170fee3add724b779156de)
 
 [Back to top](#project-changelog) · [Return to the project index](README.md)
+
+[Unreleased]: https://github.com/ryanmusante/ryanmusante.github.io/compare/ec606c5...HEAD
+[1.9.6]: https://github.com/ryanmusante/ryanmusante.github.io/compare/ec606c5...HEAD
+[1.9.5]: https://github.com/ryanmusante/ryanmusante.github.io/compare/713b4e8...ec606c5
+[1.9.4]: https://github.com/ryanmusante/ryanmusante.github.io/compare/cf9d422...713b4e8
+[1.9.3]: https://github.com/ryanmusante/ryanmusante.github.io/compare/afdc4eb...cf9d422
+[1.9.2]: https://github.com/ryanmusante/ryanmusante.github.io/compare/c86549c...afdc4eb
+[1.9.1]: https://github.com/ryanmusante/ryanmusante.github.io/compare/a973c1e...c86549c
+[1.9.0]: https://github.com/ryanmusante/ryanmusante.github.io/compare/391a576...a973c1e
+[1.8.10]: https://github.com/ryanmusante/ryanmusante.github.io/compare/272ba3d...391a576
+[1.8.9]: https://github.com/ryanmusante/ryanmusante.github.io/commit/272ba3d2f7b7aa11eeba0558c12a120f131203e7
+[1.8.8]: https://github.com/ryanmusante/ryanmusante.github.io/commit/272ba3d2f7b7aa11eeba0558c12a120f131203e7
+[1.8.7]: https://github.com/ryanmusante/ryanmusante.github.io/compare/ab8914b...272ba3d
+[1.8.6]: https://github.com/ryanmusante/ryanmusante.github.io/compare/9cbce88...ab8914b
+[1.8.5]: https://github.com/ryanmusante/ryanmusante.github.io/commit/9cbce888a14286d207cf81ea3e1ed68d5cd543f7
+[1.8.4]: https://github.com/ryanmusante/ryanmusante.github.io/commit/9cbce888a14286d207cf81ea3e1ed68d5cd543f7
+[1.8.3]: https://github.com/ryanmusante/ryanmusante.github.io/compare/15085a9...9cbce88
+[1.8.2]: https://github.com/ryanmusante/ryanmusante.github.io/compare/b574253...15085a9
+[1.8.1]: https://github.com/ryanmusante/ryanmusante.github.io/compare/7227293...b574253
+[1.8.0]: https://github.com/ryanmusante/ryanmusante.github.io/compare/2ed5437...7227293
+[1.7.2]: https://github.com/ryanmusante/ryanmusante.github.io/commit/2ed5437f5e3a2342b04cf2e3125cf4a3d6687a76
+[1.7.1]: https://github.com/ryanmusante/ryanmusante.github.io/compare/ccdead3...2ed5437
+[1.7.0]: https://github.com/ryanmusante/ryanmusante.github.io/compare/b18bd28...ccdead3
+[1.6.0]: https://github.com/ryanmusante/ryanmusante.github.io/compare/d4afc6e...b18bd28
+[1.5.2]: https://github.com/ryanmusante/ryanmusante.github.io/commit/d4afc6ef49f98005e74ae4f579f4c9ddc6bd199f
+[1.5.1]: https://github.com/ryanmusante/ryanmusante.github.io/commit/d4afc6ef49f98005e74ae4f579f4c9ddc6bd199f
+[1.5.0]: https://github.com/ryanmusante/ryanmusante.github.io/compare/841cf74...d4afc6e
+[1.4.0]: https://github.com/ryanmusante/ryanmusante.github.io/compare/ed708df...841cf74
+[1.3.0]: https://github.com/ryanmusante/ryanmusante.github.io/compare/36f0343...ed708df
+[1.2.0]: https://github.com/ryanmusante/ryanmusante.github.io/compare/d330550...36f0343
+[1.1.0]: https://github.com/ryanmusante/ryanmusante.github.io/compare/eaafc15...d330550
+[1.0.0]: https://github.com/ryanmusante/ryanmusante.github.io/commit/eaafc15648d28b17f6988f30d0ccc3af12b8fcf4
