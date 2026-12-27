@@ -143,8 +143,8 @@ main > ul > li > p:first-child > span.card-meta > span { display: none; }
       var(--art-hero-rail) left center / 6rem 7.25rem repeat-x content-box,
       linear-gradient(135deg, rgba(16, 30, 43, 0.96) 0%, rgba(21, 39, 55, 0.88) 50%, rgba(13, 25, 36, 0.96) 100%) border-box;
   }
-  /* Compact 72px blueprint header bar on the secondary Changelog view. */
-  main:has(> #project-changelog)::before {
+  /* Compact 72px blueprint header bar on secondary Changelog and 404 views. */
+  main:has(> :is(#project-changelog, #page-not-found))::before {
     height: 4.5rem;
     background:
       var(--art-hero-left) left center / 13rem 4.5rem no-repeat border-box,
@@ -181,13 +181,23 @@ main > ul > li > p:first-child > span.card-meta > span { display: none; }
     color: var(--quiet);
     margin: 0;
   }
-  main:has(> nav) h1 + p::before {
+  main:has(> nav):not(:has(> #page-not-found)) h1 + p::before {
     content: "";
     width: 0.48rem;
     height: 0.48rem;
     border-radius: 50%;
     background: var(--accent);
     box-shadow: 0 0 0 3px rgba(127, 223, 200, 0.2);
+    flex: none;
+  }
+  #page-not-found + p { border-inline-start-color: var(--warn); }
+  #page-not-found + p::before {
+    content: "";
+    width: 0.48rem;
+    height: 0.48rem;
+    border-radius: 50%;
+    background: var(--warn);
+    box-shadow: 0 0 0 3px rgba(245, 188, 113, 0.22);
     flex: none;
   }
   #project-changelog + p::before {
@@ -197,6 +207,7 @@ main > ul > li > p:first-child > span.card-meta > span { display: none; }
     line-height: 1;
   }
   main h1 + p strong { color: var(--accent); font-weight: 700; }
+  #page-not-found + p strong { color: var(--warn-ink); }
   main h1 + p + p {
     max-width: 76ch;
     margin: 1.35rem 0;
@@ -724,7 +735,7 @@ main > ul > li > p:first-child > span.card-meta > span { display: none; }
       var(--art-hero-rail) left center / 4.8rem 5.8rem repeat-x content-box,
       linear-gradient(135deg, rgba(16, 30, 43, 0.96) 0%, rgba(21, 39, 55, 0.88) 50%, rgba(13, 25, 36, 0.96) 100%) border-box;
   }
-  main:has(> #project-changelog)::before {
+  main:has(> :is(#project-changelog, #page-not-found))::before {
     height: 4rem;
     padding-inline: 11.6rem 0;
     background:
@@ -734,7 +745,7 @@ main > ul > li > p:first-child > span.card-meta > span { display: none; }
   }
 }
 @container project (width < 24rem) {
-  main::before {
+  main:not(:has(> :is(#project-changelog, #page-not-found)))::before {
     height: 4.85rem;
     padding-inline: 14.05rem 0;
     background:
@@ -983,6 +994,6 @@ main > ul > li > p:first-child > span.card-meta > span { display: none; }
   main:has(> nav) > p:last-child :is(a[href^="#"], a[href^="#"] + span),
   #project-changelog ~ p:last-child:has(> a[href="#project-changelog"]),
   #project-changelog + p + p + p,
-  .skip-to-main, main nav, main .anchor-heading,
+  .skip-to-main, main:not(:has(> #page-not-found)) nav, main .anchor-heading,
   main + hr, main + hr + footer { display: none; }
 }

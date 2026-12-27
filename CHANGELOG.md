@@ -4,9 +4,25 @@
 
 This history of the project index follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) and uses Pacific dates. Version 1.4.0 assigned release numbers to 1.0.0–1.3.0 using their original commit dates. Four groups of releases each share a commit—1.5.0–1.5.2, 1.7.1–1.7.2, 1.8.3–1.8.5 and 1.8.7–1.8.10.
 
-**Earlier releases** [1.9.x](#197---2026-12-25) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
+**Earlier releases** [1.9.x](#198---2026-12-27) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
 
 ## [Unreleased]
+
+## [1.9.8] - 2026-12-27
+
+### Added <a id="added-in-198"></a>
+
+- Linked the [`CachyOS-Live-ISO`](https://github.com/ryanmusante/CachyOS-Live-ISO/tree/8881bd4bea1f00efdfc27152e2ad44307de808df) upstream builder fork (`8881bd4b`, pinned by `cachyos-gtr9-iso`’s 17-file `STATIC_SHA`) so the index accounts explicitly for all 26 public repositories on `ryanmusante` (`23` indexed first-party projects, this index, the [`ryanmusante` profile overview](https://github.com/ryanmusante/ryanmusante) and the ISO builder fork).
+- Linked the two-volume PDF/X-4 hardcover edition of [`cachyos-tuning-audit`](https://github.com/ryanmusante/cachyos-tuning-audit/tree/8f9f1560bf843a7a969500c193696d009d0bebb2) (`CachyOS-Tuning-Audit_Interior.pdf`, `CachyOS-Tuning-Audit_Hardcover.pdf`, `#find-a-procedure`, `#verify-the-pdfs` and `#print-setup`), Linux verification notes in [`gtr9-pro-bios-reference`](https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/12fa94192a91631a5bc7a86ef6da972d89278749/README.md#interpret-the-linux-checks), read-only Fish host and Wayland `dmabuf: 0` checks in [`pc-to-tv-game-streaming-1440p`](https://github.com/ryanmusante/pc-to-tv-game-streaming-1440p/blob/a6a96ef1ce5717e4e7a57f5bb8c54154e3a415b4/README.md#read-only-host-checks), `APP`/`MCU` row matching in [`kenwood-ddx57-firmware-update-guide`](https://github.com/ryanmusante/kenwood-ddx57-firmware-update-guide/blob/0cdff5efbb00c073e7749535b32f7df7b11e2c1e/README.md#match-the-installed-pair) and the seven-rate single-copy table in [`print-plan-and-collectors-guide`](https://github.com/ryanmusante/print-plan-and-collectors-guide/blob/44745297dbb185f6bedc4222e86c47f544a0b2ec/README.md#check-the-seven-print-charges).
+
+### Changed <a id="changed-in-198"></a>
+
+- Re-pinned seven updated first-party repositories to their latest `2026-12-26`–`2026-12-27` commits and synchronized all project metadata: [`cachyos-tuning-audit`](https://github.com/ryanmusante/cachyos-tuning-audit/tree/8f9f1560bf843a7a969500c193696d009d0bebb2) (`7.312.0` Book Revision 12 / `7.312.0+rev.12`, 208-page PDF/X-4 interior with 262 bookmarks, Cover 3 hardcover spread, `linux-cachyos` `7.4.0-6` package checks, `TSA` / DCN / user-unit post-boot log reconciliation, page 208 reboot checklist and root `LICENSE`), [`gtr9-pro-bios-reference`](https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/12fa94192a91631a5bc7a86ef6da972d89278749) (`1.12.0`, linearized 100-page PDF/UA-1 catalog, `◆ CHANGE` / `▲ TUNE` / `● KEEP` markers, **AGESA 1.0.0.2b** attribution for `GTRPR09`, `GTRP112` `RDSEED` scope, page 33 `Ac Power Loss Options`, pages 98–100 Linux/`systemd-pcrlock`/`SecureBootRecovery.efi` guidance and SPDX `CC-BY-4.0` `LICENSE`), [`pbtfans-blush-buying-guide`](https://github.com/ryanmusante/pbtfans-blush-buying-guide/tree/0c01394882d274a4855b70fd2567f83b91b4b6af) (`Rev 5`, linearized nine-page PDF/UA-1 guide with `$434.88` estimated DDU landed total under `HTS 8473.30.51.00`, `$234.99` `HOLIDAYSALE` two-order route, US tariff-free Divinikey deskmats, **KEYGEM GmbH** `93 IN 189/26` insolvency and **Vala Supply** warnings and CachyOS WebHID `udev` notes), [`keychron-udev`](https://github.com/ryanmusante/keychron-udev/tree/914237086b28cd3379ac16b6f0fcfeec0bc304f9) (`1.8.0`, six USB DFU bootloader IDs including `314b:0106`, `28e9:0189` and `3434:d000`, `ACTION=="remove"` fast-skip guard, `--action=change`, conflict scanning, Bluetooth `0005` `uhid` detection, `--self-test`, `--print-rule`, `--backups` and `--json`, tested through Fish `4.10.1` and `systemd-udev 263`), [`pc-to-tv-game-streaming-1440p`](https://github.com/ryanmusante/pc-to-tv-game-streaming-1440p/tree/a6a96ef1ce5717e4e7a57f5bb8c54154e3a415b4) (`Rev 23` / `R23`, linearized 20-page PDF/UA-1 guide for `tvOS 27.3.1`, `ry-install` `7.312.0` `nftables` LAN discovery ports, RT-BE92U `_40497` Traditional QoS caveats, Sony HDMI **Enhanced format** and KDE Wayland PipeWire `dmabuf: 0` checks), [`kenwood-ddx57-firmware-update-guide`](https://github.com/ryanmusante/kenwood-ddx57-firmware-update-guide/tree/0cdff5efbb00c073e7749535b32f7df7b11e2c1e) (`1.3.0`, linearized 10-page PDF/UA-1 guide adding `DDX57`-prefix sibling exclusions, single-partition MBR FAT32 checks across Linux/macOS/Windows and pre-`<Reset>` USB removal) and [`print-plan-and-collectors-guide`](https://github.com/ryanmusante/print-plan-and-collectors-guide/tree/44745297dbb185f6bedc4222e86c47f544a0b2ec) (`Rev 9`, linearized 44-page PDF/UA-1 guide expanding to 67 records with `C17 · Space Hell`, page 12 record ID lookup, prepress grain/TAC/`PDF/X-1a` diagrams and pages 30–44 index).
+- Reconciled and re-wired all ten root files retained on `main` across GitHub web uploads (`404.md`, `CHANGELOG.md`, `LICENSE`, `README.md`, `_config.yml`, `apple-touch-icon.png`, `head_custom.html`, `project.css`, `robots.txt` and `social-card.png`), regenerated `social-card.png` (`REV 1.9.8`, `26 PUBLIC REPOSITORIES`) and `apple-touch-icon.png` (`#537e9c` reticle frame clearing `4.30:1` WCAG 2.2 SC 1.4.11), restored `title` + `tagline` branding and `/404.html` blueprint header styling (`?v=1.9.8`), and updated **Version and file checks** (`26/26` repositories now publish a `LICENSE` file, and `14/15` standalone PDF guide repositories—`15/16` standalone PDFs across `847` total PDF pages—publish SHA-256 checksums).
+
+### Fixed <a id="fixed-in-198"></a>
+
+- Replaced the removed `cachyos-tuning-audit.md` anchors with live `7.312.0+rev.12` PDF and `README.md` targets, corrected `cachyos-kvm-configuration.pdf` from `PDF/UA-1` to `PDF` (matching its untagged `PDF 1.7` structure), updated `keychron-udev` upgrade guidance so `1.7.x` users run `--install` once to clear `1.8.0` rule drift (`exit 4`), isolated the `< 24rem` hero container query from expanding compact secondary headers on `CHANGELOG.md` and `404.md`, and recorded commit [`4e1b242`](https://github.com/ryanmusante/ryanmusante.github.io/commit/4e1b242ab36d2b3ecd13643c585f825c082f4915) for version 1.9.7.
 
 ## [1.9.7] - 2026-12-25
 
@@ -25,6 +41,8 @@ This history of the project index follows [Keep a Changelog 1.1.0](https://keepa
 ### Fixed <a id="fixed-in-197"></a>
 
 - Eliminated inline title concatenation across all 23 project cards, scoped Schema.org `ProfilePage` JSON-LD strictly to `/` (`page.url == "/"`), raised `--rule` (`#537e9c`), card/table vertical dividers and all `@media print` structural borders above WCAG 2.2 SC 1.4.11 (`>= 3.0:1`), restored the `ryanmusante` no-`LICENSE` note in **Version and file checks**, corrected the version 1.9.5 commit URL to [`ec606c5`](https://github.com/ryanmusante/ryanmusante.github.io/commit/ec606c5a2bc13431652767336a4b350eb1d18fb8) and recorded commit [`e8c8760`](https://github.com/ryanmusante/ryanmusante.github.io/commit/e8c87604377811ec967be4907f4214f535428c96) for version 1.9.6.
+
+Source commit · [4e1b242](https://github.com/ryanmusante/ryanmusante.github.io/commit/4e1b242ab36d2b3ecd13643c585f825c082f4915) (uploaded via GitHub’s web UI, which retained `404.md`, `apple-touch-icon.png`, `robots.txt` and `social-card.png` on `main`; reconciled in `1.9.8`).
 
 ## [1.9.6] - 2026-12-25
 
@@ -495,8 +513,9 @@ Source commit · [eaafc15](https://github.com/ryanmusante/ryanmusante.github.io/
 
 [Back to top](#project-changelog) · [Return to the project index](README.md)
 
-[Unreleased]: https://github.com/ryanmusante/ryanmusante.github.io/compare/e8c8760...HEAD
-[1.9.7]: https://github.com/ryanmusante/ryanmusante.github.io/compare/e8c8760...HEAD
+[Unreleased]: https://github.com/ryanmusante/ryanmusante.github.io/compare/4e1b242...HEAD
+[1.9.8]: https://github.com/ryanmusante/ryanmusante.github.io/compare/4e1b242...HEAD
+[1.9.7]: https://github.com/ryanmusante/ryanmusante.github.io/compare/e8c8760...4e1b242
 [1.9.6]: https://github.com/ryanmusante/ryanmusante.github.io/compare/ec606c5...e8c8760
 [1.9.5]: https://github.com/ryanmusante/ryanmusante.github.io/compare/713b4e8...ec606c5
 [1.9.4]: https://github.com/ryanmusante/ryanmusante.github.io/compare/cf9d422...713b4e8

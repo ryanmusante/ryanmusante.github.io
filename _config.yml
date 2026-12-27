@@ -11,7 +11,7 @@ relative_links:
   enabled: true
   collections: false
 
-# All six source files remain in the repository root. Jekyll checks this
+# All ten repository files remain at the root. Jekyll checks this
 # directory for head_custom.html before falling back to the theme's includes.
 includes_dir: "."
 # Keep the head fragment out of the public site. Retain standard Jekyll 3 Pages exclusions.
@@ -30,11 +30,13 @@ kramdown:
   gfm_quirks: [paragraph_end, no_auto_typographic]
   smart_quotes: ["apos", "apos", "quot", "quot"]
 
-title: "Project index"
-description: "Index of Ryan Musante's open-source CachyOS tools, router audits, device profiles and technical guides."
+title: "Ryan Musante · Systems Engineering"
+tagline: "Project index"
+description: "Systems engineering project index by Ryan Musante covering 23 verified repositories—accounting for all 26 public repositories on ryanmusante—across CachyOS on the Beelink GTR9 Pro, ASUS RT-BE92U networking, mechanical keyboards and Linux input, Apple TV and Linux gaming, device firmware, book printing and comics."
 url: "https://ryanmusante.github.io"
 baseurl: ""
 lang: en-US
+logo: "/apple-touch-icon.png"
 
 author:
   name: "Ryan Musante"
@@ -48,7 +50,7 @@ social:
     - "https://www.linkedin.com/in/ryan-musante"
     - "https://ryanmusante.com"
 
-# Both Markdown files supply their own visible first-level heading.
+# Markdown pages supply their own visible first-level heading.
 titles_from_headings:
   strip_title: false
 
@@ -66,9 +68,20 @@ defaults:
     values:
       layout: default
       has_toc: false
+      image: "/social-card.png"
   - scope:
       path: CHANGELOG.md
     values:
       layout: default
       has_toc: false
-      description: "Release history of the Ryan Musante · Systems Engineering project index, including 25-repository catalog reconciliations, pinned source revisions, stylesheet architecture and historical commits."
+      image: "/social-card.png"
+      description: "Release history of the Ryan Musante · Systems Engineering project index, including 26-repository catalog reconciliations, pinned source revisions, stylesheet architecture and historical commits."
+  - scope:
+      path: 404.md
+    values:
+      layout: default
+      has_toc: false
+      nav_exclude: true
+      search_exclude: true
+      image: "/social-card.png"
+      description: "Directory navigation for Ryan Musante · Systems Engineering repositories and verified project sections."
