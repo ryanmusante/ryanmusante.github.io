@@ -4,9 +4,26 @@
 
 This history of the project index follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) and uses Pacific dates. Version 1.4.0 assigned release numbers to 1.0.0–1.3.0 using their original commit dates. Four groups of releases each share a commit—1.5.0–1.5.2, 1.7.1–1.7.2, 1.8.3–1.8.5 and 1.8.7–1.8.10.
 
-**Earlier releases** [1.9.x](#198---2026-12-27) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
+**Earlier releases** [1.9.x](#199---2026-12-27) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
 
 ## [Unreleased]
+
+## [1.9.9] - 2026-12-27
+
+### Added <a id="added-in-199"></a>
+
+- Added framed domain scope and verification lead callouts (`h2 + p`) across **Builds and reference guides**, **Networking**, **Keyboards and input**, **Games and other devices**, **Reading and collecting** and **Version and file checks**, alongside verified deep links to `#contents` and `#reference-platform` in [`cachyos-tuning-audit`](https://github.com/ryanmusante/cachyos-tuning-audit/tree/770c70b485e6006b0c08a827d33f7adf0eb480c2), `#check-index`, `#optional-ssh-snapshot` and `#verify-the-pdf` in [`rt-be92u-ssh-audit`](https://github.com/ryanmusante/rt-be92u-ssh-audit/tree/ab20794662c1c7d3428ef79d959a4224afcaeb88), `#run-a-reversible-trial`, `#check-the-us-model-before-ordering` and `#verify-the-document` in [`rt-be92u-wifi-expansion-report`](https://github.com/ryanmusante/rt-be92u-wifi-expansion-report/tree/94e3bc50a7e3277210ec2558f855e7f279eb2f09), `#verify-the-download` in [`mechanical-keyboards-and-accessories`](https://github.com/ryanmusante/mechanical-keyboards-and-accessories/tree/3653dc8bbc02613216d372ddec97f44dbd7d5dd4), `#verification` in [`reading-collecting-horror-rome-comics`](https://github.com/ryanmusante/reading-collecting-horror-rome-comics/tree/7d8056d9122dfe992be681246ba950dd2b92b616) and `#check-the-break-even-price`, `#prepress-guardrails-before-approving-a-proof` and `#verify-the-download` in [`print-plan-and-collectors-guide`](https://github.com/ryanmusante/print-plan-and-collectors-guide/tree/44745297dbb185f6bedc4222e86c47f544a0b2ec).
+- Added a fourth portfolio-wide verification item covering offline shell preflights (`fish --no-execute`, `--self-test` and `--dry-run`), UTF-8 locale and `NO_COLOR` conventions in **Version and file checks**, symmetric `<link rel="me" href="https://www.linkedin.com/in/ryan-musante">` identity verification in `head_custom.html` and two bilateral middle telemetry modules (`TUNING BOOK · REV 12` and `INPUT & STREAMING`) connecting all 14 perimeter pins of the Strix Halo SoC package in the companion `hero-blueprint.svg`.
+
+### Changed <a id="changed-in-199"></a>
+
+- Re-pinned [`cachyos-tuning-audit`](https://github.com/ryanmusante/cachyos-tuning-audit/tree/770c70b485e6006b0c08a827d33f7adf0eb480c2) to its latest `2026-12-27` Cover 3 hardcover reissue commit (`770c70b485e6006b0c08a827d33f7adf0eb480c2`, `7.312.0+rev.12`, 208-page PDF/X-4 interior with 262 bookmarks and 872 index references across 211 entries, `19.62 × 12.60 in` `0.62 in`-spine hardcover spread, 27 December `znver4` `linux-cachyos-eac` `7.4.0-6` mirror update alongside the 26 December `7.4.0-3` snapshot, and 21 post-boot report comparisons).
+- Equalized prose text volume across all seven index sections (`~475–495` words per section) and all four tables in the companion [`ryanmusante` profile overview](https://github.com/ryanmusante/ryanmusante) (`REV 1.9.9`, following commit [`860243a`](https://github.com/ryanmusante/ryanmusante/commit/860243ab4175b12927504618e3970712df62f3fb)), expanding **Networking**, **Reading and collecting** and **Version and file checks** with verified grading tiers, prepress tolerances and `verapdf` checks while tightening **Games and other devices** without omitting hardware models, flags or safety stops.
+- Regenerated `social-card.png` (`REV 1.9.9`, 4× supersampled `1200 × 630` Strix Halo package, differential traces and telemetry plates) and `apple-touch-icon.png` (8× supersampled `180 × 180` precision reticle), and bumped `head_custom.html` asset cache-busters to `?v=1.9.9`.
+
+### Fixed <a id="fixed-in-199"></a>
+
+- Replaced the removed `#find-a-procedure` anchor in `cachyos-tuning-audit` (`8f9f1560`) with live `#contents` and `#reference-platform` headings at `770c70b4`, generalized `h2#version-and-file-checks` checklist selectors in `project.css` to support lead paragraphs (`h2 + p + ul`) across screen, `forced-colors: active` and `@media print`, added `CanvasText` borders to `h2 + p` callouts under `forced-colors: active`, and recorded commit [`a9572df`](https://github.com/ryanmusante/ryanmusante.github.io/commit/a9572df70d64ec0dd8b9cd78721c1b9829be74bc) for version 1.9.8.
 
 ## [1.9.8] - 2026-12-27
 
@@ -23,6 +40,8 @@ This history of the project index follows [Keep a Changelog 1.1.0](https://keepa
 ### Fixed <a id="fixed-in-198"></a>
 
 - Replaced the removed `cachyos-tuning-audit.md` anchors with live `7.312.0+rev.12` PDF and `README.md` targets, corrected `cachyos-kvm-configuration.pdf` from `PDF/UA-1` to `PDF` (matching its untagged `PDF 1.7` structure), updated `keychron-udev` upgrade guidance so `1.7.x` users run `--install` once to clear `1.8.0` rule drift (`exit 4`), isolated the `< 24rem` hero container query from expanding compact secondary headers on `CHANGELOG.md` and `404.md`, and recorded commit [`4e1b242`](https://github.com/ryanmusante/ryanmusante.github.io/commit/4e1b242ab36d2b3ecd13643c585f825c082f4915) for version 1.9.7.
+
+Source commit · [a9572df](https://github.com/ryanmusante/ryanmusante.github.io/commit/a9572df70d64ec0dd8b9cd78721c1b9829be74bc)
 
 ## [1.9.7] - 2026-12-25
 
@@ -513,8 +532,9 @@ Source commit · [eaafc15](https://github.com/ryanmusante/ryanmusante.github.io/
 
 [Back to top](#project-changelog) · [Return to the project index](README.md)
 
-[Unreleased]: https://github.com/ryanmusante/ryanmusante.github.io/compare/4e1b242...HEAD
-[1.9.8]: https://github.com/ryanmusante/ryanmusante.github.io/compare/4e1b242...HEAD
+[Unreleased]: https://github.com/ryanmusante/ryanmusante.github.io/compare/a9572df...HEAD
+[1.9.9]: https://github.com/ryanmusante/ryanmusante.github.io/compare/a9572df...HEAD
+[1.9.8]: https://github.com/ryanmusante/ryanmusante.github.io/compare/4e1b242...a9572df
 [1.9.7]: https://github.com/ryanmusante/ryanmusante.github.io/compare/e8c8760...4e1b242
 [1.9.6]: https://github.com/ryanmusante/ryanmusante.github.io/compare/ec606c5...e8c8760
 [1.9.5]: https://github.com/ryanmusante/ryanmusante.github.io/compare/713b4e8...ec606c5

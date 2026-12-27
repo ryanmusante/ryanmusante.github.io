@@ -552,7 +552,7 @@ main > ul > li > p:first-child > span.card-meta > span { display: none; }
   }
 
   /* Verification checklist panel and transparent split-datum footer termination. */
-  main:has(> nav) h2#version-and-file-checks + ul {
+  main:has(> nav) :is(h2#version-and-file-checks + ul, h2#version-and-file-checks + p + ul) {
     margin: 0;
     padding: 1.18rem 1.35rem 1.18rem 2.4rem;
     background: linear-gradient(165deg, var(--panel) 0%, rgba(15, 27, 37, 0.96) 100%);
@@ -852,7 +852,8 @@ main > ul > li > p:first-child > span.card-meta > span { display: none; }
   #project-changelog ~ p:last-child { border-top: 1px solid CanvasText; padding-top: 1rem; }
   .main-content .anchor-heading svg { color: LinkText; }
   .main-content nav ol > li,
-  main:has(> nav) h2#version-and-file-checks + ul,
+  main:has(> nav) h2 + p,
+  main:has(> nav) :is(h2#version-and-file-checks + ul, h2#version-and-file-checks + p + ul),
   #project-changelog + p + p + p,
   #project-changelog ~ h3,
   #project-changelog ~ p:has(a[href*="/commit/"]) { border: 1px solid CanvasText; }
@@ -908,6 +909,7 @@ main > ul > li > p:first-child > span.card-meta > span { display: none; }
     border-bottom: 0.75pt solid #6d8294;
     font-size: 13pt;
   }
+  main:has(> nav) h2 + p { margin-block: 0.22em 0.42em; }
   main:has(> nav) h2:not(#version-and-file-checks)::before {
     counter-increment: print-section;
     content: counter(print-section, decimal-leading-zero) " · ";
