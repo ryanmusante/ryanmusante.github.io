@@ -68,13 +68,15 @@ defaults:
     values:
       layout: default
       has_toc: false
-      image: "/social-card.png"
+      image:
+        path: "/social-card.png"
+        width: 2400
+        height: 1260
   - scope:
       path: CHANGELOG.md
     values:
       layout: default
       has_toc: false
-      image: "/social-card.png"
       description: "Release history of the Ryan Musante · Systems Engineering project index, including 26-repository catalog reconciliations, pinned source revisions, stylesheet architecture and historical commits."
   - scope:
       path: 404.md
@@ -83,5 +85,4 @@ defaults:
       has_toc: false
       nav_exclude: true
       search_exclude: true
-      image: "/social-card.png"
       description: "Directory navigation for Ryan Musante · Systems Engineering repositories and verified project sections."

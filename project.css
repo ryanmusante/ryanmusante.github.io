@@ -33,7 +33,7 @@ main > ul > li > p:first-child > span.card-meta > span { display: none; }
     --ink: #f4f8fc;
     --body: #d0dce6;
     --quiet: #abc0cf;
-    --comment: #96bed7;
+    --comment: #98c0d9;
     --accent: #7fdfc8;
     --accent-soft: rgba(127, 223, 200, 0.13);
     --link: #93d2fe;
@@ -764,7 +764,7 @@ main > ul > li > p:first-child > span.card-meta > span { display: none; }
     background-image: linear-gradient(90deg, rgba(23, 41, 55, 0.95) 0%, rgba(16, 29, 40, 0.72) 100%);
   }
   main:has(> nav) h1 + p { display: grid; justify-items: start; }
-  main:has(> nav) h1 + p::before,
+  :is(main:has(> nav) h1, #page-not-found) + p::before,
   main:has(> nav) h1 + p > span { display: none; }
 }
 @container project (width < 16rem) {
@@ -824,17 +824,26 @@ main > ul > li > p:first-child > span.card-meta > span { display: none; }
   main > ul > li > p:first-child a[href] { text-decoration: underline; }
 }
 @media screen and (forced-colors: active) {
-  body, main::before, .main-content h2,
+  body, main::before, main h1 + p, .main-content h2,
   main:has(> nav) h2:not(#version-and-file-checks),
+  main:has(> nav) :is(h2#version-and-file-checks + ul, h2#version-and-file-checks + p + ul),
+  #project-changelog + p + p + p,
   .main-content nav ol > li,
+  .main-content nav a:hover,
   .main-content nav a::after,
   .main-content main > ul > li:has(> p),
   main > ul > li:has(> p) > p:has(> strong.stop)::before,
+  main:has(> nav) h2:not(#version-and-file-checks)::before,
   main:has(> nav) h2#version-and-file-checks::before,
   main:has(> nav) > p:last-child::before,
   #project-changelog ~ p:last-child::before {
     background: none !important;
     background-image: none !important;
+    box-shadow: none !important;
+  }
+  main:has(> nav):not(:has(> #page-not-found)) h1 + p::before,
+  #page-not-found + p::before {
+    background: CanvasText !important;
     box-shadow: none !important;
   }
   main::before { height: 0; padding: 0; border: 0; border-top: 2px solid CanvasText; border-radius: 0; margin: 0 0 1rem; }
@@ -851,6 +860,7 @@ main > ul > li > p:first-child > span.card-meta > span { display: none; }
   main:has(> nav) > p:last-child,
   #project-changelog ~ p:last-child { border-top: 1px solid CanvasText; padding-top: 1rem; }
   .main-content .anchor-heading svg { color: LinkText; }
+  main h1 + p,
   .main-content nav ol > li,
   main:has(> nav) h2 + p,
   main:has(> nav) :is(h2#version-and-file-checks + ul, h2#version-and-file-checks + p + ul),

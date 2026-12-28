@@ -4,9 +4,24 @@
 
 This history of the project index follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) and uses Pacific dates. Version 1.4.0 assigned release numbers to 1.0.0–1.3.0 using their original commit dates. Four groups of releases each share a commit—1.5.0–1.5.2, 1.7.1–1.7.2, 1.8.3–1.8.5 and 1.8.7–1.8.10.
 
-**Earlier releases** [1.9.x](#199---2026-12-27) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
+**Earlier releases** [2.0.x](#200---2026-12-27) [1.9.x](#199---2026-12-27) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
 
 ## [Unreleased]
+
+## [2.0.0] - 2026-12-27
+
+### Added <a id="added-in-200"></a>
+
+- Added structured `2400 × 1260` Open Graph image dimensions (`path`, `width` and `height`) in `_config.yml`, Schema.org `ImageObject` metadata (`version: "2.0.0"`) in `head_custom.html`, symmetric `MIT license` navigation on `404.md` and `#verify-the-pdf` verification links in [`gtr9-pro-bios-reference`](https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/b371e772a89245dfcc54bef5e1958848ed281415/README.md#verify-the-pdf).
+
+### Changed <a id="changed-in-200"></a>
+
+- Re-pinned three updated `2026-12-27` repositories across this index and [`ryanmusante`](https://github.com/ryanmusante/ryanmusante) (`REV 2.0.0`, following `1.9.9` commits [`15da0fa`](https://github.com/ryanmusante/ryanmusante/commit/15da0fae9aacacc35dbba0531290fd97795d8e35) and [`833c356`](https://github.com/ryanmusante/ryanmusante/commit/833c356760bec3b6cd85fd20bba481e6955bd67d)): [`gtr9-pro-bios-reference`](https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/b371e772a89245dfcc54bef5e1958848ed281415) (`1.13.0`, vector Strix Halo cover `<Figure>`, page 54 `GTRPR09` ID-shift and v2.2 CPM `$A26` `00:03.2` reset notes, `AMD-SB-7055` `RDSEED` and page 33 non-ErP/USB4 guidance), [`cachyos-tuning-audit`](https://github.com/ryanmusante/cachyos-tuning-audit/tree/b324e679a8967ad72dec257575be3e51ab9834a9) (`7.312.0+rev.12` platform integration edition, 271 bookmarks, `<= 240%` TAC, Chapter 12 `§12a.1`–`§12a.5` UEFI, live-ISO chroot, KVM enclave and 21-check log triage with four 306 ppi CMYK 3D CAD figures) and [`joystick-ignore-check`](https://github.com/ryanmusante/joystick-ignore-check/tree/780deb42842b57d641e251b992198122da903764) (`1.12.0`, eight-suite parallel `--self-test`, concurrent `sdl2-compat` probes, `--json=short` `--udev-db` imports, Snap Steam discovery and `GE-Proton`/`proton-cachyos-*` matching).
+- Standardized uniform per-card prose density (`93–101` alphanumeric / `93–104` rendered words across all 23 project cards and four checklist items, plus `48–53` words across all seven domain callouts) and uniform per-row density (`31–35` alphanumeric / `32–37` rendered words across all 26 profile rows) without cutting operational safeguards, normalized single-token card release badges across all 23 projects (`7.312.0+rev.12` on `cachyos-tuning-audit`), clarified `ry-dashboard` space- and `=`-separated `--log` options and `LICENSE` notice classifications, upgraded `social-card.png` to 2× Retina `2400 × 1260` (`300 DPI`, 6× supersampled from `7200 × 3780` with Inter Display, Roboto Mono, nine-pin BGA bus alignment and unclipped solder vias), regenerated 16×-supersampled `apple-touch-icon.png` (`326 DPI` squircle-concentric reticle), aligned the inline SVG favicon’s Pin-1 fiducial and crosshair ticks, and bumped `head_custom.html` cache-busters to `?v=2.0.0`.
+
+### Fixed <a id="fixed-in-200"></a>
+
+- Eliminated two-card length inflation in **Networking** and **Reading and collecting**, separated the lower telemetry channel (`y=331`) from the `y=315` datum rail and balanced eyebrow/strip tolerances in `hero-blueprint.svg`, raised `--comment` (`#98c0d9`) above `7.0:1` WCAG AAA across hover surfaces, cleared remaining `linear-gradient` and `box-shadow` styles under `forced-colors: active` plus `< 20rem` `#page-not-found` indicator specificity in `project.css`, aligned `404.md` to `ISO 14289-1:2014`, and recorded commits [`8d10fa4`](https://github.com/ryanmusante/ryanmusante.github.io/commit/8d10fa4677cc9ec67d5c4c25f575e91fe48d4af9) and [`20d40ff`](https://github.com/ryanmusante/ryanmusante.github.io/commit/20d40ffa62a8e4993454172dd666f98015cee6ce) for version 1.9.9.
 
 ## [1.9.9] - 2026-12-27
 
@@ -23,7 +38,10 @@ This history of the project index follows [Keep a Changelog 1.1.0](https://keepa
 ### Fixed <a id="fixed-in-199"></a>
 
 - Replaced the removed `#find-a-procedure` anchor in `cachyos-tuning-audit` (`8f9f1560`) with live `#contents` and `#reference-platform` headings at `770c70b4`, and split multi-part **Networking** and **Reading and collecting** cards into balanced two-paragraph entries matching the workstation card cadence.
-- Generalized `h2#version-and-file-checks` checklist selectors in `project.css` to support lead paragraphs (`h2 + p + ul`) across screen, `forced-colors: active` and `@media print`, added `CanvasText` borders to `h2 + p` callouts under `forced-colors: active`, and resolved Kramdown shortcut-link parsing on nested bracket tokens in **Keyboards and input**, and recorded commit [`a9572df`](https://github.com/ryanmusante/ryanmusante.github.io/commit/a9572df70d64ec0dd8b9cd78721c1b9829be74bc) for version 1.9.8.
+- Generalized `h2#version-and-file-checks` checklist selectors in `project.css` to support lead paragraphs (`h2 + p + ul`) across screen, `forced-colors: active` and `@media print`, added `CanvasText` borders to `h2 + p` callouts under `forced-colors: active`, resolved Kramdown shortcut-link parsing on nested bracket tokens in **Keyboards and input**, and recorded commit [`a9572df`](https://github.com/ryanmusante/ryanmusante.github.io/commit/a9572df70d64ec0dd8b9cd78721c1b9829be74bc) for version 1.9.8.
+
+Source commits · [8d10fa4](https://github.com/ryanmusante/ryanmusante.github.io/commit/8d10fa4677cc9ec67d5c4c25f575e91fe48d4af9) · [20d40ff](https://github.com/ryanmusante/ryanmusante.github.io/commit/20d40ffa62a8e4993454172dd666f98015cee6ce)
+
 ## [1.9.8] - 2026-12-27
 
 ### Added <a id="added-in-198"></a>
@@ -531,8 +549,9 @@ Source commit · [eaafc15](https://github.com/ryanmusante/ryanmusante.github.io/
 
 [Back to top](#project-changelog) · [Return to the project index](README.md)
 
-[Unreleased]: https://github.com/ryanmusante/ryanmusante.github.io/compare/a9572df...HEAD
-[1.9.9]: https://github.com/ryanmusante/ryanmusante.github.io/compare/a9572df...HEAD
+[Unreleased]: https://github.com/ryanmusante/ryanmusante.github.io/compare/20d40ff...HEAD
+[2.0.0]: https://github.com/ryanmusante/ryanmusante.github.io/compare/20d40ff...HEAD
+[1.9.9]: https://github.com/ryanmusante/ryanmusante.github.io/compare/a9572df...20d40ff
 [1.9.8]: https://github.com/ryanmusante/ryanmusante.github.io/compare/4e1b242...a9572df
 [1.9.7]: https://github.com/ryanmusante/ryanmusante.github.io/compare/e8c8760...4e1b242
 [1.9.6]: https://github.com/ryanmusante/ryanmusante.github.io/compare/ec606c5...e8c8760
