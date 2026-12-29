@@ -16,7 +16,7 @@
   "name": {{ site.title | jsonify }},
   "version": {{ site.index_version | jsonify }},
   "url": {{ '/' | absolute_url | jsonify }},
-  "dateModified": "2026-12-28",
+  "dateModified": {{ site.index_date | jsonify }},
   "image": {
     "@type": "ImageObject",
     "url": {{ page.image | absolute_url | jsonify }},
@@ -38,7 +38,7 @@
 <style>
   /* Keep links usable while the external stylesheets load. */
   body > svg.d-none { display: none; }
-  main { overflow-wrap: anywhere; }
+  main, main code { overflow-wrap: anywhere; }
   .anchor-heading svg { width: 1rem; height: 1rem; }
 </style>
 <link rel="stylesheet" href="{{ '/project.css' | relative_url }}?v={{ site.index_version }}">

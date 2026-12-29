@@ -37,12 +37,13 @@ kramdown:
 
 title: "Ryan Musante · Systems Engineering"
 tagline: "Project index"
-description: "Explore 23 projects by Ryan Musante, from CachyOS setup and recovery on the Beelink GTR9 Pro to networking, keyboards, gaming and print guides."
+description: "Browse 23 projects by Ryan Musante, including CachyOS tools for the GTR9 Pro and field guides to networking, keyboards, gaming, printing and comics."
 url: "https://ryanmusante.github.io"
 baseurl: ""
 lang: en-US
-index_version: "2.0.4-draft"
-social_card_alt: "Ryan Musante · Systems Engineering. A processor diagram connects six sections of the 23-project index."
+index_version: "2.0.4"
+index_date: "2026-12-28"
+social_card_alt: "Ryan Musante · Systems Engineering. A processor illustration above six sections of the project index, from workstations to reading and collecting."
 
 author:
   name: "Ryan Musante"

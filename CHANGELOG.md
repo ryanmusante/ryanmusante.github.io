@@ -2,26 +2,39 @@
 
 <a id="changes-for-ryanmusantegithubio"></a>[Return to the project index](README.md)
 
-This history follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) and uses Pacific dates. Project counts, prices, versions and procedures reflect each edition. Versions 2.0.1 through 2.0.3 are local archive revisions. The last published index reviewed here was 2.0.0. Use the [project index](README.md) for current guidance. Version 1.4.0 assigned numbers to the first four releases. Some versions share a commit (1.5.0–1.5.2, 1.7.1–1.7.2, 1.8.3–1.8.5 and 1.8.7–1.8.10).
+Dates use Pacific time. Versions, prices and instructions reflect each edition. See the [project index](README.md) for current guidance. This history follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/). Versions 2.0.1–2.0.3 were local revisions. Version 1.4.0 numbered the first four releases retrospectively. Some editions share a commit.
 
-**Release history** [2.0.x](#203---2026-12-28) [1.9.x](#199---2026-12-27) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
+**Release history** [2.0.x](#204---2026-12-28) [1.9.x](#199---2026-12-27) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
 
 ## Unreleased
 
+No pending changes.
+
+## 2.0.4 - 2026-12-28
+
+This archive builds on the [published draft](https://github.com/ryanmusante/ryanmusante.github.io/commit/813ad4b21088485a94c3419d2fa5c4201b92e4ce) and the [companion profile](https://github.com/ryanmusante/ryanmusante/commit/04eeba8eb4e1fd01153c29692fd823a5d0209a6d).
+
+### Changed in 2.0.4
+
+- Updated the [UEFI reference](https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/d642e574ad9566a2d6db4fa83c08df953d00d92c) to 1.14.6 and [joystick checks](https://github.com/ryanmusante/joystick-ignore-check/tree/513b781671f6a42b1b82a4edb9d0b75c14d43774) to 1.13.6. Clarified how to identify the board and compare game sessions.
+- Linked the corrected [CachyOS tuning audit, Revision 16](https://github.com/ryanmusante/cachyos-tuning-audit/tree/dd92d2f805a12563dc7b1893e3abd9047dfbd344). Replaced the earlier lock warning with the current recovery references. Kept UEFI guide 1.13.0 as the book’s historical source.
+- Updated the [keyboard guide](https://github.com/ryanmusante/mechanical-keyboards-and-accessories/tree/03e8258d21f4d7018fd5b986388a18a88225f45b) to Revision 58. The two new strap pages bring the collection to 849 pages across 19 PDFs.
+- Added the SHA-256 digest calculated from the KVM guide and checked the other 18 PDFs against their published digests.
+- Added navigation to all six profile sections. The site and profile now share a processor illustration.
+
+### Fixed in 2.0.4
+
+- Identified the installer version at the release tag. Distinguished the installer’s supported boot layouts from the ISO kit’s direct mount requirement.
+- Clarified when to preserve automatic saves, how to check an unconfirmed transfer and how Sega CD and Nintendo 64 options affect access to existing saves.
+- Separated the installed BIOS identifier from the guide version. Recorded edition dates separately from the review date.
+
 ### Fixed in draft 2.0.4
 
-- Linked the reviewed installer directly and flagged the older version in GitHub’s automatic source archive.
-- Distinguished installation space from preflight limits, package power from GPU power and online ISO testing from offline script review. Added a recovery step for a failed RetroArch transfer check.
-- Corrected the 1.8.3 file history and identified the profile revisions for 1.9.7 and 2.0.0.
-- Restored the Fish requirements and clarified when a successful installer rerun is required before rebooting.
-- Corrected the RetroArch backup sequence and clarified when to select Cable mode.
-- Added version numbers to changelog headings and kept earlier bookmarks. Corrected historical notes about firmware guides, tuning links, metadata, ISO checks and joystick diagnostics.
-- Kept the keyboard skip link visible in short windows with enlarged text. Kept the boot warning together on small pages and separated footer links on narrow screens.
-- Flagged unattended system changes and the tuning book’s unsafe lock-removal example. Clarified how to read dashboard power fields, handle an unconfirmed RetroArch upload and test a guest backup.
-- Corrected the release history for archive contents, project versions, guide links and earlier layout changes. Linked the surviving records of two unavailable tuning revisions. Restored two earlier removal bookmarks.
-- Distinguished similarly named guide links. Improved warning contrast, aligned the masthead traces and kept separators from wrapping away from footer links. Kept full commit IDs on one line in the A6 changelog.
-- Matched the structured website name to the title and associated the personal profile links with the author.
-- Limited the HTML layout to Markdown pages and preserved the navigation rule in the theme stylesheet. Kept section numbers clear of enlarged headings, restored the background on small screens, removed an empty desktop footer landmark and kept long identifiers within the page if stylesheets fail to load.
+- Restored Fish requirements, separated disk checks from package space estimates and clarified boot recovery after an interrupted run.
+- Distinguished package power from GPU power and online ISO tests from offline script review. Corrected RetroArch backup and recovery steps.
+- Repaired links to historical releases and preserved earlier bookmarks. Corrected records for the installer, firmware, tuning, joystick, profile and index revisions.
+- Fixed navigation, heading links and warning contrast at high zoom. Improved print pagination on narrow paper and kept commit IDs together on A6.
+- Aligned the site title and author metadata, restricted the page layout to Markdown and preserved the theme’s navigation stylesheet.
 
 ## 2.0.3 - 2026-12-28
 
