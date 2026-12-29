@@ -1,6 +1,11 @@
 # Pinned to the released v0.12.0 commit so upstream pushes cannot alter the site.
 remote_theme: just-the-docs/just-the-docs@2ed4c0af735e95af5c0dcf7a605b07d903005b4e
 
+# Just the Docs 0.12.0 extracts the last three compiled Sass lines for
+# its navigation stylesheet. Keep that rule on separate lines.
+sass:
+  style: nested
+
 plugins:
   - jekyll-include-cache
   - jekyll-relative-links
@@ -32,18 +37,16 @@ kramdown:
 
 title: "Ryan Musante · Systems Engineering"
 tagline: "Project index"
-description: "Systems engineering project index by Ryan Musante covering 23 verified repositories—accounting for all 26 public repositories on ryanmusante—across CachyOS on the Beelink GTR9 Pro, ASUS RT-BE92U networking, mechanical keyboards and Linux input, Apple TV and Linux gaming, device firmware, book printing and comics."
+description: "Explore 23 projects by Ryan Musante, from CachyOS setup and recovery on the Beelink GTR9 Pro to networking, keyboards, gaming and print guides."
 url: "https://ryanmusante.github.io"
 baseurl: ""
 lang: en-US
-logo: "/apple-touch-icon.png"
+index_version: "2.0.4-draft"
+social_card_alt: "Ryan Musante · Systems Engineering. A processor diagram connects six sections of the 23-project index."
 
 author:
   name: "Ryan Musante"
   url: "https://ryanmusante.github.io"
-
-social:
-  name: "Ryan Musante"
   links:
     - "https://github.com/ryanmusante"
     - "https://orcid.org/0009-0005-6764-258X"
@@ -62,22 +65,22 @@ heading_anchors: true
 back_to_top: false
 enable_copy_code_button: false
 
+# Apply page metadata and the HTML layout only to Markdown. The theme
+# also builds a stylesheet from an asset with empty front matter.
 defaults:
   - scope:
-      path: ""
+      path: "*.md"
     values:
       layout: default
       has_toc: false
-      image:
-        path: "/social-card.png"
-        width: 2400
-        height: 1260
+      image: "/social-card.png"
+      search_exclude: true
   - scope:
       path: CHANGELOG.md
     values:
       layout: default
       has_toc: false
-      description: "Release history of the Ryan Musante · Systems Engineering project index, including 26-repository catalog reconciliations, pinned source revisions, stylesheet architecture and historical commits."
+      description: "Track changes to Ryan Musante’s project index, follow source revisions and review corrections."
   - scope:
       path: 404.md
     values:
@@ -85,4 +88,4 @@ defaults:
       has_toc: false
       nav_exclude: true
       search_exclude: true
-      description: "Directory navigation for Ryan Musante · Systems Engineering repositories and verified project sections."
+      description: "Find a project in Ryan Musante’s index or browse the source repositories."

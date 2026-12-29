@@ -1,13 +1,44 @@
 <meta name="color-scheme" content="dark">
+{% if page.url == "/404.html" %}<meta name="robots" content="noindex">{% endif %}
 <meta name="theme-color" content="#0b131b">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b131b'/%3E%3Crect x='1.5' y='1.5' width='29' height='29' rx='4.75' fill='none' stroke='%23537e9c' stroke-width='1'/%3E%3Cpath d='M5 9.5V5h4.5M22.5 5H27v4.5M27 22.5V27h-4.5M9.5 27H5v-4.5' fill='none' stroke='%237fdfc8' stroke-width='1.5' stroke-linecap='square'/%3E%3Cpath d='M13.5 5.5v3M18.5 5.5v3M13.5 23.5v3M18.5 23.5v3M5.5 13.5h3M5.5 18.5h3M23.5 13.5h3M23.5 18.5h3' stroke='%236b95b0' stroke-width='1.15' stroke-linecap='round'/%3E%3Cpolygon points='12.2,9 19.8,9 23,12.2 23,19.8 19.8,23 12.2,23 9,19.8 9,12.2' fill='%23152532' stroke='%2393d2fe' stroke-width='1.35'/%3E%3Cpolygon points='12.5,10.4 14.7,10.4 12.5,12.6' fill='%23f5bc71'/%3E%3Ccircle cx='16' cy='16' r='2.65' fill='%237fdfc8'/%3E%3Ccircle cx='16' cy='16' r='4.45' fill='none' stroke='%237fdfc8' stroke-opacity='0.42' stroke-width='0.85'/%3E%3Cpath d='M16 10.9v1.3M16 19.8v1.3M10.9 16h1.3M19.8 16h1.3' stroke='%2393d2fe' stroke-opacity='0.75' stroke-width='0.75' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" sizes="180x180" href="{{ '/apple-touch-icon.png' | relative_url }}?v=2.0.0">
-<link rel="me" href="https://github.com/ryanmusante">
-<link rel="me" href="https://orcid.org/0009-0005-6764-258X">
-<link rel="me" href="https://www.linkedin.com/in/ryan-musante">
-<link rel="me" href="https://ryanmusante.com">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='32'%20height='32'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='6'%20fill='%230b131b'/%3E%3Crect%20x='1.5'%20y='1.5'%20width='29'%20height='29'%20rx='4.75'%20fill='none'%20stroke='%23537e9c'%20stroke-width='1'/%3E%3Cpath%20d='M5%209.5V5h4.5M22.5%205H27v4.5M27%2022.5V27h-4.5M9.5%2027H5v-4.5'%20fill='none'%20stroke='%237fdfc8'%20stroke-width='1.5'%20stroke-linecap='square'/%3E%3Cpath%20d='M13.5%205.5v3M18.5%205.5v3M13.5%2023.5v3M18.5%2023.5v3M5.5%2013.5h3M5.5%2018.5h3M23.5%2013.5h3M23.5%2018.5h3'%20stroke='%236b95b0'%20stroke-width='1.15'%20stroke-linecap='round'/%3E%3Cpolygon%20points='12.2,9%2019.8,9%2023,12.2%2023,19.8%2019.8,23%2012.2,23%209,19.8%209,12.2'%20fill='%23152532'%20stroke='%2393d2fe'%20stroke-width='1.35'/%3E%3Cpolygon%20points='12.5,10.4%2014.7,10.4%2012.5,12.6'%20fill='%23f5bc71'/%3E%3Ccircle%20cx='16'%20cy='16'%20r='2.65'%20fill='%237fdfc8'/%3E%3Ccircle%20cx='16'%20cy='16'%20r='4.45'%20fill='none'%20stroke='%237fdfc8'%20stroke-opacity='0.42'%20stroke-width='0.85'/%3E%3Cpath%20d='M16%2010.9v1.3M16%2019.8v1.3M10.9%2016h1.3M19.8%2016h1.3'%20stroke='%2393d2fe'%20stroke-opacity='0.75'%20stroke-width='0.75'%20stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ '/apple-touch-icon.png' | relative_url }}?v={{ site.index_version }}">
+{% for url in site.author.links %}<link rel="me" href="{{ url | escape }}">
+{% endfor %}
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="{{ site.social_card_alt | escape }}">
+<meta name="twitter:image:alt" content="{{ site.social_card_alt | escape }}">
 {% if page.url == "/" %}<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfilePage","name":"Ryan Musante · Systems Engineering","version":"2.0.0","url":"https://ryanmusante.github.io/","dateModified":"2026-12-27","image":{"@type":"ImageObject","url":"https://ryanmusante.github.io/social-card.png","width":2400,"height":1260},"mainEntity":{"@type":"Person","name":"Ryan Musante","alternateName":"ryanmusante","jobTitle":"Systems Engineer","identifier":"https://orcid.org/0009-0005-6764-258X","url":"https://ryanmusante.github.io/","sameAs":["https://github.com/ryanmusante","https://orcid.org/0009-0005-6764-258X","https://www.linkedin.com/in/ryan-musante","https://ryanmusante.com"]}}
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": {{ site.title | jsonify }},
+  "version": {{ site.index_version | jsonify }},
+  "url": {{ '/' | absolute_url | jsonify }},
+  "dateModified": "2026-12-28",
+  "image": {
+    "@type": "ImageObject",
+    "url": {{ page.image | absolute_url | jsonify }},
+    "width": 2400,
+    "height": 1260
+  },
+  "author": {
+    "@type": "Person",
+    "name": {{ site.author.name | jsonify }},
+    "alternateName": "ryanmusante",
+    "jobTitle": "Systems Engineer",
+    "identifier": "https://orcid.org/0009-0005-6764-258X",
+    "url": {{ '/' | absolute_url | jsonify }},
+    "sameAs": {{ site.author.links | jsonify }}
+  }
+}
 </script>{% endif %}
 <link rel="stylesheet" href="{{ '/assets/css/just-the-docs-light.css' | relative_url }}" media="print">
-<link rel="stylesheet" href="{{ '/project.css' | relative_url }}?v=2.0.0">
+<style>
+  /* Keep links usable while the external stylesheets load. */
+  body > svg.d-none { display: none; }
+  main { overflow-wrap: anywhere; }
+  .anchor-heading svg { width: 1rem; height: 1rem; }
+</style>
+<link rel="stylesheet" href="{{ '/project.css' | relative_url }}?v={{ site.index_version }}">
