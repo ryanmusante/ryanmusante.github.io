@@ -1,6 +1,6 @@
 # Ryan Musante <span class="title-separator">·</span> <span class="discipline">Systems Engineering</span>
 
-**Index 2.0.4** <span>·</span> 2026-12-28 <span>·</span> [Changelog](CHANGELOG.md)
+**Index 2.0.5** <span>·</span> 2026-12-29 <span>·</span> [Changelog](CHANGELOG.md)
 
 <a id="systems-field-notes"></a><a id="start-here"></a>Browse **23 projects** by task. Titles open live repositories. File links open reviewed revisions. [Verify a download](#version-and-file-checks).
 
@@ -59,7 +59,7 @@ Use the ISO kit to test installation online. Choose the KVM guide for offline sc
 
   The [208-page audit][tuning-audit] explains why both boot images rebuilt when all 18 managed files were unchanged. Start with 14 cases on page 7 or [browse by topic][tuning-contents]. The [corrected edition][tuning-release] cites [UEFI guide 1.13.0][bios-book]. The [327 passes][tuning-evidence] came from one workstation. The original logs were unavailable for a new replay.
 
-  **For boot problems**, start on page 189. Stop if the checks on page 181 find a package lock. Complete the checklist on page 208 before rebooting. For print, [verify both PDFs][tuning-verify] and compare the [cover spread][tuning-hardcover] with your template and the [print specifications][tuning-print].
+  **For boot problems**, start on page 189. Stop if the checks on page 181 find a package lock. Complete the checklist on page 208 before rebooting. For print, [verify both PDF/X-4 files][tuning-verify] (`GRACoL2006_Coated1v2`, 240% ink limit) and compare the [cover spread][tuning-hardcover] with your template and the [print specifications][tuning-print].
 
 - **[CachyOS ISO kit][cachyos-gtr9-iso]** <span class="card-meta"><span class="meta-sep">· </span>cachyos-gtr9-iso<span class="meta-sep"> · </span><span class="edition">7.312.0</span></span>
 
@@ -89,9 +89,9 @@ For the **ASUS RT-BE92U** on stock Asuswrt, record the firmware and WAN port ass
 
 Match the layout and switch type before buying parts. For input problems, check the connection mode before changing permissions.
 
-- **[Mechanical keyboards][mechanical-keyboards-and-accessories]** <span class="card-meta"><span class="meta-sep">· </span>mechanical-keyboards-and-accessories<span class="meta-sep"> · </span><span class="edition">Rev 58</span></span>
+- **[Mechanical keyboards][mechanical-keyboards-and-accessories]** <span class="card-meta"><span class="meta-sep">· </span>mechanical-keyboards-and-accessories<span class="meta-sep"> · </span><span class="edition">Rev 59</span></span>
 
-  Compare 32 keyboards, 180 accessories and three builds in the [125-page field guide][keyboard-guide]. Check fit and safety on pages 3–22. The Mecha 65 guide starts on page 99, with a desk card on page 104. Pages 124–125 illustrate strap options for the K2 HE, Mecha 65 and RK84. The author did not test the placements on hardware. [Verify the keyboard guide][keyboard-verify].
+  Compare 32 keyboards, 143 accessories and three builds in the [115-page field guide][keyboard-guide] (`PDF/X-4` and `PDF/UA-1`, `Coated FOGRA39`, 0.125 in bleed). Check fit and safety on pages 3–22. The Mecha 65 guide starts on page 90, with a desk card on page 95. Pages 103–104 illustrate strap options for the K2 HE, Mecha 65 and RK84 ahead of the glossary and indexes. No products or strap placements were tested on hardware. [Verify the keyboard guide][keyboard-verify].
 
 - **[PBTfans Blush buying guide][pbtfans-blush-buying-guide]** <span class="card-meta"><span class="meta-sep">· </span>pbtfans-blush-buying-guide<span class="meta-sep"> · </span><span class="edition">Rev 5</span></span>
 
@@ -153,9 +153,9 @@ Choose RetroArch for local emulation or Steam Link to stream from a PC. For stra
 
 Open the PDFs in a local reader to use bookmarks and internal links.
 
-- **[Horror and Rome in Comics][reading-collecting-horror-rome-comics]** <span class="card-meta"><span class="meta-sep">· </span>reading-collecting-horror-rome-comics<span class="meta-sep"> · </span><span class="edition">Rev 18</span></span>
+- **[Horror and Rome in Comics][reading-collecting-horror-rome-comics]** <span class="card-meta"><span class="meta-sep">· </span>reading-collecting-horror-rome-comics<span class="meta-sep"> · </span><span class="edition">Rev 18.1</span></span>
 
-  The [122-page catalog][reading-18] covers 323 entries under 296 title headings. Start on page 5 for horror or 79 for Rome. The title and creator indexes start on pages 116 and 119. Evidence grades reflect how confidently each edition was identified. Compare sales with asking prices on page 112. [Verify the catalog][reading-verify].
+  The [135-page catalog][reading-18] covers 288 entries under 264 title headings. Start on page 5 for horror or 87 for Rome. Compare hardcover prices on pages 84 and 114, binding and trim schematics on pages 117–118 and nine completed sales on page 124. Evidence grades reflect edition identification rather than condition or market value. The title and creator indexes start on pages 128 and 132. [Verify the catalog][reading-verify].
 
 - **[Print Plan & Collector’s Guide][print-plan-and-collectors-guide]** <span class="card-meta"><span class="meta-sep">· </span>print-plan-and-collectors-guide<span class="meta-sep"> · </span><span class="edition">Rev 9</span></span>
 
@@ -163,12 +163,12 @@ Open the PDFs in a local reader to use bookmarks and internal links.
 
 ## <a id="engineering-conventions"></a>Version and file checks
 
-The 23 projects, [ISO builder fork][cachyos-live-iso-fork], [profile][ryanmusante-profile] and index account for **26 public repositories**. The BIOS, joystick and tuning editions were available on December 28 Pacific time and carry December 29 dates.
+The 23 projects, [ISO builder fork][cachyos-live-iso-fork], [profile][ryanmusante-profile] and index account for **26 public repositories**. The BIOS, comics, joystick, keyboards and tuning editions carry December 29 dates.
 
 - **Confirm the revision.** Match `git rev-parse HEAD` to the commit in the file link. Check `git status --porcelain=v1` for changes. Download ZIPs from that commit. Check the license before redistribution.
-- **Verify PDFs.** The 19 PDFs total **849 pages**. Keep each project in its own folder. Project READMEs list 15 checksums. See table 03 on page 12 of the [tuning book][tuning-audit] for the three `README.pdf` digests.
-- **KVM checksum.** Running `sha256sum cachyos-kvm-configuration.pdf` on the [guide at `7ddbe833`][kvm-guide] returned `4d9cbc9a8fd03eabed4e17f9ad6501b174ea79463185b9e1e449c77bfa5f330f`
-- **Check the scope.** `fish --no-execute path/to/script.fish` checks syntax. A PDF/UA validator checks [machine-verifiable requirements][verapdf-validation]. Review reading order, alternative text and links separately.
+- **Verify PDFs.** The 19 PDFs total **852 pages**. Keep each project in its own folder. Project READMEs list 15 checksums. See table 03 on page 12 of the [tuning book][tuning-audit] for the three `README.pdf` digests.
+- **KVM checksum.** Running `sha256sum cachyos-kvm-configuration.pdf` on the [guide at `7ddbe833`][kvm-guide] returned `4d9cbc9a8fd03eabed4e17f9ad6501b174ea79463185b9e1e449c77bfa5f330f`.
+- **Check the scope.** `fish --no-execute path/to/script.fish` checks syntax. On tagged guides, a PDF/UA-1 validator checks [machine-verifiable requirements][verapdf-validation]; review reading order, alternative text and links separately. On PDF/X-4 deliverables (`GRACoL2006_Coated1v2` on `cachyos-tuning-audit`; `Coated FOGRA39` with 0.125 in bleed on `mechanical-keyboards-and-accessories`), inspect CMYK output intents, separations and bleed in the printer proof.
 - **Protect private data.** Check reports, logs and JSON exports for identifying details before sharing.
 
 [Back to top](#ryan-musante--systems-engineering) <span>·</span> [Website](https://ryanmusante.github.io/) <span>·</span> [GitHub profile](https://github.com/ryanmusante) <span>·</span> [All repositories](https://github.com/ryanmusante?tab=repositories) <span>·</span> [Index source](https://github.com/ryanmusante/ryanmusante.github.io) <span>·</span> [ORCID](https://orcid.org/0009-0005-6764-258X) <span>·</span> [MIT license](https://github.com/ryanmusante/ryanmusante.github.io/blob/main/LICENSE)
@@ -214,8 +214,8 @@ The 23 projects, [ISO builder fork][cachyos-live-iso-fork], [profile][ryanmusant
 [kenwood-guide]: https://github.com/ryanmusante/kenwood-ddx57-firmware-update-guide/blob/0cdff5efbb00c073e7749535b32f7df7b11e2c1e/ddx57-firmware-update-guide.pdf
 [kenwood-match]: https://github.com/ryanmusante/kenwood-ddx57-firmware-update-guide/blob/0cdff5efbb00c073e7749535b32f7df7b11e2c1e/README.md#match-the-installed-pair
 [kenwood-official]: https://www.kenwood.com/cs/ce/mm/firmware/2020/2020e3/eng.html
-[keyboard-guide]: https://github.com/ryanmusante/mechanical-keyboards-and-accessories/blob/03e8258d21f4d7018fd5b986388a18a88225f45b/Mechanical_Keyboards_and_Field_Guide.pdf
-[keyboard-verify]: https://github.com/ryanmusante/mechanical-keyboards-and-accessories/blob/03e8258d21f4d7018fd5b986388a18a88225f45b/README.md#verify-the-download
+[keyboard-guide]: https://github.com/ryanmusante/mechanical-keyboards-and-accessories/blob/57f53738242d456a9b50aca621fbf7db4d071799/Mechanical_Keyboards_and_Field_Guide.pdf
+[keyboard-verify]: https://github.com/ryanmusante/mechanical-keyboards-and-accessories/blob/57f53738242d456a9b50aca621fbf7db4d071799/README.md#print-color-and-accessibility-specifications
 [keychron-udev]: https://github.com/ryanmusante/keychron-udev
 [kvm-companion]: https://github.com/ryanmusante/cachyos-kvm-configuration/blob/7ddbe8337e4c558c00c2282390a55ffe041d91a4/README.md#using-the-fish-companion
 [kvm-fish]: https://github.com/ryanmusante/cachyos-kvm-configuration/blob/7ddbe8337e4c558c00c2282390a55ffe041d91a4/cachyos-kvm-configuration.fish
@@ -231,9 +231,9 @@ The 23 projects, [ISO builder fork][cachyos-live-iso-fork], [profile][ryanmusant
 [print-prepress]: https://github.com/ryanmusante/print-plan-and-collectors-guide/blob/44745297dbb185f6bedc4222e86c47f544a0b2ec/README.md#prepress-guardrails-before-approving-a-proof
 [print-rates]: https://github.com/ryanmusante/print-plan-and-collectors-guide/blob/44745297dbb185f6bedc4222e86c47f544a0b2ec/README.md#check-the-seven-print-charges
 [print-verify]: https://github.com/ryanmusante/print-plan-and-collectors-guide/blob/44745297dbb185f6bedc4222e86c47f544a0b2ec/README.md#verify-the-download
-[reading-18]: https://github.com/ryanmusante/reading-collecting-horror-rome-comics/blob/7d8056d9122dfe992be681246ba950dd2b92b616/Reading_and_Collecting_Horror_and_Rome_Rev18.pdf
+[reading-18]: https://github.com/ryanmusante/reading-collecting-horror-rome-comics/blob/f4d50ed462262b8d84c07c172ea6f13a41301595/Reading_and_Collecting_Horror_and_Rome_Rev18.pdf
 [reading-collecting-horror-rome-comics]: https://github.com/ryanmusante/reading-collecting-horror-rome-comics
-[reading-verify]: https://github.com/ryanmusante/reading-collecting-horror-rome-comics/blob/7d8056d9122dfe992be681246ba950dd2b92b616/README.md#verification
+[reading-verify]: https://github.com/ryanmusante/reading-collecting-horror-rome-comics/blob/f4d50ed462262b8d84c07c172ea6f13a41301595/README.md#verification
 [report-compare]: https://github.com/ryanmusante/gtr9-postboot-log-analysis/blob/663a1856e2df57debcbb368f89ee6177eb168fde/README.md#comparing-runs
 [report-guide]: https://github.com/ryanmusante/gtr9-postboot-log-analysis/blob/663a1856e2df57debcbb368f89ee6177eb168fde/README.pdf
 [report-summary]: https://github.com/ryanmusante/gtr9-postboot-log-analysis/blob/663a1856e2df57debcbb368f89ee6177eb168fde/README.md#json-summary
@@ -269,8 +269,8 @@ The 23 projects, [ISO builder fork][cachyos-live-iso-fork], [profile][ryanmusant
 [tuning-verify]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/dd92d2f805a12563dc7b1893e3abd9047dfbd344/README.md#verify-the-pdfs
 [verapdf-validation]: https://docs.verapdf.org/validation/
 [verify-checks]: https://github.com/ryanmusante/ry-verify/blob/b179ac7684b4d2e9bcb17cbf57a0a9ba9d2a9359/README.md#checks
-[verify-script]: https://github.com/ryanmusante/ry-verify/blob/b179ac7684b4d2e9bcb17cbf57a0a9ba9d2a9359/ry-verify.fish
 [verify-guide]: https://github.com/ryanmusante/ry-verify/blob/b179ac7684b4d2e9bcb17cbf57a0a9ba9d2a9359/README.pdf
+[verify-script]: https://github.com/ryanmusante/ry-verify/blob/b179ac7684b4d2e9bcb17cbf57a0a9ba9d2a9359/ry-verify.fish
 [vox-check]: https://github.com/ryanmusante/vox-populi-linux-guide/blob/860dbb6c4640094beb96a0c09a3ad3802720590c/README.md#check-an-installation
 [vox-guide]: https://github.com/ryanmusante/vox-populi-linux-guide/blob/860dbb6c4640094beb96a0c09a3ad3802720590c/vox-populi-linux.pdf
 [vox-populi-linux-guide]: https://github.com/ryanmusante/vox-populi-linux-guide

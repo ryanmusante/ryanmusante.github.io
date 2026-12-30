@@ -1,10 +1,12 @@
 <meta name="color-scheme" content="dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 {% if page.url == "/404.html" %}<meta name="robots" content="noindex">{% endif %}
 <meta name="theme-color" content="#0b131b">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='32'%20height='32'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='6'%20fill='%230b131b'/%3E%3Crect%20x='1.5'%20y='1.5'%20width='29'%20height='29'%20rx='4.75'%20fill='none'%20stroke='%23537e9c'%20stroke-width='1'/%3E%3Cpath%20d='M5%209.5V5h4.5M22.5%205H27v4.5M27%2022.5V27h-4.5M9.5%2027H5v-4.5'%20fill='none'%20stroke='%237fdfc8'%20stroke-width='1.5'%20stroke-linecap='square'/%3E%3Cpath%20d='M13.5%205.5v3M18.5%205.5v3M13.5%2023.5v3M18.5%2023.5v3M5.5%2013.5h3M5.5%2018.5h3M23.5%2013.5h3M23.5%2018.5h3'%20stroke='%236b95b0'%20stroke-width='1.15'%20stroke-linecap='round'/%3E%3Cpolygon%20points='12.2,9%2019.8,9%2023,12.2%2023,19.8%2019.8,23%2012.2,23%209,19.8%209,12.2'%20fill='%23152532'%20stroke='%2393d2fe'%20stroke-width='1.35'/%3E%3Cpolygon%20points='12.5,10.4%2014.7,10.4%2012.5,12.6'%20fill='%23f5bc71'/%3E%3Ccircle%20cx='16'%20cy='16'%20r='2.65'%20fill='%237fdfc8'/%3E%3Ccircle%20cx='16'%20cy='16'%20r='4.45'%20fill='none'%20stroke='%237fdfc8'%20stroke-opacity='0.42'%20stroke-width='0.85'/%3E%3Cpath%20d='M16%2010.9v1.3M16%2019.8v1.3M10.9%2016h1.3M19.8%2016h1.3'%20stroke='%2393d2fe'%20stroke-opacity='0.75'%20stroke-width='0.75'%20stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='32'%20height='32'%20viewBox='0%200%2032%2032'%20color-interpolation='sRGB'%3E%3Crect%20width='32'%20height='32'%20rx='6'%20fill='%230b131b'/%3E%3Crect%20x='1.5'%20y='1.5'%20width='29'%20height='29'%20rx='4.75'%20fill='none'%20stroke='%23638ea8'%20stroke-width='1'/%3E%3Cpath%20d='M5%209.5V5h4.5M22.5%205H27v4.5M27%2022.5V27h-4.5M9.5%2027H5v-4.5'%20fill='none'%20stroke='%237fdfc8'%20stroke-width='1.5'%20stroke-linecap='square'/%3E%3Cpath%20d='M13.5%205.5v3M18.5%205.5v3M13.5%2023.5v3M18.5%2023.5v3M5.5%2013.5h3M5.5%2018.5h3M23.5%2013.5h3M23.5%2018.5h3'%20stroke='%237aa6c2'%20stroke-width='1.15'%20stroke-linecap='round'/%3E%3Cpolygon%20points='12.2,9%2019.8,9%2023,12.2%2023,19.8%2019.8,23%2012.2,23%209,19.8%209,12.2'%20fill='%23152532'%20stroke='%239ad6ff'%20stroke-width='1.35'/%3E%3Cpolygon%20points='12.5,10.4%2014.7,10.4%2012.5,12.6'%20fill='%23f5bc71'/%3E%3Ccircle%20cx='16'%20cy='16'%20r='2.65'%20fill='%237fdfc8'/%3E%3Ccircle%20cx='16'%20cy='16'%20r='4.45'%20fill='none'%20stroke='%237fdfc8'%20stroke-opacity='0.42'%20stroke-width='0.85'/%3E%3Cpath%20d='M16%2010.9v1.3M16%2019.8v1.3M10.9%2016h1.3M19.8%2016h1.3'%20stroke='%239ad6ff'%20stroke-opacity='0.75'%20stroke-width='0.75'%20stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" sizes="180x180" href="{{ '/apple-touch-icon.png' | relative_url }}?v={{ site.index_version }}">
 {% for url in site.author.links %}<link rel="me" href="{{ url | escape }}">
 {% endfor %}
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
 <meta property="og:image:alt" content="{{ site.social_card_alt | escape }}">
@@ -12,18 +14,28 @@
 {% if page.url == "/" %}<script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "CollectionPage",
+  "@type": ["CollectionPage", "ProfilePage"],
   "name": {{ site.title | jsonify }},
+  "description": {{ site.description | jsonify }},
+  "inLanguage": {{ site.lang | jsonify }},
+  "license": "https://opensource.org/license/mit",
   "version": {{ site.index_version | jsonify }},
   "url": {{ '/' | absolute_url | jsonify }},
   "dateModified": {{ site.index_date | jsonify }},
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": {{ site.title | jsonify }},
+    "url": {{ '/' | absolute_url | jsonify }}
+  },
   "image": {
     "@type": "ImageObject",
     "url": {{ page.image | absolute_url | jsonify }},
+    "encodingFormat": "image/png",
     "width": 2400,
-    "height": 1260
+    "height": 1260,
+    "caption": {{ site.social_card_alt | jsonify }}
   },
-  "author": {
+  "mainEntity": {
     "@type": "Person",
     "name": {{ site.author.name | jsonify }},
     "alternateName": "ryanmusante",
@@ -31,6 +43,11 @@
     "identifier": "https://orcid.org/0009-0005-6764-258X",
     "url": {{ '/' | absolute_url | jsonify }},
     "sameAs": {{ site.author.links | jsonify }}
+  },
+  "author": {
+    "@type": "Person",
+    "name": {{ site.author.name | jsonify }},
+    "url": {{ '/' | absolute_url | jsonify }}
   }
 }
 </script>{% endif %}

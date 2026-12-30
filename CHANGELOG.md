@@ -4,15 +4,34 @@
 
 Dates use Pacific time. Versions, prices and instructions reflect each edition. See the [project index](README.md) for current guidance. This history follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/). Versions 2.0.1–2.0.3 were local revisions. Version 1.4.0 numbered the first four releases retrospectively. Some editions share a commit.
 
-**Release history** [2.0.x](#204---2026-12-28) [1.9.x](#199---2026-12-27) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
+**Release history** [2.0.x](#205---2026-12-29) [1.9.x](#199---2026-12-27) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
 
 ## Unreleased
 
 No pending changes.
 
-## 2.0.4 - 2026-12-28
+## 2.0.5 - 2026-12-29
 
-This archive builds on the [published draft](https://github.com/ryanmusante/ryanmusante.github.io/commit/813ad4b21088485a94c3419d2fa5c4201b92e4ce) and the [companion profile](https://github.com/ryanmusante/ryanmusante/commit/04eeba8eb4e1fd01153c29692fd823a5d0209a6d).
+This archive builds on [index 864379a](https://github.com/ryanmusante/ryanmusante.github.io/commit/864379ae33384ad700d417382e53b492295c3633) and [profile 88b5ab0](https://github.com/ryanmusante/ryanmusante/commit/88b5ab0f7d214ca17ad3cdbc54e471554935f382).
+
+### Changed in 2.0.5
+
+- Updated [`mechanical-keyboards-and-accessories`](https://github.com/ryanmusante/mechanical-keyboards-and-accessories/tree/57f53738242d456a9b50aca621fbf7db4d071799) to Revision 59 (`57f5373`, 115 US Letter pages with 0.125 in bleed, dual `PDF/X-4` `Coated FOGRA39` and `PDF/UA-1` alignment, 32 keyboards, 143 accessories and three builds, with the Mecha 65 guide on pages 90–102, desk card on page 95, keyboard straps on pages 103–104 ahead of the glossary and indexes, and verification links updated to `#print-color-and-accessibility-specifications`) across the index and companion profile.
+- Updated [`reading-collecting-horror-rome-comics`](https://github.com/ryanmusante/reading-collecting-horror-rome-comics/tree/f4d50ed462262b8d84c07c172ea6f13a41301595) to Revision 18.1 (135 pages, 288 entries under 264 title headings and 415 indexed creators, with Roman readings starting on page 87, read-only reference charts, binding schematics and nine completed-sale benchmarks on pages 115–124, and back-of-book title and creator indexes on pages 128–135).
+- Updated the 19-PDF portfolio total from 849 to **852 pages** (`849 − 125 + 115 − 122 + 135`) and distinguished ISO 15930-7 (`PDF/X-4`, `GRACoL2006_Coated1v2` on `cachyos-tuning-audit` and `Coated FOGRA39` with 0.125 in bleed on `mechanical-keyboards-and-accessories`) print checks from ISO 14289-1 (`PDF/UA-1`) accessibility checks on tagged guides.
+- Embedded IEC 61966-2.1 (`sRGB`) ICC color profiles across the shared processor artwork in `hero-blueprint.svg` (`2400 × 960` 4:4:4 JPEG, 300 dpi), `project.css` (`2400 × 960` WebP) and `social-card.png` (`2400 × 1260` 24-bit Truecolor PNG rendered from a `4800 × 2520` supersampled canvas at 300 dpi), as well as the `8×` (`1440 × 1440` → `180 × 180`, 326 dpi) full-bleed 24-bit RGB `apple-touch-icon.png`, and set explicit `color-interpolation="sRGB"` and RFC 2397 percent-encoding across all vector schematics and favicons.
+- Expanded the home page’s JSON-LD metadata to `["CollectionPage", "ProfilePage"]` linked via `isPartOf`, `mainEntity`, `inLanguage`, `license` and `ImageObject` `encodingFormat`, added `og:image:type` (`image/png`) and `strict-origin-when-cross-origin` referrer metadata, and bumped asset cache-busters to `?v=2.0.5`.
+
+### Fixed in 2.0.5
+
+- Raised navigation badge contrast (`.main-content nav a::before`, `#87ebd3` on `#0e1d29`, `12.11:1`, plus `prefers-contrast: more` and `LinkText` `forced-colors` borders), warning-panel link contrast (`#9ad6ff`, `7.33:1` on hover) and linked inline-code contrast (`7.22:1` on hover) to WCAG 2.2 Level AAA (`>= 7.0:1`), and raised warning code-pill borders (`3.63:1` on hover) plus masthead, schematic, favicon and profile SVG borders (`#5a86a5`, `#5c87a3` and `#638ea8`, `>= 3.53:1`) above WCAG 2.2 SC 1.4.11 (`>= 3.0:1`) while synchronizing all `rgba(154, 214, 255, ...)` `--link` tokens.
+- Added two-column `@media print` CSS Grid row spans (`grid-row: 1 / span 2..4` with narrow-sheet `grid-row: auto` reset), `box-decoration-break: clone` and inline print margins on bordered `code` tokens, inline zero-padded `01 ·` numbering on printed 404 navigation, four-page US Letter index pagination without trailing orphan spill, consolidated duplicate CSS rules and standard OpenType `400` weight on `.discipline`.
+- Removed `textLength` glyph distortion and duplicate `xlink:href` Base64 bloat from `hero-blueprint.svg` (W3C SVG 2 `href`, quiet-zone grid mask and calibrated `<= 650px` mobile optical alignment while preserving fluid `width="100%"` Markdown scaling), upgraded legacy HTML4 `<a name>` anchors in the profile README to WHATWG `<a id>` attributes, sorted reference link tables alphabetically across both READMEs, normalized non-breaking spaces to explicit `&nbsp;` entities and added the missing period to the KVM checksum note.
+- Recorded [`864379a`](https://github.com/ryanmusante/ryanmusante.github.io/commit/864379ae33384ad700d417382e53b492295c3633) and [`88b5ab0`](https://github.com/ryanmusante/ryanmusante/commit/88b5ab0f7d214ca17ad3cdbc54e471554935f382) for version 2.0.4 and packaged both archives with standard POSIX `0755`/`0644` permissions.
+
+## [2.0.4] - 2026-12-28
+
+Built on the [published draft](https://github.com/ryanmusante/ryanmusante.github.io/commit/813ad4b21088485a94c3419d2fa5c4201b92e4ce) and the [companion profile](https://github.com/ryanmusante/ryanmusante/commit/04eeba8eb4e1fd01153c29692fd823a5d0209a6d).
 
 ### Changed in 2.0.4
 
@@ -35,6 +54,8 @@ This archive builds on the [published draft](https://github.com/ryanmusante/ryan
 - Repaired links to historical releases and preserved earlier bookmarks. Corrected records for the installer, firmware, tuning, joystick, profile and index revisions.
 - Fixed navigation, heading links and warning contrast at high zoom. Improved print pagination on narrow paper and kept commit IDs together on A6.
 - Aligned the site title and author metadata, restricted the page layout to Markdown and preserved the theme’s navigation stylesheet.
+
+Source commits · [Index 864379a](https://github.com/ryanmusante/ryanmusante.github.io/commit/864379ae33384ad700d417382e53b492295c3633) · [Profile 88b5ab0](https://github.com/ryanmusante/ryanmusante/commit/88b5ab0f7d214ca17ad3cdbc54e471554935f382)
 
 ## 2.0.3 - 2026-12-28
 
@@ -643,6 +664,7 @@ Source commit · [eaafc15](https://github.com/ryanmusante/ryanmusante.github.io/
 
 [Back to top](#project-changelog) <span>·</span> [Return to the project index](README.md)
 
+[2.0.4]: https://github.com/ryanmusante/ryanmusante.github.io/compare/fd8f2fc...864379a
 [2.0.0]: https://github.com/ryanmusante/ryanmusante.github.io/compare/20d40ff...fd8f2fc
 [1.9.9]: https://github.com/ryanmusante/ryanmusante.github.io/compare/a9572df...20d40ff
 [1.9.8]: https://github.com/ryanmusante/ryanmusante.github.io/compare/4e1b242...a9572df
