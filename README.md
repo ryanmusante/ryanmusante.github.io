@@ -1,6 +1,6 @@
 # Ryan Musante <span class="title-separator">·</span> <span class="discipline">Systems Engineering</span>
 
-**Index 2.0.7** <span>·</span> 2026-12-30 <span>·</span> [Changelog](CHANGELOG.md)
+**Index 2.0.9** <span>·</span> 2026-12-30 <span>·</span> [Changelog](CHANGELOG.md)
 
 <a id="systems-field-notes"></a><a id="start-here"></a>Browse **23 projects** by task. Titles open live repositories. File links open reviewed revisions. [Verify a download](#version-and-file-checks).
 
@@ -19,13 +19,13 @@
 
 Match the verifier to the installed profile. Before deploying, [identify your board][bios-machine] and compare it with the [reference workstation][tuning-platform] (Beelink GTR9 Pro v2.2, Ryzen AI Max+ 395, Radeon 8060S, 128 GB).
 
-**Standalone install** · Use [ry-install][install-script] and [ry-verify][verify-script] together at **7.313.0**. [Check both hashes](#version-and-file-checks). The [installer tag][install-release] points to 7.154.1 and the [verifier tag][verify-tag] to 7.312.0. For the ISO kit and offline KVM review, use the [7.312.0 pair][iso-sources].
+**Standalone install** · Use [ry-install][install-script] and [ry-verify][verify-script] together at **7.313.0**. [Verify both scripts](#version-and-file-checks). For the ISO kit and offline KVM review, use the [7.312.0 pair][iso-sources].
 
 - **[ry-install]** <span class="card-meta"><span class="meta-sep">· </span><span class="edition">7.313.0</span></span>
 
   The [unattended installer][install-script] upgrades the system. It targets [nine packages][install-packages] for removal but keeps any that other packages require. Removal can also delete unused dependencies and configuration files. It disables IPv6, suspend and hibernation and requests the `US` Wi-Fi region. The firewall blocks new inbound SSH connections. [Plan remote access][install-ssh] first.
 
-  [Check requirements][install-requirements]. Use UTF-8, Fish 3.6+ with `regex-easyesc` and systemd-boot with BLS entries. Mount the EFI system partition at `/boot` or link `/boot` to it. Keep a separate kernel image and entry for a kernel other than `linux-cachyos-eac`. UKI-only boot, XBOOTLDR and roots on Btrfs subvolumes, ZFS, device mapper or md RAID are unsupported. Preflight needs 2 GiB free on `/` and 200 MiB on a separate `/boot`. On stock CachyOS KDE, budget about 2 GiB for downloads and 7.5 GiB for installed packages.
+  [Check requirements][install-requirements]. Use CachyOS with `[multilib]` enabled, systemd 250 or later and systemd-boot with BLS entries. Use UTF-8 and Fish 3.6+ with `regex-easyesc`. Mount the EFI system partition at `/boot` or link `/boot` to it. Keep a separate kernel image and entry for a kernel other than `linux-cachyos-eac`. UKI-only boot, XBOOTLDR and roots on Btrfs subvolumes, ZFS, device mapper or md RAID are unsupported. Preflight needs 2 GiB free on `/` and 200 MiB on a separate `/boot`. On stock CachyOS KDE, budget about 2 GiB for downloads and 7.5 GiB for installed packages.
 
   **Test a full backup.** The installer attempts backups only for four boot files and `/etc/fstab`. A failed copy does not stop the overwrite. Save `/boot/loader/entries/` separately. With [`REMOVE_EXISTING=yes`][install-boot], installation and kernel upgrades can [delete every `*.conf` entry][sdboot-regeneration]. Disable idle suspend and close other package managers. Run `sudo -v`, then launch either script as your regular user.
 
@@ -39,7 +39,7 @@ Match the verifier to the installed profile. Before deploying, [identify your bo
 
 - **[Post-boot log analysis][gtr9-postboot-log-analysis]** <span class="card-meta"><span class="meta-sep">· </span>gtr9-postboot-log-analysis<span class="meta-sep"> · </span><span class="edition">7.43.0</span></span>
 
-  Run `sudo cachyos-bugreport.sh` in a private folder and decline upload. Start a full verification within five minutes on the [same boot][report-pairing]. As your regular user, [run the report builder][report-usage] with the bug report and verifier JSONL log. The installer log is optional.
+  Run `sudo cachyos-bugreport.sh` in a private folder and decline upload. Start a full verification within five minutes on the [same boot][report-pairing]. As your regular user, run the [report builder][report-script] with the [two required inputs][report-usage], the bug report and verifier JSONL log. The installer log is optional.
 
   Use `--no-attach` to omit raw logs. Use separate, unused paths for `--out` and the optional [`--json` summary][report-summary]. To [compare runs][report-compare], pass the earlier JSON to `--compare`. Review commands before running them and files before sharing. [Post-boot guide][report-guide].
 
@@ -53,7 +53,7 @@ Use the ISO kit to test installation online. Choose the KVM guide for offline sc
 
 - **[GTR9 Pro UEFI reference][gtr9-pro-bios-reference]** <span class="card-meta"><span class="meta-sep">· </span>gtr9-pro-bios-reference<span class="meta-sep"> · </span><span class="edition">1.14.6</span></span>
 
-  Disconnect update media before [identifying the board and BIOS][bios-machine]. Some USB updates start automatically. The [100-page guide][bios-guide] lists 918 settings in `GTRPRPI1001C` and marks 900 standard defaults. Page 54 distinguishes Intel and Realtek boards. Use the [Linux checks][bios-checks] on pages 98–99 to compare saved settings with runtime values. Confirm firmware compatibility with [Beelink][beelink-support]. [Verify the PDF][bios-verify].
+  Disconnect update media before [identifying the board and BIOS][bios-machine]. Some USB updates start automatically. The [100-page guide][bios-guide] lists 918 settings in `GTRPRPI1001C` and marks 900 standard defaults. Page 54 distinguishes Intel and Realtek boards. The 85 W limits belong to the tuning profile. The guide recommends leaving SPL and PPT on Auto unless Beelink validates an override. Use the [Linux checks][bios-checks] on pages 98–99 to compare saved settings with runtime values. Confirm firmware compatibility with [Beelink][beelink-support]. [Verify the PDF][bios-verify].
 
 - **[CachyOS tuning audit][cachyos-tuning-audit]** <span class="card-meta"><span class="meta-sep">· </span>cachyos-tuning-audit<span class="meta-sep"> · </span><span class="edition">7.312.0+rev.16</span></span>
 
@@ -63,9 +63,9 @@ Use the ISO kit to test installation online. Choose the KVM guide for offline sc
 
 - **[CachyOS ISO kit][cachyos-gtr9-iso]** <span class="card-meta"><span class="meta-sep">· </span>cachyos-gtr9-iso<span class="meta-sep"> · </span><span class="edition">7.312.0</span></span>
 
-  Use a rebooted GTR9 Pro running the 7.312.0 profile. As the desktop user, stage the [matching scripts][iso-sources] in separate checkouts without spaces in the paths. Setup checks 17 files copied from the host. Setup fetches the [upstream builder][iso-upstream], also mirrored in the [fork][cachyos-live-iso-fork]. A `--dry-run` skips full host verification and produces no manifest.
+  Use a rebooted GTR9 Pro running the 7.312.0 profile. As the desktop user, stage the [matching scripts][iso-sources] in separate checkouts without spaces in the paths. Run `sudo -v` before `setup.fish`. Setup checks 17 files from the host and fetches the [upstream builder][iso-upstream], also mirrored in the [fork][cachyos-live-iso-fork]. A dry run (`--dry-run`) skips full verification and produces no manifest.
 
-  [Build in isolation][iso-build] because the builder can patch `/usr/bin/mkarchiso`. Check all 26 payload hashes and the ISO digest. [Test in a disposable networked UEFI VM][iso-test] with systemd-boot, a FAT32 EFI partition mounted directly at `/boot` and an ext4 root. Calamares applies the profile automatically.
+  [Build in isolation][iso-build] because the builder can patch `/usr/bin/mkarchiso`. Check all 26 payload hashes and the ISO digest. [Test in a disposable UEFI VM][iso-test] with QEMU user networking, systemd-boot, a FAT32 EFI partition mounted directly at `/boot` and an ext4 root. Calamares applies the profile automatically.
 
 - **[CachyOS KVM configuration][cachyos-kvm-configuration]** <span class="card-meta"><span class="meta-sep">· </span>cachyos-kvm-configuration<span class="meta-sep"> · </span><span class="edition">7.3.0</span></span>
 
@@ -103,7 +103,7 @@ Match the layout and switch type before buying parts. For input problems, check 
 
 - **[Proton joystick check][joystick-ignore-check]** <span class="card-meta"><span class="meta-sep">· </span>joystick-ignore-check<span class="meta-sep"> · </span><span class="edition">1.13.6</span></span>
 
-  If typing triggers controller prompts, save the launch options, controller override, compatibility tool and logs. Exit Steam and [check stored settings][joystick-setup]. Use `--appid` for games other than Deathtrap. Match device IDs with the gamepad connected. Run `--proton-log` on each [trace][joystick-trace] separately. It reads the last session. [Compare the results][joystick-proton]. Test in game and restore your settings.
+  If typing triggers controller prompts, save the launch options, controller override, compatibility tool and logs. Exit Steam and [check stored settings][joystick-setup]. Use `--appid` for games other than Deathtrap. Match device IDs with the gamepad connected. Confirm the [Proton build][joystick-proton]. Save each [trace][joystick-trace] before the next run. Check the timestamp and `SteamGameId`. Run `--proton-log` on each file to compare the last session in each. Test in game and restore your settings.
 
 ## Games and other devices
 
@@ -117,7 +117,9 @@ Choose RetroArch for local emulation or Steam Link to stream from a PC. For stra
 
   **Back up first.** If a game is open, copy any needed `.state.auto` file, save in a spare slot and choose **Close Content**. Select **Save Current Configuration**. [Compare two off-device backups][retroarch-backup], including hidden files and saves.
 
-  Disable **Save Configuration on Quit**. Use WebDAV to [replace `/config/retroarch.cfg`][retroarch-install]. The browser creates an ignored duplicate. Download the active file and compare it with the supplied profile. If the installer reports **Upload not confirmed**, keep RetroArch open. Do not rerun it. Compare the active file with `profile.cfg` and [restore `original.cfg`][retroarch-restore] on a mismatch. After verification, force-quit without saving, reopen and check XMB, Metal and a spare save.
+  With no game open, disable **Save Configuration on Quit**. Use WebDAV to [replace `/config/retroarch.cfg`][retroarch-install]. The browser creates an ignored duplicate. Download the active file and compare it with the supplied profile. If the installer reports **Upload not confirmed**, keep RetroArch open. Do not rerun it. Compare the active file with `profile.cfg` and [restore `original.cfg`][retroarch-restore] on a mismatch.
+
+  After a match, force-quit without saving. Reopen RetroArch and wait for asset extraction. Check XMB, Metal, directories and save settings. Select **Save Current Configuration** before testing a spare save in a game with no progress to lose.
 
 - **[RetroArch per-core profiles][retroarch-configs]** <span class="card-meta"><span class="meta-sep">· </span>retroarch-configs<span class="meta-sep"> · </span><span class="edition">v5.8</span></span>
 
@@ -127,7 +129,7 @@ Choose RetroArch for local emulation or Steam Link to stream from a PC. For stra
 
 - <a id="steam-link-on-apple-tv-4k"></a>**[Steam Link streaming][pc-to-tv-game-streaming-1440p]** <span class="card-meta"><span class="meta-sep">· </span>pc-to-tv-game-streaming-1440p<span class="meta-sep"> · </span><span class="edition">Rev 23</span></span>
 
-  [Test 2560 × 1440 SDR at 60 fps][stream-guide] from CachyOS to Apple TV 4K. Run the [host checks][stream-checks]. The `ry-install` firewall can block discovery. Accept only pairing requests you initiated. Start at 40 Mbit/s. Repeat the same three-minute scene and check decoder resolution and frame rate. The TV’s 4K HDMI signal alone cannot confirm 1440p streaming. Page 20 uses hypothetical data.
+  [Test 2560 × 1440 SDR at 60 fps][stream-guide] from CachyOS to Apple TV 4K. Run the [host checks][stream-checks]. The `ry-install` firewall can block discovery. Accept only pairing requests you initiated. Set a 40 Mbit/s cap. Run the same three-minute scene twice and record the received resolution and client frame rate. The TV’s 4K HDMI signal alone cannot confirm 1440p streaming. Page 20 uses hypothetical data.
 
 ### <a id="platform-guides"></a><a id="civilization-v-on-cachyos"></a>Strategy games on CachyOS
 
@@ -163,23 +165,13 @@ Open the PDFs in a local reader to use bookmarks and internal links.
 
 ## <a id="engineering-conventions"></a>Version and file checks
 
-The 23 projects, [ISO builder fork][cachyos-live-iso-fork], [profile][ryanmusante-profile] and index account for **26 public repositories**.
+The 23 projects, [ISO builder fork][cachyos-live-iso-fork], [profile repository][ryanmusante-profile] and index account for **26 public repositories**.
 
-- **Confirm the revision.** In a clone, match `git rev-parse HEAD` to the linked commit and check `git status --porcelain=v1` for changes. Extract each ZIP separately and verify the file hashes.
-- **Check files before editing.** Compare all 64 hexadecimal digits from `sha256sum ry-verify.fish`. Use `fish --no-execute ry-verify.fish` for syntax only. The [ISO hashes][iso-sources] and [tuning book][tuning-audit] cover 7.312.0.
-- **Verify the guides.** The 19 PDFs total **854 pages**, including one cover spread. Project READMEs list 15 hashes. Find the three `README.pdf` files and KVM guide below.
+- **Confirm the revision.** In a clone, match `git rev-parse HEAD` to the linked commit and check `git status --porcelain=v1` for changes. Extract each ZIP into a separate folder.
+- **Check files before editing.** Run `sha256sum` on the file named by the publisher. Compare all 64 hexadecimal digits with its SHA-256 digest. If the project lists no digest, compare the file with the copy at the linked commit. Use `fish --no-execute ry-verify.fish` for syntax only. The [ISO hashes][iso-sources] and [tuning book][tuning-audit] cover 7.312.0.
+- **Verify the guides.** The 19 PDFs total **854 pages**, including one cover spread. Project READMEs list SHA-256 values for 15 of them. The exceptions are the three `README.pdf` files and the KVM guide.
 - **Check print settings.** Confirm GRACoL for the three workstation guides and tuning book. Check Coated FOGRA39 and 0.125 in bleed for the keyboard and comics guides. Inspect trim and separations on the proof.
 - **Review before sharing.** [Validate PDF/UA][verapdf-validation] on tagged guides. Check reading order, alternative text and links manually. Review logs and exports for private data. Check licenses before redistribution.
-
-| Pinned download | SHA-256 |
-| --- | --- |
-| [Installer · 7.313.0][install-script] | `f494ee8e83bff3410318719374af671199f3407bb84e991e3d122866c3af682e` |
-| [Verifier · 7.313.0][verify-script] | `2489e13ca5879595bac18b458273de0c85004b499552efcf42cd07be178ffe15` |
-| [Report builder · 7.43.0][report-script] | `e2abaddea19766727cd7c6be4e4139badc2908f3684cbe3ab6da82662bde380e` |
-| [Installer PDF · 20&nbsp;pp.][install-guide] | `11f15881c455884e744508e82c6b6c1fedac6ef9c57f07a62ecd39335583f736` |
-| [Verifier PDF · 11&nbsp;pp.][verify-guide] | `22c5d6e6f3c254ef986739ee57245c41b1a1ce4f2863feaf248dbaa12217f601` |
-| [Post-boot PDF · 19&nbsp;pp.][report-guide] | `5befc0a4f8f913684aa700feb51dca2f8a6b155da13f18cc6a6aabd71da45a4e` |
-| [KVM PDF · 33&nbsp;pp.][kvm-guide] | `4d9cbc9a8fd03eabed4e17f9ad6501b174ea79463185b9e1e449c77bfa5f330f` |
 
 [Back to top](#ryan-musante--systems-engineering) <span>·</span> [Website](https://ryanmusante.github.io/) <span>·</span> [GitHub profile](https://github.com/ryanmusante) <span>·</span> [All repositories](https://github.com/ryanmusante?tab=repositories) <span>·</span> [Index source](https://github.com/ryanmusante/ryanmusante.github.io) <span>·</span> [ORCID](https://orcid.org/0009-0005-6764-258X) <span>·</span> [MIT license](https://github.com/ryanmusante/ryanmusante.github.io/blob/main/LICENSE)
 
@@ -210,7 +202,6 @@ The 23 projects, [ISO builder fork][cachyos-live-iso-fork], [profile][ryanmusant
 [install-guide]: https://github.com/ryanmusante/ry-install/blob/acadbc40ec3d939348342c45335f5e2348079c91/README.pdf
 [install-interrupted]: https://github.com/ryanmusante/ry-install/blob/acadbc40ec3d939348342c45335f5e2348079c91/README.md#interrupted-runs
 [install-packages]: https://github.com/ryanmusante/ry-install/blob/acadbc40ec3d939348342c45335f5e2348079c91/README.md#packages
-[install-release]: https://github.com/ryanmusante/ry-install/blob/ec412a554184bbece3e4adf16749073985f8c1ca/ry-install.fish
 [install-requirements]: https://github.com/ryanmusante/ry-install/blob/acadbc40ec3d939348342c45335f5e2348079c91/README.md#requirements
 [install-script]: https://github.com/ryanmusante/ry-install/blob/acadbc40ec3d939348342c45335f5e2348079c91/ry-install.fish
 [install-ssh]: https://github.com/ryanmusante/ry-install/blob/acadbc40ec3d939348342c45335f5e2348079c91/README.md#desktop-and-network-issues
@@ -286,7 +277,6 @@ The 23 projects, [ISO builder fork][cachyos-live-iso-fork], [profile][ryanmusant
 [verify-checks]: https://github.com/ryanmusante/ry-verify/blob/b0182fec8079ea48c673cbf899b2df82d0ca8b38/README.md#checks
 [verify-guide]: https://github.com/ryanmusante/ry-verify/blob/b0182fec8079ea48c673cbf899b2df82d0ca8b38/README.pdf
 [verify-script]: https://github.com/ryanmusante/ry-verify/blob/b0182fec8079ea48c673cbf899b2df82d0ca8b38/ry-verify.fish
-[verify-tag]: https://github.com/ryanmusante/ry-verify/blob/b179ac7684b4d2e9bcb17cbf57a0a9ba9d2a9359/ry-verify.fish
 [vox-check]: https://github.com/ryanmusante/vox-populi-linux-guide/blob/860dbb6c4640094beb96a0c09a3ad3802720590c/README.md#check-an-installation
 [vox-guide]: https://github.com/ryanmusante/vox-populi-linux-guide/blob/860dbb6c4640094beb96a0c09a3ad3802720590c/vox-populi-linux.pdf
 [vox-populi-linux-guide]: https://github.com/ryanmusante/vox-populi-linux-guide

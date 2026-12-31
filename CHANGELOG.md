@@ -2,15 +2,31 @@
 
 <a id="changes-for-ryanmusantegithubio"></a>[Return to the project index](README.md)
 
-Dates use Pacific time. Versions, prices and instructions reflect each edition. See the [project index](README.md) for current guidance. This history follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/). Versions 2.0.1–2.0.3 were local revisions. Version 1.4.0 numbered the first four releases retrospectively. Some editions share a commit.
+Dates use Pacific time. Versions, prices and instructions reflect each edition. See the [project index](README.md) for current guidance. This history follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/). Versions 2.0.1–2.0.3 and 2.0.8 were local revisions. Version 1.4.0 numbered the first four releases retrospectively. Some editions share a commit.
 
-**Release history** [2.0.x](#207---2026-12-30) [1.9.x](#199---2026-12-27) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
+**Release history** [2.0.x](#209---2026-12-30) [1.9.x](#199---2026-12-27) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
 
 ## Unreleased
 
 No pending changes.
 
-## 2.0.7 - 2026-12-30
+## 2.0.9 - 2026-12-30
+
+### Fixed in 2.0.9
+
+- Removed obsolete installer and verifier tag references from both directories. The standalone scripts remain at 7.313.0. The ISO kit and offline KVM review still use 7.312.0.
+- Clarified installer requirements, the 85 W tuning profile and the ISO build steps. Updated the checksum instructions and the profile source link label.
+- Corrected the Proton trace comparison, RetroArch restart and save sequence, and Steam Link measurement instructions.
+- Linked the published changes for versions 2.0.6 and 2.0.7.
+
+## 2.0.8 - 2026-12-30
+
+### Changed in 2.0.8
+
+- Removed the download and checksum table from the end of the index. All seven files remain linked in their project descriptions.
+- Updated the file checks to explain how to verify a download when its project does not publish a checksum.
+
+## [2.0.7] - 2026-12-30
 
 ### Fixed in 2.0.7
 
@@ -18,7 +34,7 @@ No pending changes.
 - Corrected the Wi-Fi comparison label and explained how to check individual Proton sessions, replace the RetroArch configuration with WebDAV and choose a Zero Hour download or source build.
 - Qualified the tuning book’s ink coverage and the keyboard guide’s print and accessibility targets. Updated the image descriptions to include the processor caption and all six project sections. Aligned the heading links on the changelog and 404 pages.
 
-## 2.0.6 - 2026-12-30
+## [2.0.6] - 2026-12-30
 
 Based on [index 3988458](https://github.com/ryanmusante/ryanmusante.github.io/commit/3988458c2a0e5ac64971a1c6401a4498e82670da) and [profile f04685a](https://github.com/ryanmusante/ryanmusante/commit/f04685aeb8b02ea7360d7e74df4710d6a1014c71).
 
@@ -31,8 +47,8 @@ Based on [index 3988458](https://github.com/ryanmusante/ryanmusante.github.io/co
 
 ### Fixed in 2.0.6
 
-- Published [SHA-256 checksums](README.md#version-and-file-checks) for the three current scripts, their three guides and the KVM guide. The ISO source table and tuning book describe earlier files.
-- Repaired the boot loader link and identified the two older Git tags. Neither tag provides the current standalone pair.
+- Published SHA-256 checksums for the three current scripts, their three guides and the KVM guide. The ISO source table and tuning book describe earlier files.
+- Repaired the boot loader link. At the time, the installer and verifier tags pointed to older scripts.
 - Kept long checksums readable on narrow screens and in print. Kept the earliest changelog entries together on paper.
 
 ## [2.0.5] - 2026-12-29
@@ -691,6 +707,8 @@ Source commit · [eaafc15](https://github.com/ryanmusante/ryanmusante.github.io/
 
 [Back to top](#project-changelog) <span>·</span> [Return to the project index](README.md)
 
+[2.0.7]: https://github.com/ryanmusante/ryanmusante.github.io/compare/42cb68c...71470c9
+[2.0.6]: https://github.com/ryanmusante/ryanmusante.github.io/compare/3988458...42cb68c
 [2.0.5]: https://github.com/ryanmusante/ryanmusante.github.io/compare/864379a...3988458
 [2.0.4]: https://github.com/ryanmusante/ryanmusante.github.io/compare/fd8f2fc...864379a
 [2.0.0]: https://github.com/ryanmusante/ryanmusante.github.io/compare/20d40ff...fd8f2fc

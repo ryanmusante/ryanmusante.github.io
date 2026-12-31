@@ -41,7 +41,7 @@ description: "Browse 23 projects by Ryan Musante, including CachyOS tools for th
 url: "https://ryanmusante.github.io"
 baseurl: ""
 lang: en-US
-index_version: "2.0.7"
+index_version: "2.0.9"
 index_date: "2026-12-30"
 social_card_alt: "Ryan Musante · Systems Engineering. Project index at ryanmusante.github.io. A processor above Workstation, Builds & guides, Networking, Keyboards & input, Games & devices, and Reading & collecting."
 
