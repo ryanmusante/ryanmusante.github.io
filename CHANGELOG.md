@@ -4,11 +4,19 @@
 
 Dates use Pacific time. Versions, prices and instructions reflect each edition. See the [project index](README.md) for current guidance. This history follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/). Versions 2.0.1–2.0.3 were local revisions. Version 1.4.0 numbered the first four releases retrospectively. Some editions share a commit.
 
-**Release history** [2.0.x](#206---2026-12-30) [1.9.x](#199---2026-12-27) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
+**Release history** [2.0.x](#207---2026-12-30) [1.9.x](#199---2026-12-27) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
 
 ## Unreleased
 
 No pending changes.
+
+## 2.0.7 - 2026-12-30
+
+### Fixed in 2.0.7
+
+- Distinguished 918 UEFI settings from 900 marked defaults. Clarified package removal, interrupted installation recovery, ISO host requirements, dashboard readings and report comparisons.
+- Corrected the Wi-Fi comparison label and explained how to check individual Proton sessions, replace the RetroArch configuration with WebDAV and choose a Zero Hour download or source build.
+- Qualified the tuning book’s ink coverage and the keyboard guide’s print and accessibility targets. Updated the image descriptions to include the processor caption and all six project sections. Aligned the heading links on the changelog and 404 pages.
 
 ## 2.0.6 - 2026-12-30
 

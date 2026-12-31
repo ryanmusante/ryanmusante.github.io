@@ -1,6 +1,6 @@
 # Ryan Musante <span class="title-separator">·</span> <span class="discipline">Systems Engineering</span>
 
-**Index 2.0.6** <span>·</span> 2026-12-30 <span>·</span> [Changelog](CHANGELOG.md)
+**Index 2.0.7** <span>·</span> 2026-12-30 <span>·</span> [Changelog](CHANGELOG.md)
 
 <a id="systems-field-notes"></a><a id="start-here"></a>Browse **23 projects** by task. Titles open live repositories. File links open reviewed revisions. [Verify a download](#version-and-file-checks).
 
@@ -23,13 +23,13 @@ Match the verifier to the installed profile. Before deploying, [identify your bo
 
 - **[ry-install]** <span class="card-meta"><span class="meta-sep">· </span><span class="edition">7.313.0</span></span>
 
-  The [unattended installer][install-script] upgrades the system. It removes [nine targeted packages][install-packages] if installed, plus unused dependencies and configuration files. It disables IPv6, suspend and hibernation and requests the `US` Wi-Fi region. The firewall blocks new inbound SSH connections. [Plan remote access][install-ssh] first.
+  The [unattended installer][install-script] upgrades the system. It targets [nine packages][install-packages] for removal but keeps any that other packages require. Removal can also delete unused dependencies and configuration files. It disables IPv6, suspend and hibernation and requests the `US` Wi-Fi region. The firewall blocks new inbound SSH connections. [Plan remote access][install-ssh] first.
 
   [Check requirements][install-requirements]. Use UTF-8, Fish 3.6+ with `regex-easyesc` and systemd-boot with BLS entries. Mount the EFI system partition at `/boot` or link `/boot` to it. Keep a separate kernel image and entry for a kernel other than `linux-cachyos-eac`. UKI-only boot, XBOOTLDR and roots on Btrfs subvolumes, ZFS, device mapper or md RAID are unsupported. Preflight needs 2 GiB free on `/` and 200 MiB on a separate `/boot`. On stock CachyOS KDE, budget about 2 GiB for downloads and 7.5 GiB for installed packages.
 
   **Test a full backup.** The installer attempts backups only for four boot files and `/etc/fstab`. A failed copy does not stop the overwrite. Save `/boot/loader/entries/` separately. With [`REMOVE_EXISTING=yes`][install-boot], installation and kernel upgrades can [delete every `*.conf` entry][sdboot-regeneration]. Disable idle suspend and close other package managers. Run `sudo -v`, then launch either script as your regular user.
 
-  <strong class="stop">Do not reboot</strong> after a failed boot-file write or restore, `FAIL-BOOT-CRITICAL`, exit `4` or an [interrupted package or boot step][install-interrupted]. Follow the [recovery guide][install-guide] on pages 5 and 17. Wait for package and image builds to finish. Repair interrupted hooks and rerun the failed operation successfully. Check the root UUID, kernel and initramfs, restore custom and dual-boot entries and complete the checklist on page 20.
+  <strong class="stop">Do not reboot</strong> after a failed boot-file write or restore, `FAIL-BOOT-CRITICAL`, exit `4` or an [interrupted package or boot step][install-interrupted]. Follow the [recovery guide][install-guide] on pages 5–6 and 17. Wait for package and image builds to finish. Repair interrupted hooks and package scriptlets before retrying the failed step. Confirm it succeeded. Check the root UUID, kernel and initramfs, restore custom and dual-boot entries and complete the checklist on page 20.
 
 - **[ry-verify]** <span class="card-meta"><span class="meta-sep">· </span><span class="edition">7.313.0</span></span>
 
@@ -41,11 +41,11 @@ Match the verifier to the installed profile. Before deploying, [identify your bo
 
   Run `sudo cachyos-bugreport.sh` in a private folder and decline upload. Start a full verification within five minutes on the [same boot][report-pairing]. As your regular user, [run the report builder][report-usage] with the bug report and verifier JSONL log. The installer log is optional.
 
-  Use `--no-attach` to omit raw logs. Give `--out` and [`--json`][report-summary] distinct, unused paths to [compare runs][report-compare]. Read suggested commands before running them. Review both files before sharing. [Post-boot guide][report-guide].
+  Use `--no-attach` to omit raw logs. Use separate, unused paths for `--out` and the optional [`--json` summary][report-summary]. To [compare runs][report-compare], pass the earlier JSON to `--compare`. Review commands before running them and files before sharing. [Post-boot guide][report-guide].
 
 - **[ry-dashboard]** <span class="card-meta"><span class="meta-sep">· </span><span class="edition">1.9.0</span></span>
 
-  Monitor clocks, temperatures, storage, networking and services against the [7.312.0 baseline][dashboard-baseline]. Use Bash 5 or later and a terminal with an alternate screen of at least 60 × 20 characters. Make the reviewed [script][dashboard-script] executable and run it without `sudo`. Record CSV with `--log` or JSONL with `--log --json`. On Strix Halo, `gpu_power` measures package power and `therm_tdp` reports the limit when available.
+  Monitor clocks, temperatures, storage, networking and services against the [7.312.0 baseline][dashboard-baseline]. Use Bash 5 or later and a terminal with an alternate screen of at least 60 × 20 characters. Make the reviewed [script][dashboard-script] executable and run it without `sudo`. Record CSV with `--log` or JSONL with `--log --json`. On Strix Halo, `gpu_power` reports whole-package power. Expect `therm_tdp` to be empty when the driver hides `power1_cap`.
 
 ## Builds and reference guides
 
@@ -53,17 +53,17 @@ Use the ISO kit to test installation online. Choose the KVM guide for offline sc
 
 - **[GTR9 Pro UEFI reference][gtr9-pro-bios-reference]** <span class="card-meta"><span class="meta-sep">· </span>gtr9-pro-bios-reference<span class="meta-sep"> · </span><span class="edition">1.14.6</span></span>
 
-  Disconnect update media before [identifying the board and BIOS][bios-machine]. Some USB updates start automatically. The [100-page guide][bios-guide] covers 918 settings in `GTRPRPI1001C`. Page 54 distinguishes Intel and Realtek boards. Use the [Linux checks][bios-checks] on pages 98–99 to compare saved settings with runtime values. Confirm firmware compatibility with [Beelink][beelink-support]. [Verify the PDF][bios-verify].
+  Disconnect update media before [identifying the board and BIOS][bios-machine]. Some USB updates start automatically. The [100-page guide][bios-guide] lists 918 settings in `GTRPRPI1001C` and marks 900 standard defaults. Page 54 distinguishes Intel and Realtek boards. Use the [Linux checks][bios-checks] on pages 98–99 to compare saved settings with runtime values. Confirm firmware compatibility with [Beelink][beelink-support]. [Verify the PDF][bios-verify].
 
 - **[CachyOS tuning audit][cachyos-tuning-audit]** <span class="card-meta"><span class="meta-sep">· </span>cachyos-tuning-audit<span class="meta-sep"> · </span><span class="edition">7.312.0+rev.16</span></span>
 
   The [208-page audit][tuning-audit] explains why both boot images rebuilt when all 18 managed files were unchanged. Start with 14 cases on page 7 or [browse by topic][tuning-contents]. The [corrected edition][tuning-release] covers the 7.312.0 scripts, analyzer 7.42.0 and [UEFI guide 1.13.0][bios-book]. The [327 passes][tuning-evidence] came from one workstation. The original logs were unavailable for a new replay.
 
-  **For boot problems**, start on page 189. Stop if the checks on page 181 find a package lock. Complete the checklist on page 208 before rebooting. For print, [verify both PDF/X-4 files][tuning-verify] (`GRACoL2006_Coated1v2`, 240% ink limit) and compare the [cover spread][tuning-hardcover] with your template and the [print specifications][tuning-print].
+  **For boot problems**, start on page 189. Stop if the checks on page 181 find a package lock. Complete the checklist on page 208 before rebooting. For print, [verify both PDF/X-4 files][tuning-verify]. Compare the [cover spread][tuning-hardcover] with your template and the [print specifications][tuning-print]. Ink coverage peaked at 240% with `GRACoL2006_Coated1v2`. Recheck after conversion.
 
 - **[CachyOS ISO kit][cachyos-gtr9-iso]** <span class="card-meta"><span class="meta-sep">· </span>cachyos-gtr9-iso<span class="meta-sep"> · </span><span class="edition">7.312.0</span></span>
 
-  Stage the [7.312.0 scripts][iso-sources] in separate checkouts as the desktop user on a configured, rebooted GTR9 Pro. Use a path without spaces. Setup fetches the [upstream builder][iso-upstream], also mirrored in the [fork][cachyos-live-iso-fork]. A `--dry-run` skips full host verification and produces no manifest.
+  Use a rebooted GTR9 Pro running the 7.312.0 profile. As the desktop user, stage the [matching scripts][iso-sources] in separate checkouts without spaces in the paths. Setup checks 17 files copied from the host. Setup fetches the [upstream builder][iso-upstream], also mirrored in the [fork][cachyos-live-iso-fork]. A `--dry-run` skips full host verification and produces no manifest.
 
   [Build in isolation][iso-build] because the builder can patch `/usr/bin/mkarchiso`. Check all 26 payload hashes and the ISO digest. [Test in a disposable networked UEFI VM][iso-test] with systemd-boot, a FAT32 EFI partition mounted directly at `/boot` and an ext4 root. Calamares applies the profile automatically.
 
@@ -83,7 +83,7 @@ For the **ASUS RT-BE92U** on stock Asuswrt, record the firmware and WAN port ass
 
 - **[RT-BE92U Wi-Fi expansion][rt-be92u-wifi-expansion-report]** <span class="card-meta"><span class="meta-sep">· </span>rt-be92u-wifi-expansion-report<span class="meta-sep"> · </span><span class="edition">1.13.0</span></span>
 
-  Try Ethernet first for one workstation. For wider coverage, compare wired AiMesh, coax and wireless backhaul in the [20-page report][wifi-guide]. Check whether WAN occupies the only 10 Gb/s port. Review the [18-router comparison][wifi-benchmark] and [US models][wifi-us-model]. [Measure a baseline][wifi-cachyos] and [test one change at a time][wifi-trial]. [Verify the report][wifi-verify].
+  Try Ethernet first for one workstation. For wider coverage, compare wired AiMesh, coax and wireless backhaul in the [20-page report][wifi-guide]. Check whether WAN occupies the only 10 Gb/s port. Review the [18-model comparison][wifi-benchmark] and [US models][wifi-us-model]. [Measure a baseline][wifi-cachyos] and [test one change at a time][wifi-trial]. [Verify the report][wifi-verify].
 
 ## <a id="input-and-audio"></a>Keyboards and input
 
@@ -91,7 +91,7 @@ Match the layout and switch type before buying parts. For input problems, check 
 
 - **[Mechanical keyboards][mechanical-keyboards-and-accessories]** <span class="card-meta"><span class="meta-sep">· </span>mechanical-keyboards-and-accessories<span class="meta-sep"> · </span><span class="edition">Rev 59</span></span>
 
-  Compare 32 keyboards, 143 accessories and three builds in the [115-page field guide][keyboard-guide] (`PDF/X-4` and `PDF/UA-1`, `Coated FOGRA39`, 0.125 in bleed). Check fit and safety on pages 3–22. The Mecha 65 guide starts on page 90, with a desk card on page 95. Pages 103–104 illustrate strap options for the K2 HE, Mecha 65 and RK84 ahead of the glossary and indexes. No products or strap placements were tested on hardware. [Verify the keyboard guide][keyboard-verify].
+  Compare 32 keyboards, 143 accessories and three builds in the [115-page field guide][keyboard-guide]. It targets PDF/X-4 and PDF/UA-1 with `Coated FOGRA39` and 0.125 in bleed. Check fit and safety on pages 3–22. The Mecha 65 guide starts on page 90, with a desk card on page 95. Pages 103–104 show decorative straps for the K2 HE, Mecha 65 and RK84. The products and strap placements are untested. [Verify the keyboard guide][keyboard-verify].
 
 - **[PBTfans Blush buying guide][pbtfans-blush-buying-guide]** <span class="card-meta"><span class="meta-sep">· </span>pbtfans-blush-buying-guide<span class="meta-sep"> · </span><span class="edition">Rev 5</span></span>
 
@@ -103,7 +103,7 @@ Match the layout and switch type before buying parts. For input problems, check 
 
 - **[Proton joystick check][joystick-ignore-check]** <span class="card-meta"><span class="meta-sep">· </span>joystick-ignore-check<span class="meta-sep"> · </span><span class="edition">1.13.6</span></span>
 
-  If typing triggers controller prompts, save the launch options, controller override, compatibility tool and logs. Exit Steam and [check stored settings][joystick-setup]. Use `--appid` for games other than Deathtrap. Match device IDs with the gamepad connected. Use the [Proton notes][joystick-proton] to [compare traces][joystick-trace] with `--proton-log`. Test in game and restore your settings.
+  If typing triggers controller prompts, save the launch options, controller override, compatibility tool and logs. Exit Steam and [check stored settings][joystick-setup]. Use `--appid` for games other than Deathtrap. Match device IDs with the gamepad connected. Run `--proton-log` on each [trace][joystick-trace] separately. It reads the last session. [Compare the results][joystick-proton]. Test in game and restore your settings.
 
 ## Games and other devices
 
@@ -117,7 +117,7 @@ Choose RetroArch for local emulation or Steam Link to stream from a PC. For stra
 
   **Back up first.** If a game is open, copy any needed `.state.auto` file, save in a spare slot and choose **Close Content**. Select **Save Current Configuration**. [Compare two off-device backups][retroarch-backup], including hidden files and saves.
 
-  Disable **Save Configuration on Quit**. [Replace `/config/retroarch.cfg`][retroarch-install] and compare the downloaded copy with the supplied profile. If the installer reports **Upload not confirmed**, keep RetroArch open. Do not rerun it. Compare the active file with `profile.cfg` and [restore `original.cfg`][retroarch-restore] on a mismatch. After verification, force-quit without saving, reopen and check XMB, Metal and a spare save.
+  Disable **Save Configuration on Quit**. Use WebDAV to [replace `/config/retroarch.cfg`][retroarch-install]. The browser creates an ignored duplicate. Download the active file and compare it with the supplied profile. If the installer reports **Upload not confirmed**, keep RetroArch open. Do not rerun it. Compare the active file with `profile.cfg` and [restore `original.cfg`][retroarch-restore] on a mismatch. After verification, force-quit without saving, reopen and check XMB, Metal and a spare save.
 
 - **[RetroArch per-core profiles][retroarch-configs]** <span class="card-meta"><span class="meta-sep">· </span>retroarch-configs<span class="meta-sep"> · </span><span class="edition">v5.8</span></span>
 
@@ -137,7 +137,7 @@ Choose RetroArch for local emulation or Steam Link to stream from a PC. For stra
 
 - <a id="zero-hour-reforged-on-cachyos"></a>**[Zero Hour Reforged][zero-hour-reforged-linux-guide]** <span class="card-meta"><span class="meta-sep">· </span>zero-hour-reforged-linux-guide<span class="meta-sep"> · </span><span class="edition">Rev 59</span></span>
 
-  Use licensed *Generals* and *Zero Hour* data. Open the [25-page guide][zero-guide] at page 16 for v6.0.1 or pages 3–7 for v4.5.2. [Verify the Linux download][zero-verify]. Close the game and [back up the profile][zero-backup] outside the build tree. Keep `SHA256SUMS` and, on v6, `HotkeyProfiles/`. Multiplayer requires matching versions.
+  Use licensed *Generals* and *Zero Hour* data. For v6.0.1, see page 20 of the [25-page guide][zero-guide] and [verify the standalone download][zero-verify]. To build from source, follow pages 3 and 16 for v6.0.1 or 3–7 for v4.5.2. Close the game and [back up the profile][zero-backup], including `HotkeyProfiles/` on v6. Keep `profile.tar.gz` and `SHA256SUMS` together outside the build tree. Multiplayer requires matching versions.
 
 ### Other devices
 
@@ -165,8 +165,8 @@ Open the PDFs in a local reader to use bookmarks and internal links.
 
 The 23 projects, [ISO builder fork][cachyos-live-iso-fork], [profile][ryanmusante-profile] and index account for **26 public repositories**.
 
-- **Confirm the revision.** Match `git rev-parse HEAD` to the linked commit. Check `git status --porcelain=v1` for changes. Extract each project ZIP in a separate folder.
-- **Check files before editing.** Compare all 64 digits from `sha256sum ry-verify.fish`. Use `fish --no-execute ry-verify.fish` for syntax only. The [ISO hashes][iso-sources] and [tuning book][tuning-audit] cover 7.312.0.
+- **Confirm the revision.** In a clone, match `git rev-parse HEAD` to the linked commit and check `git status --porcelain=v1` for changes. Extract each ZIP separately and verify the file hashes.
+- **Check files before editing.** Compare all 64 hexadecimal digits from `sha256sum ry-verify.fish`. Use `fish --no-execute ry-verify.fish` for syntax only. The [ISO hashes][iso-sources] and [tuning book][tuning-audit] cover 7.312.0.
 - **Verify the guides.** The 19 PDFs total **854 pages**, including one cover spread. Project READMEs list 15 hashes. Find the three `README.pdf` files and KVM guide below.
 - **Check print settings.** Confirm GRACoL for the three workstation guides and tuning book. Check Coated FOGRA39 and 0.125 in bleed for the keyboard and comics guides. Inspect trim and separations on the proof.
 - **Review before sharing.** [Validate PDF/UA][verapdf-validation] on tagged guides. Check reading order, alternative text and links manually. Review logs and exports for private data. Check licenses before redistribution.

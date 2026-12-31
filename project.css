@@ -358,6 +358,7 @@ main > ul > li > p:first-child > span.card-meta > .meta-sep { display: none; }
     min-height: 24px;
     height: 1.35em;
   }
+  :is(#page-not-found, #project-changelog) > .anchor-heading { height: 1.14em; }
   .main-content h2 > .anchor-heading { top: 0.68rem; }
   #project-changelog ~ h2 > .anchor-heading { top: 0.54rem; }
   #project-changelog ~ h3 > .anchor-heading { top: 0.18rem; }
