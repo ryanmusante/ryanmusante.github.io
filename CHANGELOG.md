@@ -4,13 +4,29 @@
 
 Dates use Pacific time. Versions, prices and instructions reflect each edition. See the [project index](README.md) for current guidance. This history follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/). Versions 2.0.1–2.0.3 and 2.0.8 were local revisions. Version 1.4.0 numbered the first four releases retrospectively. Some editions share a commit.
 
-**Release history** [2.0.x](#209---2026-12-30) [1.9.x](#199---2026-12-27) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
+**Release history** [2.1.x](#210---2026-12-31) [2.0.x](#209---2026-12-30) [1.9.x](#199---2026-12-27) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
 
 ## Unreleased
 
 No pending changes.
 
-## 2.0.9 - 2026-12-30
+## 2.1.0 - 2026-12-31
+
+Based on [index afefd0b](https://github.com/ryanmusante/ryanmusante.github.io/commit/afefd0bda6eaa313a8ba70745fea822c245c076c) and [profile ccfa987](https://github.com/ryanmusante/ryanmusante/commit/ccfa98701ab8dd608d3294f9bd5c863e9e8d5dc0).
+
+### Added in 2.1.0
+
+- Added [Marshall Middleton II 2.3.0](https://github.com/ryanmusante/reconnect-middleton-ii/tree/e0b3f4252b20209cd4eb29322d70835b6a5667da) to both directories. The entry links to the Fish script, playback guide and optional user service. It explains when to select Classic A2DP and how to confirm playback after reconnecting.
+- The index now covers 24 projects across 27 public repositories. The 10-page playback guide brings the total to 864 pages across 20 PDFs, including the hardcover spread.
+
+### Changed in 2.1.0
+
+- Updated the [CachyOS Tuning Audit](https://github.com/ryanmusante/cachyos-tuning-audit/blob/d9f7c8fa3789eb5a0f5928688f974a5bdb6c7953/CHANGELOG.md#73130rev21---2026-12-31) to 7.313.0+rev.21. It covers the 7.313.0 scripts, analyzer 7.43.0 and UEFI guide 1.14.6. The ISO kit, offline KVM review and dashboard retain their 7.312.0 baseline.
+- Linked the [workstation file comparison](https://github.com/ryanmusante/cachyos-tuning-audit/blob/d9f7c8fa3789eb5a0f5928688f974a5bdb6c7953/README.md#pinned-sources) for the three workstation PDF checksums. The KVM and Middleton II guides still require direct comparison with the linked revisions.
+- Clarified how the ISO installer generates the final managed file, how the dashboard records missing readings and which versions the RetroArch guides cover.
+- Adjusted margins and spacing on small sheets to keep the index at eight A5 pages in Chromium. Linked the published changes for 2.0.9.
+
+## [2.0.9] - 2026-12-30
 
 ### Fixed in 2.0.9
 
@@ -707,6 +723,7 @@ Source commit · [eaafc15](https://github.com/ryanmusante/ryanmusante.github.io/
 
 [Back to top](#project-changelog) <span>·</span> [Return to the project index](README.md)
 
+[2.0.9]: https://github.com/ryanmusante/ryanmusante.github.io/compare/71470c9...afefd0b
 [2.0.7]: https://github.com/ryanmusante/ryanmusante.github.io/compare/42cb68c...71470c9
 [2.0.6]: https://github.com/ryanmusante/ryanmusante.github.io/compare/3988458...42cb68c
 [2.0.5]: https://github.com/ryanmusante/ryanmusante.github.io/compare/864379a...3988458

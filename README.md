@@ -1,8 +1,8 @@
 # Ryan Musante <span class="title-separator">·</span> <span class="discipline">Systems Engineering</span>
 
-**Index 2.0.9** <span>·</span> 2026-12-30 <span>·</span> [Changelog](CHANGELOG.md)
+**Index 2.1.0** <span>·</span> 2026-12-31 <span>·</span> [Changelog](CHANGELOG.md)
 
-<a id="systems-field-notes"></a><a id="start-here"></a>Browse **23 projects** by task. Titles open live repositories. File links open reviewed revisions. [Verify a download](#version-and-file-checks).
+<a id="systems-field-notes"></a><a id="start-here"></a>Browse **24 projects** by task. Titles open the live repositories. File links point to specific commits. [Verify a download](#version-and-file-checks).
 
 <nav aria-label="Project index sections" markdown="1">
 
@@ -19,13 +19,13 @@
 
 Match the verifier to the installed profile. Before deploying, [identify your board][bios-machine] and compare it with the [reference workstation][tuning-platform] (Beelink GTR9 Pro v2.2, Ryzen AI Max+ 395, Radeon 8060S, 128 GB).
 
-**Standalone install** · Use [ry-install][install-script] and [ry-verify][verify-script] together at **7.313.0**. [Verify both scripts](#version-and-file-checks). For the ISO kit and offline KVM review, use the [7.312.0 pair][iso-sources].
+**Standalone install** · Pair [ry-install][install-script] with [ry-verify][verify-script] at **7.313.0**. [Verify both scripts](#version-and-file-checks). For the ISO kit and offline KVM review, use the [7.312.0 pair][iso-sources].
 
 - **[ry-install]** <span class="card-meta"><span class="meta-sep">· </span><span class="edition">7.313.0</span></span>
 
-  The [unattended installer][install-script] upgrades the system. It targets [nine packages][install-packages] for removal but keeps any that other packages require. Removal can also delete unused dependencies and configuration files. It disables IPv6, suspend and hibernation and requests the `US` Wi-Fi region. The firewall blocks new inbound SSH connections. [Plan remote access][install-ssh] first.
+  The [unattended installer][install-script] upgrades the system and manages 18 files. It targets [nine packages][install-packages] for removal but keeps any that other packages require. It can also remove unused dependencies and configuration files. It disables IPv6, suspend and hibernation and requests the `US` Wi-Fi region. The firewall blocks new inbound SSH connections. [Plan remote access][install-ssh] first.
 
-  [Check requirements][install-requirements]. Use CachyOS with `[multilib]` enabled, systemd 250 or later and systemd-boot with BLS entries. Use UTF-8 and Fish 3.6+ with `regex-easyesc`. Mount the EFI system partition at `/boot` or link `/boot` to it. Keep a separate kernel image and entry for a kernel other than `linux-cachyos-eac`. UKI-only boot, XBOOTLDR and roots on Btrfs subvolumes, ZFS, device mapper or md RAID are unsupported. Preflight needs 2 GiB free on `/` and 200 MiB on a separate `/boot`. On stock CachyOS KDE, budget about 2 GiB for downloads and 7.5 GiB for installed packages.
+  [Check requirements][install-requirements]. Use CachyOS with `[multilib]` enabled, systemd 250 or later and systemd-boot with BLS entries. Use UTF-8 and Fish 3.6 or later with `regex-easyesc` enabled. Mount the EFI system partition at `/boot` or link `/boot` to it. Keep a separate kernel image and entry for a kernel other than `linux-cachyos-eac`. UKI-only boot, XBOOTLDR and roots on Btrfs subvolumes, ZFS, device mapper or md RAID are unsupported. Preflight needs 2 GiB free on `/` and 200 MiB on a separate `/boot`. On stock CachyOS KDE, budget about 2 GiB for downloads and 7.5 GiB for installed packages.
 
   **Test a full backup.** The installer attempts backups only for four boot files and `/etc/fstab`. A failed copy does not stop the overwrite. Save `/boot/loader/entries/` separately. With [`REMOVE_EXISTING=yes`][install-boot], installation and kernel upgrades can [delete every `*.conf` entry][sdboot-regeneration]. Disable idle suspend and close other package managers. Run `sudo -v`, then launch either script as your regular user.
 
@@ -39,13 +39,13 @@ Match the verifier to the installed profile. Before deploying, [identify your bo
 
 - **[Post-boot log analysis][gtr9-postboot-log-analysis]** <span class="card-meta"><span class="meta-sep">· </span>gtr9-postboot-log-analysis<span class="meta-sep"> · </span><span class="edition">7.43.0</span></span>
 
-  Run `sudo cachyos-bugreport.sh` in a private folder and decline upload. Start a full verification within five minutes on the [same boot][report-pairing]. As your regular user, run the [report builder][report-script] with the [two required inputs][report-usage], the bug report and verifier JSONL log. The installer log is optional.
+  Run `sudo cachyos-bugreport.sh` in a private folder and decline upload. Start a full verification within five minutes on the [same boot][report-pairing]. As your regular user, run the [report builder][report-script] with the bug report and the full verifier JSONL log. [Both files are required][report-usage]. The installer log is optional.
 
   Use `--no-attach` to omit raw logs. Use separate, unused paths for `--out` and the optional [`--json` summary][report-summary]. To [compare runs][report-compare], pass the earlier JSON to `--compare`. Review commands before running them and files before sharing. [Post-boot guide][report-guide].
 
 - **[ry-dashboard]** <span class="card-meta"><span class="meta-sep">· </span><span class="edition">1.9.0</span></span>
 
-  Monitor clocks, temperatures, storage, networking and services against the [7.312.0 baseline][dashboard-baseline]. Use Bash 5 or later and a terminal with an alternate screen of at least 60 × 20 characters. Make the reviewed [script][dashboard-script] executable and run it without `sudo`. Record CSV with `--log` or JSONL with `--log --json`. On Strix Halo, `gpu_power` reports whole-package power. Expect `therm_tdp` to be empty when the driver hides `power1_cap`.
+  Monitor clocks, temperatures, storage, networking and services against the [7.312.0 baseline][dashboard-baseline]. Use Bash 5 or later and a terminal with an alternate screen of at least 60 × 20 characters. Make the reviewed [script][dashboard-script] executable and run it without `sudo`. Record CSV with `--log` or JSONL with `--log --json`. On Strix Halo, `gpu_power` reports whole-package power. If the driver omits `power1_cap`, the dashboard records `therm_tdp` as a blank CSV field or JSON `null`.
 
 ## Builds and reference guides
 
@@ -55,15 +55,15 @@ Use the ISO kit to test installation online. Choose the KVM guide for offline sc
 
   Disconnect update media before [identifying the board and BIOS][bios-machine]. Some USB updates start automatically. The [100-page guide][bios-guide] lists 918 settings in `GTRPRPI1001C` and marks 900 standard defaults. Page 54 distinguishes Intel and Realtek boards. The 85 W limits belong to the tuning profile. The guide recommends leaving SPL and PPT on Auto unless Beelink validates an override. Use the [Linux checks][bios-checks] on pages 98–99 to compare saved settings with runtime values. Confirm firmware compatibility with [Beelink][beelink-support]. [Verify the PDF][bios-verify].
 
-- **[CachyOS tuning audit][cachyos-tuning-audit]** <span class="card-meta"><span class="meta-sep">· </span>cachyos-tuning-audit<span class="meta-sep"> · </span><span class="edition">7.312.0+rev.16</span></span>
+- **[CachyOS tuning audit][cachyos-tuning-audit]** <span class="card-meta"><span class="meta-sep">· </span>cachyos-tuning-audit<span class="meta-sep"> · </span><span class="edition">7.313.0+rev.21</span></span>
 
-  The [208-page audit][tuning-audit] explains why both boot images rebuilt when all 18 managed files were unchanged. Start with 14 cases on page 7 or [browse by topic][tuning-contents]. The [corrected edition][tuning-release] covers the 7.312.0 scripts, analyzer 7.42.0 and [UEFI guide 1.13.0][bios-book]. The [327 passes][tuning-evidence] came from one workstation. The original logs were unavailable for a new replay.
+  The [208-page book][tuning-audit] follows the 7.313.0 installer and verifier, analyzer 7.43.0 and [UEFI guide 1.14.6][bios-book]. The [23 December results][tuning-evidence] predate those builds. Start with 14 worked cases on page 7, [browse by topic][tuning-contents] or review the 52 proposed tests in the [field addendum][tuning-field].
 
-  **For boot problems**, start on page 189. Stop if the checks on page 181 find a package lock. Complete the checklist on page 208 before rebooting. For print, [verify both PDF/X-4 files][tuning-verify]. Compare the [cover spread][tuning-hardcover] with your template and the [print specifications][tuning-print]. Ink coverage peaked at 240% with `GRACoL2006_Coated1v2`. Recheck after conversion.
+  **For boot problems**, start on page 189. Stop if the checks on page 181 find a package lock. Complete the checklist on page 208 before rebooting. For print, [verify both PDF/X-4 files][tuning-verify] for [Revision 21][tuning-release]. Compare the [hardcover spread][tuning-hardcover] with the [print specifications][tuning-print]. Recheck ink coverage after conversion. The digital proof reached 240% with `GRACoL2006_Coated1v2`.
 
 - **[CachyOS ISO kit][cachyos-gtr9-iso]** <span class="card-meta"><span class="meta-sep">· </span>cachyos-gtr9-iso<span class="meta-sep"> · </span><span class="edition">7.312.0</span></span>
 
-  Use a rebooted GTR9 Pro running the 7.312.0 profile. As the desktop user, stage the [matching scripts][iso-sources] in separate checkouts without spaces in the paths. Run `sudo -v` before `setup.fish`. Setup checks 17 files from the host and fetches the [upstream builder][iso-upstream], also mirrored in the [fork][cachyos-live-iso-fork]. A dry run (`--dry-run`) skips full verification and produces no manifest.
+  Use a rebooted GTR9 Pro running the 7.312.0 profile. As the desktop user, stage the [matching scripts][iso-sources] in separate checkouts without spaces in the paths. Run `sudo -v` before `setup.fish`. Setup stages [17 static files][iso-profile] and fetches the [upstream builder][iso-upstream], also available in the [fork][cachyos-live-iso-fork]. Installation generates the 18th file, `/etc/kernel/cmdline`, using the target root UUID. A dry run (`--dry-run`) skips full verification and produces no manifest.
 
   [Build in isolation][iso-build] because the builder can patch `/usr/bin/mkarchiso`. Check all 26 payload hashes and the ISO digest. [Test in a disposable UEFI VM][iso-test] with QEMU user networking, systemd-boot, a FAT32 EFI partition mounted directly at `/boot` and an ext4 root. Calamares applies the profile automatically.
 
@@ -91,7 +91,7 @@ Match the layout and switch type before buying parts. For input problems, check 
 
 - **[Mechanical keyboards][mechanical-keyboards-and-accessories]** <span class="card-meta"><span class="meta-sep">· </span>mechanical-keyboards-and-accessories<span class="meta-sep"> · </span><span class="edition">Rev 59</span></span>
 
-  Compare 32 keyboards, 143 accessories and three builds in the [115-page field guide][keyboard-guide]. It targets PDF/X-4 and PDF/UA-1 with `Coated FOGRA39` and 0.125 in bleed. Check fit and safety on pages 3–22. The Mecha 65 guide starts on page 90, with a desk card on page 95. Pages 103–104 show decorative straps for the K2 HE, Mecha 65 and RK84. The products and strap placements are untested. [Verify the keyboard guide][keyboard-verify].
+  Compare 32 keyboards, 143 accessories and three builds in the [115-page field guide][keyboard-guide]. It targets PDF/X-4 and PDF/UA-1 with `Coated FOGRA39` and 0.125 in bleed. Check safety on page 4 and fit on pages 8–14. The Mecha 65 guide starts on page 90, with a desk card on page 95. Pages 103–104 show untested straps for the K2 HE, Mecha 65 and RK84. Lift the keyboard by its case. [Verify the keyboard guide][keyboard-verify].
 
 - **[PBTfans Blush buying guide][pbtfans-blush-buying-guide]** <span class="card-meta"><span class="meta-sep">· </span>pbtfans-blush-buying-guide<span class="meta-sep"> · </span><span class="edition">Rev 5</span></span>
 
@@ -99,7 +99,7 @@ Match the layout and switch type before buying parts. For input problems, check 
 
 - **[Keychron and Lemokey Launcher][keychron-udev]** <span class="card-meta"><span class="meta-sep">· </span>keychron-udev<span class="meta-sep"> · </span><span class="edition">1.8.0</span></span>
 
-  Connect a [supported keyboard][launcher-devices] by USB data cable. Select Cable mode if available. Run [`--self-test` and `--check`][launcher-requirements] before changing the rule. If it matches, run `--verify` as your desktop user. Confirm browser access by opening Launcher settings. Never flash firmware to test permissions.
+  Connect a [supported keyboard][launcher-devices] by USB data cable. Select Cable mode if available. Run [`--self-test` and `--check`][launcher-requirements] separately before changing the rule. If it matches, run `--verify` as your desktop user. Open Launcher settings in a native Chromium-based browser to confirm access. Never flash firmware to test permissions.
 
 - **[Proton joystick check][joystick-ignore-check]** <span class="card-meta"><span class="meta-sep">· </span>joystick-ignore-check<span class="meta-sep"> · </span><span class="edition">1.13.6</span></span>
 
@@ -107,17 +107,17 @@ Match the layout and switch type before buying parts. For input problems, check 
 
 ## Games and other devices
 
-Choose RetroArch for local emulation or Steam Link to stream from a PC. For strategy games, check save compatibility before upgrading.
+Choose RetroArch for local play or Steam Link to stream from a PC. For Bluetooth playback on CachyOS, see [Marshall Middleton II](#marshall-middleton-ii).
 
 ### <a id="retroarch-on-apple-tv-4k"></a>Apple TV 4K
 
 - **[RetroArch setup][retroarch-appletv4k]** <span class="card-meta"><span class="meta-sep">· </span>retroarch-appletv4k<span class="meta-sep"> · </span><span class="edition">Edition 6</span></span>
 
-  The [23-page guide][retroarch-edition-6] covers the third-generation Apple TV 4K. Profile v5.8 replaces the global configuration and trims Favorites and History to ten entries each. Use a trusted LAN. WebDAV uses unencrypted HTTP without a password.
+  The [23-page setup guide][retroarch-edition-6] and core guide cover RetroArch 1.22.2 on the third-generation Apple TV 4K. Neither guide was tested on a physical Apple TV. Profile v5.8 replaces the global configuration and trims Favorites and History to ten entries each. Use a trusted LAN. WebDAV uses unencrypted HTTP without a password.
 
   **Back up first.** If a game is open, copy any needed `.state.auto` file, save in a spare slot and choose **Close Content**. Select **Save Current Configuration**. [Compare two off-device backups][retroarch-backup], including hidden files and saves.
 
-  With no game open, disable **Save Configuration on Quit**. Use WebDAV to [replace `/config/retroarch.cfg`][retroarch-install]. The browser creates an ignored duplicate. Download the active file and compare it with the supplied profile. If the installer reports **Upload not confirmed**, keep RetroArch open. Do not rerun it. Compare the active file with `profile.cfg` and [restore `original.cfg`][retroarch-restore] on a mismatch.
+  With no game open, disable **Save Configuration on Quit**. Use WebDAV to [replace `/config/retroarch.cfg`][retroarch-install]. A browser upload creates a duplicate that RetroArch ignores. Download the active file and compare it with the source. If the Fish installer reports **Upload not confirmed**, keep RetroArch open. Do not rerun it. Compare the active file with `profile.cfg` and [restore `original.cfg`][retroarch-restore] on a mismatch.
 
   After a match, force-quit without saving. Reopen RetroArch and wait for asset extraction. Check XMB, Metal, directories and save settings. Select **Save Current Configuration** before testing a spare save in a game with no progress to lose.
 
@@ -143,13 +143,19 @@ Choose RetroArch for local emulation or Steam Link to stream from a PC. For stra
 
 ### Other devices
 
+- <a id="marshall-middleton-ii"></a>**[Marshall Middleton II][reconnect-middleton-ii]** <span class="card-meta"><span class="meta-sep">· </span>reconnect-middleton-ii<span class="meta-sep"> · </span><span class="edition">2.3.0</span></span>
+
+  Run the [script][middleton-script] with Fish 3.6 or later as your desktop user on CachyOS. Use `--list` to find the speaker and [confirm its paired address][middleton-setup]. The script defaults to LE Audio with LC3. Select `a2dp` for a Classic pairing. The [stock ry-install profile][install-audio] uses A2DP.
+
+  After reconnecting, [check the transport][middleton-commands] with `--status`. An idle connection can pass this check. Select the speaker and confirm playback at low volume. See page 4 of the [10-page guide][middleton-guide]. The [optional systemd service][middleton-service] runs once when the user manager starts.
+
 - **[Crostini on the Lenovo Duet 5][ry-crostini]** <span class="card-meta"><span class="meta-sep">· </span>ry-crostini<span class="meta-sep"> · </span><span class="edition">9.0.1</span></span>
 
   Back up Linux outside the ChromeOS container. The installer targets ARM64 Debian 12 or 13 on devices such as the IdeaPad Duet 5 (13Q7C6). Allow 5 GiB free on `/` for steps 1–2 or 2 GiB to [resume][crostini-migration] at steps 3–10. After setup, save your work, restart Linux and [run `--verify`][crostini-verify] as your regular user.
 
 - **[Kenwood DDX57 firmware][kenwood-ddx57-firmware-update-guide]** <span class="card-meta"><span class="meta-sep">· </span>kenwood-ddx57-firmware-update-guide<span class="meta-sep"> · </span><span class="edition">1.3.0</span></span>
 
-  **DDX5707S and DDX57S only.** After any update attempt, go to page 8 of the [10-page guide][kenwood-guide]. Otherwise, park safely outdoors, confirm the region and [match APP and MCU][kenwood-match] on page 2. Check the APP limit, then row A before row B. Read page 7. Use only [Kenwood’s instructions and files][kenwood-official]. Wait if the portal is offline or the match is uncertain.
+  **DDX5707S and DDX57S only.** After any update attempt, go to page 8 of the [10-page guide][kenwood-guide]. Otherwise, park safely outdoors, confirm the region and [match APP and MCU][kenwood-match] on page 2. Check the APP limit, then row A before row B. Read page 7. Use only [Kenwood’s instructions and files][kenwood-official]. Wait if the portal is offline. Ask Kenwood about uncertain matches.
 
 ## Reading and collecting
 
@@ -157,7 +163,7 @@ Open the PDFs in a local reader to use bookmarks and internal links.
 
 - **[Horror and Rome in Comics][reading-collecting-horror-rome-comics]** <span class="card-meta"><span class="meta-sep">· </span>reading-collecting-horror-rome-comics<span class="meta-sep"> · </span><span class="edition">Rev 18.2</span></span>
 
-  The [135-page catalog][reading-18] covers 288 entries under 264 title headings. Start on page 5 for horror or 87 for Rome. See six publisher covers on pages 81–83, prices on pages 84 and 114, binding and trim on page 117 and nine completed sales on page 124. Evidence grades describe the edition match. The title and creator indexes start on pages 128 and 132. [Verify the catalog][reading-verify].
+  The [135-page catalog][reading-18] covers 288 entries under 264 title headings. Start on page 5 for horror or 87 for Rome. See six publisher covers on pages 81–83, prices on pages 84–85 and 114, binding and trim on page 117 and nine completed sales on page 124. Evidence grades describe the edition match. The title and creator indexes start on pages 128 and 132. [Verify the catalog][reading-verify].
 
 - **[Print Plan & Collector’s Guide][print-plan-and-collectors-guide]** <span class="card-meta"><span class="meta-sep">· </span>print-plan-and-collectors-guide<span class="meta-sep"> · </span><span class="edition">Rev 9</span></span>
 
@@ -165,18 +171,18 @@ Open the PDFs in a local reader to use bookmarks and internal links.
 
 ## <a id="engineering-conventions"></a>Version and file checks
 
-The 23 projects, [ISO builder fork][cachyos-live-iso-fork], [profile repository][ryanmusante-profile] and index account for **26 public repositories**.
+The 24 projects, [ISO builder fork][cachyos-live-iso-fork], [profile repository][ryanmusante-profile] and index account for **27 public repositories**.
 
-- **Confirm the revision.** In a clone, match `git rev-parse HEAD` to the linked commit and check `git status --porcelain=v1` for changes. Extract each ZIP into a separate folder.
-- **Check files before editing.** Run `sha256sum` on the file named by the publisher. Compare all 64 hexadecimal digits with its SHA-256 digest. If the project lists no digest, compare the file with the copy at the linked commit. Use `fish --no-execute ry-verify.fish` for syntax only. The [ISO hashes][iso-sources] and [tuning book][tuning-audit] cover 7.312.0.
-- **Verify the guides.** The 19 PDFs total **854 pages**, including one cover spread. Project READMEs list SHA-256 values for 15 of them. The exceptions are the three `README.pdf` files and the KVM guide.
+- **Confirm the revision.** Extract ZIPs separately. In a clone, match `git rev-parse HEAD` to the linked commit and check for changes with `git status --porcelain=v1`. The [ISO kit][iso-sources] uses 7.312.0. The [tuning book][tuning-sources] covers 7.313.0.
+- **Check files before editing.** Run `sha256sum` on the file and compare all 64 hexadecimal digits with the published SHA-256 digest. If none is available, compare the bytes with the file at the linked commit. The command `fish --no-execute ry-verify.fish` checks syntax only.
+- **Verify the guides.** The 20 PDFs total **864 pages**, including the cover spread. For 15 PDFs, the project’s own README gives the digest. For the three workstation `README.pdf` files, see the **31 Dec** rows in the [tuning book’s file comparison][tuning-sources]. Use a direct file comparison for the [KVM][kvm-guide] and [Middleton II][middleton-guide] guides.
 - **Check print settings.** Confirm GRACoL for the three workstation guides and tuning book. Check Coated FOGRA39 and 0.125 in bleed for the keyboard and comics guides. Inspect trim and separations on the proof.
 - **Review before sharing.** [Validate PDF/UA][verapdf-validation] on tagged guides. Check reading order, alternative text and links manually. Review logs and exports for private data. Check licenses before redistribution.
 
 [Back to top](#ryan-musante--systems-engineering) <span>·</span> [Website](https://ryanmusante.github.io/) <span>·</span> [GitHub profile](https://github.com/ryanmusante) <span>·</span> [All repositories](https://github.com/ryanmusante?tab=repositories) <span>·</span> [Index source](https://github.com/ryanmusante/ryanmusante.github.io) <span>·</span> [ORCID](https://orcid.org/0009-0005-6764-258X) <span>·</span> [MIT license](https://github.com/ryanmusante/ryanmusante.github.io/blob/main/LICENSE)
 
 [beelink-support]: https://www.bee-link.com/pages/contact-us
-[bios-book]: https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/b371e772a89245dfcc54bef5e1958848ed281415/README.md
+[bios-book]: https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/d642e574ad9566a2d6db4fa83c08df953d00d92c/README.md
 [bios-checks]: https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/d642e574ad9566a2d6db4fa83c08df953d00d92c/README.md#interpret-the-linux-checks
 [bios-guide]: https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/d642e574ad9566a2d6db4fa83c08df953d00d92c/GTR9Pro_BIOS_Settings.pdf
 [bios-machine]: https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/d642e574ad9566a2d6db4fa83c08df953d00d92c/README.md#match-the-machine-first
@@ -198,6 +204,7 @@ The 23 projects, [ISO builder fork][cachyos-live-iso-fork], [profile repository]
 [dashboard-script]: https://github.com/ryanmusante/ry-dashboard/blob/7a587f9bfaa8bae7e7ea290dbb6868b5c093127b/ry-dashboard.bash
 [gtr9-postboot-log-analysis]: https://github.com/ryanmusante/gtr9-postboot-log-analysis
 [gtr9-pro-bios-reference]: https://github.com/ryanmusante/gtr9-pro-bios-reference
+[install-audio]: https://github.com/ryanmusante/ry-install/blob/acadbc40ec3d939348342c45335f5e2348079c91/README.md#bluetooth-audio
 [install-boot]: https://github.com/ryanmusante/ry-install/blob/acadbc40ec3d939348342c45335f5e2348079c91/README.md#boot-loader-keys
 [install-guide]: https://github.com/ryanmusante/ry-install/blob/acadbc40ec3d939348342c45335f5e2348079c91/README.pdf
 [install-interrupted]: https://github.com/ryanmusante/ry-install/blob/acadbc40ec3d939348342c45335f5e2348079c91/README.md#interrupted-runs
@@ -206,6 +213,7 @@ The 23 projects, [ISO builder fork][cachyos-live-iso-fork], [profile repository]
 [install-script]: https://github.com/ryanmusante/ry-install/blob/acadbc40ec3d939348342c45335f5e2348079c91/ry-install.fish
 [install-ssh]: https://github.com/ryanmusante/ry-install/blob/acadbc40ec3d939348342c45335f5e2348079c91/README.md#desktop-and-network-issues
 [iso-build]: https://github.com/ryanmusante/cachyos-gtr9-iso/blob/eec5804cbc15d136fc105981e168574e12a04e92/README.md#build-the-iso
+[iso-profile]: https://github.com/ryanmusante/cachyos-gtr9-iso/blob/eec5804cbc15d136fc105981e168574e12a04e92/README.md#profile-contents
 [iso-sources]: https://github.com/ryanmusante/cachyos-gtr9-iso/blob/eec5804cbc15d136fc105981e168574e12a04e92/README.md#source-revisions
 [iso-test]: https://github.com/ryanmusante/cachyos-gtr9-iso/blob/eec5804cbc15d136fc105981e168574e12a04e92/README.md#test-in-a-vm
 [iso-upstream]: https://github.com/CachyOS/CachyOS-Live-ISO/tree/8881bd4bea1f00efdfc27152e2ad44307de808df
@@ -226,6 +234,11 @@ The 23 projects, [ISO builder fork][cachyos-live-iso-fork], [profile repository]
 [launcher-devices]: https://github.com/ryanmusante/keychron-udev/blob/914237086b28cd3379ac16b6f0fcfeec0bc304f9/README.md#devices-covered
 [launcher-requirements]: https://github.com/ryanmusante/keychron-udev/blob/914237086b28cd3379ac16b6f0fcfeec0bc304f9/README.md#commands-and-requirements
 [mechanical-keyboards-and-accessories]: https://github.com/ryanmusante/mechanical-keyboards-and-accessories
+[middleton-commands]: https://github.com/ryanmusante/reconnect-middleton-ii/blob/e0b3f4252b20209cd4eb29322d70835b6a5667da/README.md#commands
+[middleton-guide]: https://github.com/ryanmusante/reconnect-middleton-ii/blob/e0b3f4252b20209cd4eb29322d70835b6a5667da/Marshall-Middleton-II-Bluetooth-LE-Audio-LC3-on-CachyOS.pdf
+[middleton-script]: https://github.com/ryanmusante/reconnect-middleton-ii/blob/e0b3f4252b20209cd4eb29322d70835b6a5667da/reconnect-middleton-ii.fish
+[middleton-service]: https://github.com/ryanmusante/reconnect-middleton-ii/blob/e0b3f4252b20209cd4eb29322d70835b6a5667da/README.md#install-at-login
+[middleton-setup]: https://github.com/ryanmusante/reconnect-middleton-ii/blob/e0b3f4252b20209cd4eb29322d70835b6a5667da/README.md#quick-start
 [pbtfans-blush-buying-guide]: https://github.com/ryanmusante/pbtfans-blush-buying-guide
 [pc-to-tv-game-streaming-1440p]: https://github.com/ryanmusante/pc-to-tv-game-streaming-1440p
 [print-breakeven]: https://github.com/ryanmusante/print-plan-and-collectors-guide/blob/44745297dbb185f6bedc4222e86c47f544a0b2ec/README.md#check-the-break-even-price
@@ -237,6 +250,7 @@ The 23 projects, [ISO builder fork][cachyos-live-iso-fork], [profile repository]
 [reading-18]: https://github.com/ryanmusante/reading-collecting-horror-rome-comics/blob/9f9fd1483b9815048b7a1e53af1f4234be6ae267/Reading_and_Collecting_Horror_and_Rome_Rev18.pdf
 [reading-collecting-horror-rome-comics]: https://github.com/ryanmusante/reading-collecting-horror-rome-comics
 [reading-verify]: https://github.com/ryanmusante/reading-collecting-horror-rome-comics/blob/9f9fd1483b9815048b7a1e53af1f4234be6ae267/README.md#verification
+[reconnect-middleton-ii]: https://github.com/ryanmusante/reconnect-middleton-ii
 [report-compare]: https://github.com/ryanmusante/gtr9-postboot-log-analysis/blob/4614cd0b17640bd4bc20885fe9a1c3cdb09b29bc/README.md#comparing-runs
 [report-guide]: https://github.com/ryanmusante/gtr9-postboot-log-analysis/blob/4614cd0b17640bd4bc20885fe9a1c3cdb09b29bc/README.pdf
 [report-pairing]: https://github.com/ryanmusante/gtr9-postboot-log-analysis/blob/4614cd0b17640bd4bc20885fe9a1c3cdb09b29bc/README.md#pairing
@@ -264,14 +278,16 @@ The 23 projects, [ISO builder fork][cachyos-live-iso-fork], [profile repository]
 [sdboot-regeneration]: https://github.com/CachyOS/CachyOS-PKGBUILDS/blob/de9c1e4b59dd8671e1d61b5b9e1fd07aa684ed19/systemd-boot-manager/sdboot-manage#L382-L389
 [stream-checks]: https://github.com/ryanmusante/pc-to-tv-game-streaming-1440p/blob/a6a96ef1ce5717e4e7a57f5bb8c54154e3a415b4/README.md#read-only-host-checks
 [stream-guide]: https://github.com/ryanmusante/pc-to-tv-game-streaming-1440p/blob/a6a96ef1ce5717e4e7a57f5bb8c54154e3a415b4/Steam_Link_Apple_TV_1440p.pdf
-[tuning-audit]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/dd92d2f805a12563dc7b1893e3abd9047dfbd344/CachyOS-Tuning-Audit_Interior.pdf
-[tuning-contents]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/dd92d2f805a12563dc7b1893e3abd9047dfbd344/README.md#contents
-[tuning-evidence]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/dd92d2f805a12563dc7b1893e3abd9047dfbd344/README.md#limits-of-the-evidence
-[tuning-hardcover]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/dd92d2f805a12563dc7b1893e3abd9047dfbd344/CachyOS-Tuning-Audit_Hardcover.pdf
-[tuning-platform]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/dd92d2f805a12563dc7b1893e3abd9047dfbd344/README.md#reference-platform
-[tuning-print]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/dd92d2f805a12563dc7b1893e3abd9047dfbd344/README.md#print-setup
-[tuning-release]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/dd92d2f805a12563dc7b1893e3abd9047dfbd344/CHANGELOG.md#73120rev16---2026-12-29
-[tuning-verify]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/dd92d2f805a12563dc7b1893e3abd9047dfbd344/README.md#verify-the-pdfs
+[tuning-audit]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/d9f7c8fa3789eb5a0f5928688f974a5bdb6c7953/CachyOS-Tuning-Audit_Interior.pdf
+[tuning-contents]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/d9f7c8fa3789eb5a0f5928688f974a5bdb6c7953/README.md#contents
+[tuning-evidence]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/d9f7c8fa3789eb5a0f5928688f974a5bdb6c7953/README.md#limits-of-the-evidence
+[tuning-field]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/d9f7c8fa3789eb5a0f5928688f974a5bdb6c7953/README.md#field-addendum
+[tuning-hardcover]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/d9f7c8fa3789eb5a0f5928688f974a5bdb6c7953/CachyOS-Tuning-Audit_Hardcover.pdf
+[tuning-platform]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/d9f7c8fa3789eb5a0f5928688f974a5bdb6c7953/README.md#reference-platform
+[tuning-print]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/d9f7c8fa3789eb5a0f5928688f974a5bdb6c7953/README.md#print-setup
+[tuning-release]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/d9f7c8fa3789eb5a0f5928688f974a5bdb6c7953/CHANGELOG.md#73130rev21---2026-12-31
+[tuning-sources]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/d9f7c8fa3789eb5a0f5928688f974a5bdb6c7953/README.md#pinned-sources
+[tuning-verify]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/d9f7c8fa3789eb5a0f5928688f974a5bdb6c7953/README.md#verify-the-pdfs
 [verapdf-validation]: https://docs.verapdf.org/validation/
 [verify-changes]: https://github.com/ryanmusante/ry-verify/blob/b0182fec8079ea48c673cbf899b2df82d0ca8b38/CHANGELOG.md#73130---2026-12-30
 [verify-checks]: https://github.com/ryanmusante/ry-verify/blob/b0182fec8079ea48c673cbf899b2df82d0ca8b38/README.md#checks

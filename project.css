@@ -1131,16 +1131,16 @@ main > ul > li > p:first-child > span.card-meta > .meta-sep { display: none; }
 
 /* Keep the description wide enough for flags and paths on A5 and smaller pages. */
 @media print and (max-width: 175mm) {
-  @page { margin: 11mm; }
+  @page { margin: 10mm; }
   .main-content main > ul > li:has(> p) {
     display: block;
-    padding-block: 0.42em;
+    padding-block: 0.32em;
   }
   main > ul > li > p:first-child > span.card-meta,
   main > ul > li > p:first-child .edition,
   main > ul > li > p:first-child > span.card-meta > .meta-sep { display: inline; }
   main > ul > li:has(> p) > p:first-child { grid-row: auto; margin-bottom: 0.22em; }
-  main:has(> #cachyos-on-the-gtr9-pro) { font-size: 10pt; line-height: 1.32; }
+  main:has(> #cachyos-on-the-gtr9-pro) { font-size: 10pt; line-height: 1.3; }
   main:has(> nav) > ul > li:has(> p) { break-inside: auto; }
   /* Let long entries flow without splitting the title or the boot warning. */
   main > ul > li:has(> p) > p:first-child { break-after: avoid; break-inside: avoid; }
