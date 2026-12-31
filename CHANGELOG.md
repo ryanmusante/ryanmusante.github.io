@@ -4,13 +4,30 @@
 
 Dates use Pacific time. Versions, prices and instructions reflect each edition. See the [project index](README.md) for current guidance. This history follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/). Versions 2.0.1–2.0.3 were local revisions. Version 1.4.0 numbered the first four releases retrospectively. Some editions share a commit.
 
-**Release history** [2.0.x](#205---2026-12-29) [1.9.x](#199---2026-12-27) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
+**Release history** [2.0.x](#206---2026-12-30) [1.9.x](#199---2026-12-27) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
 
 ## Unreleased
 
 No pending changes.
 
-## 2.0.5 - 2026-12-29
+## 2.0.6 - 2026-12-30
+
+Based on [index 3988458](https://github.com/ryanmusante/ryanmusante.github.io/commit/3988458c2a0e5ac64971a1c6401a4498e82670da) and [profile f04685a](https://github.com/ryanmusante/ryanmusante/commit/f04685aeb8b02ea7360d7e74df4710d6a1014c71).
+
+### Changed in 2.0.6
+
+- Updated the standalone [installer](https://github.com/ryanmusante/ry-install/tree/acadbc40ec3d939348342c45335f5e2348079c91) and [verifier](https://github.com/ryanmusante/ry-verify/tree/b0182fec8079ea48c673cbf899b2df82d0ca8b38) to 7.313.0. The ISO kit, offline KVM review, dashboard and tuning book still use 7.312.0. Added guidance on SSH access, boot entries and MangoHud configuration changes.
+- Updated [post-boot log analysis](https://github.com/ryanmusante/gtr9-postboot-log-analysis/tree/4614cd0b17640bd4bc20885fe9a1c3cdb09b29bc) to 7.43.0. The builder now flags KWin display timeouts and systemd device timeouts. Clarified when to capture both logs and how to keep the original logs out of the PDF.
+- Updated [Horror and Rome in Comics](https://github.com/ryanmusante/reading-collecting-horror-rome-comics/tree/9f9fd1483b9815048b7a1e53af1f4234be6ae267) to Revision 18.2. The 135-page edition adds six publisher covers on pages 81–83, corrects catalog entries and revises links and print settings.
+- Counted **854 pages across 19 PDFs**. The installation guide grew from 19 to 20 pages and the verification guide from 10 to 11. The post-boot guide remains at 19 pages.
+
+### Fixed in 2.0.6
+
+- Published [SHA-256 checksums](README.md#version-and-file-checks) for the three current scripts, their three guides and the KVM guide. The ISO source table and tuning book describe earlier files.
+- Repaired the boot loader link and identified the two older Git tags. Neither tag provides the current standalone pair.
+- Kept long checksums readable on narrow screens and in print. Kept the earliest changelog entries together on paper.
+
+## [2.0.5] - 2026-12-29
 
 This archive builds on [index 864379a](https://github.com/ryanmusante/ryanmusante.github.io/commit/864379ae33384ad700d417382e53b492295c3633) and [profile 88b5ab0](https://github.com/ryanmusante/ryanmusante/commit/88b5ab0f7d214ca17ad3cdbc54e471554935f382).
 
@@ -28,6 +45,8 @@ This archive builds on [index 864379a](https://github.com/ryanmusante/ryanmusant
 - Added two-column `@media print` CSS Grid row spans (`grid-row: 1 / span 2..4` with narrow-sheet `grid-row: auto` reset), `box-decoration-break: clone` and inline print margins on bordered `code` tokens, inline zero-padded `01 ·` numbering on printed 404 navigation, four-page US Letter index pagination without trailing orphan spill, consolidated duplicate CSS rules and standard OpenType `400` weight on `.discipline`.
 - Removed `textLength` glyph distortion and duplicate `xlink:href` Base64 bloat from `hero-blueprint.svg` (W3C SVG 2 `href`, quiet-zone grid mask and calibrated `<= 650px` mobile optical alignment while preserving fluid `width="100%"` Markdown scaling), upgraded legacy HTML4 `<a name>` anchors in the profile README to WHATWG `<a id>` attributes, sorted reference link tables alphabetically across both READMEs, normalized non-breaking spaces to explicit `&nbsp;` entities and added the missing period to the KVM checksum note.
 - Recorded [`864379a`](https://github.com/ryanmusante/ryanmusante.github.io/commit/864379ae33384ad700d417382e53b492295c3633) and [`88b5ab0`](https://github.com/ryanmusante/ryanmusante/commit/88b5ab0f7d214ca17ad3cdbc54e471554935f382) for version 2.0.4 and packaged both archives with standard POSIX `0755`/`0644` permissions.
+
+Source commits · [Index 3988458](https://github.com/ryanmusante/ryanmusante.github.io/commit/3988458c2a0e5ac64971a1c6401a4498e82670da) · [Profile 45767bd](https://github.com/ryanmusante/ryanmusante/commit/45767bd0ecc7c906fcb53558705ac62281ddff52)
 
 ## [2.0.4] - 2026-12-28
 
@@ -664,6 +683,7 @@ Source commit · [eaafc15](https://github.com/ryanmusante/ryanmusante.github.io/
 
 [Back to top](#project-changelog) <span>·</span> [Return to the project index](README.md)
 
+[2.0.5]: https://github.com/ryanmusante/ryanmusante.github.io/compare/864379a...3988458
 [2.0.4]: https://github.com/ryanmusante/ryanmusante.github.io/compare/fd8f2fc...864379a
 [2.0.0]: https://github.com/ryanmusante/ryanmusante.github.io/compare/20d40ff...fd8f2fc
 [1.9.9]: https://github.com/ryanmusante/ryanmusante.github.io/compare/a9572df...20d40ff

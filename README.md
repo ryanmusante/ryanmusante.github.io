@@ -1,6 +1,6 @@
 # Ryan Musante <span class="title-separator">·</span> <span class="discipline">Systems Engineering</span>
 
-**Index 2.0.5** <span>·</span> 2026-12-29 <span>·</span> [Changelog](CHANGELOG.md)
+**Index 2.0.6** <span>·</span> 2026-12-30 <span>·</span> [Changelog](CHANGELOG.md)
 
 <a id="systems-field-notes"></a><a id="start-here"></a>Browse **23 projects** by task. Titles open live repositories. File links open reviewed revisions. [Verify a download](#version-and-file-checks).
 
@@ -17,31 +17,31 @@
 
 ## CachyOS on the GTR9 Pro
 
-To check an existing profile, start with [ry-verify][verify-checks]. To deploy it, first [match your hardware][bios-machine] to the [reference workstation][tuning-platform] (Beelink GTR9 Pro v2.2, Ryzen AI Max+ 395, Radeon 8060S, 128 GB).
+Match the verifier to the installed profile. Before deploying, [identify your board][bios-machine] and compare it with the [reference workstation][tuning-platform] (Beelink GTR9 Pro v2.2, Ryzen AI Max+ 395, Radeon 8060S, 128 GB).
 
-Keep the installer, verifier and ISO kit at **7.312.0**. [Check both SHA-256 hashes][iso-sources]. Use Fish 3.6 or later with `regex-easyesc` enabled. Run `sudo -v`, then launch each script as your regular user.
+**Standalone install** · Use [ry-install][install-script] and [ry-verify][verify-script] together at **7.313.0**. [Check both hashes](#version-and-file-checks). The [installer tag][install-release] points to 7.154.1 and the [verifier tag][verify-tag] to 7.312.0. For the ISO kit and offline KVM review, use the [7.312.0 pair][iso-sources].
 
-- **[ry-install]** <span class="card-meta"><span class="meta-sep">· </span><span class="edition">7.312.0</span></span>
+- **[ry-install]** <span class="card-meta"><span class="meta-sep">· </span><span class="edition">7.313.0</span></span>
 
-  Use the [7.312.0 installer][install-script]. GitHub’s automatic source ZIP for the [release tag][install-release] contains 7.154.1. This unattended upgrade targets [nine packages for removal][install-packages], replaces firewall rules, masks sleep and hibernation, disables IPv6 at boot and sets the Wi-Fi country to `US`.
+  The [unattended installer][install-script] upgrades the system. It removes [nine targeted packages][install-packages] if installed, plus unused dependencies and configuration files. It disables IPv6, suspend and hibernation and requests the `US` Wi-Fi region. The firewall blocks new inbound SSH connections. [Plan remote access][install-ssh] first.
 
-  [Check the requirements][install-requirements]. Use UTF-8 and systemd-boot. Mount the EFI system partition at `/boot` or link `/boot` to it. XBOOTLDR and roots on Btrfs subvolumes, ZFS, device mapper or md RAID are unsupported. Preflight needs 2 GiB free on `/` and 200 MiB on a separate `/boot`. On stock CachyOS KDE, budget about 2 GiB for downloads and 7.5 GiB for installed packages.
+  [Check requirements][install-requirements]. Use UTF-8, Fish 3.6+ with `regex-easyesc` and systemd-boot with BLS entries. Mount the EFI system partition at `/boot` or link `/boot` to it. Keep a separate kernel image and entry for a kernel other than `linux-cachyos-eac`. UKI-only boot, XBOOTLDR and roots on Btrfs subvolumes, ZFS, device mapper or md RAID are unsupported. Preflight needs 2 GiB free on `/` and 200 MiB on a separate `/boot`. On stock CachyOS KDE, budget about 2 GiB for downloads and 7.5 GiB for installed packages.
 
-  **Test a full backup.** The installer backs up only four boot files and `/etc/fstab`. Close other package managers. Save `/boot/loader/entries/` separately. With `REMOVE_EXISTING=yes`, installation and kernel updates can [delete every `*.conf` entry][sdboot-regeneration]. Restore custom and dual-boot entries after regeneration.
+  **Test a full backup.** The installer attempts backups only for four boot files and `/etc/fstab`. A failed copy does not stop the overwrite. Save `/boot/loader/entries/` separately. With [`REMOVE_EXISTING=yes`][install-boot], installation and kernel upgrades can [delete every `*.conf` entry][sdboot-regeneration]. Disable idle suspend and close other package managers. Run `sudo -v`, then launch either script as your regular user.
 
-  <strong class="stop">Do not reboot</strong> after a failed boot-file write or restore, `FAIL-BOOT-CRITICAL`, exit `4` or an [interrupted package or boot step][install-interrupted]. Follow the [recovery guide][install-guide], pages 5 and 17. Wait for package and image builds to finish. Repair interrupted hooks. After a boot-critical failure, rerun the same operation successfully. Verify the root UUID, kernel and initramfs in the new entries.
+  <strong class="stop">Do not reboot</strong> after a failed boot-file write or restore, `FAIL-BOOT-CRITICAL`, exit `4` or an [interrupted package or boot step][install-interrupted]. Follow the [recovery guide][install-guide] on pages 5 and 17. Wait for package and image builds to finish. Repair interrupted hooks and rerun the failed operation successfully. Check the root UUID, kernel and initramfs, restore custom and dual-boot entries and complete the checklist on page 20.
 
-- **[ry-verify]** <span class="card-meta"><span class="meta-sep">· </span><span class="edition">7.312.0</span></span>
+- **[ry-verify]** <span class="card-meta"><span class="meta-sep">· </span><span class="edition">7.313.0</span></span>
 
-  After reboot, run the [verifier][verify-script] with `--verify` to [audit the 18 managed files and runtime state][verify-checks]. Review warnings and skipped checks even on success.
+  After a successful install and reboot, run the [verifier][verify-script] with `--verify`. It [checks 18 managed files and runtime state][verify-checks], including incomplete kernel installations. Review warnings and skipped checks. When upgrading, [changed comments][verify-changes] can trigger a `MISMATCH` in `MangoHud.conf`. Compare the file before replacing it.
 
-  The silent `--check` tests a subset. Read `$status` immediately in Fish. `0` means the subset passed, `10` confirms drift and `3` is inconclusive. [Verifier guide][verify-guide].
+  The silent `--check` tests a subset. Read `$status` immediately in Fish. `0` means the subset passed, `10` confirms drift and `3` is inconclusive. [Verification and drift guide][verify-guide].
 
-- **[Post-boot log analysis][gtr9-postboot-log-analysis]** <span class="card-meta"><span class="meta-sep">· </span>gtr9-postboot-log-analysis<span class="meta-sep"> · </span><span class="edition">7.42.0</span></span>
+- **[Post-boot log analysis][gtr9-postboot-log-analysis]** <span class="card-meta"><span class="meta-sep">· </span>gtr9-postboot-log-analysis<span class="meta-sep"> · </span><span class="edition">7.43.0</span></span>
 
-  Run `sudo cachyos-bugreport.sh` in a private folder and decline upload. As your regular user, [pair the report][report-usage] with the full verifier JSONL log from the same boot. The installer log is optional.
+  Run `sudo cachyos-bugreport.sh` in a private folder and decline upload. Start a full verification within five minutes on the [same boot][report-pairing]. As your regular user, [run the report builder][report-usage] with the bug report and verifier JSONL log. The installer log is optional.
 
-  Use new filenames for the PDF and [JSON summary][report-summary] to [compare runs][report-compare]. Pass `--no-attach` to omit raw logs. Review both files before sharing. [Report guide][report-guide].
+  Use `--no-attach` to omit raw logs. Give `--out` and [`--json`][report-summary] distinct, unused paths to [compare runs][report-compare]. Read suggested commands before running them. Review both files before sharing. [Post-boot guide][report-guide].
 
 - **[ry-dashboard]** <span class="card-meta"><span class="meta-sep">· </span><span class="edition">1.9.0</span></span>
 
@@ -57,19 +57,19 @@ Use the ISO kit to test installation online. Choose the KVM guide for offline sc
 
 - **[CachyOS tuning audit][cachyos-tuning-audit]** <span class="card-meta"><span class="meta-sep">· </span>cachyos-tuning-audit<span class="meta-sep"> · </span><span class="edition">7.312.0+rev.16</span></span>
 
-  The [208-page audit][tuning-audit] explains why both boot images rebuilt when all 18 managed files were unchanged. Start with 14 cases on page 7 or [browse by topic][tuning-contents]. The [corrected edition][tuning-release] cites [UEFI guide 1.13.0][bios-book]. The [327 passes][tuning-evidence] came from one workstation. The original logs were unavailable for a new replay.
+  The [208-page audit][tuning-audit] explains why both boot images rebuilt when all 18 managed files were unchanged. Start with 14 cases on page 7 or [browse by topic][tuning-contents]. The [corrected edition][tuning-release] covers the 7.312.0 scripts, analyzer 7.42.0 and [UEFI guide 1.13.0][bios-book]. The [327 passes][tuning-evidence] came from one workstation. The original logs were unavailable for a new replay.
 
   **For boot problems**, start on page 189. Stop if the checks on page 181 find a package lock. Complete the checklist on page 208 before rebooting. For print, [verify both PDF/X-4 files][tuning-verify] (`GRACoL2006_Coated1v2`, 240% ink limit) and compare the [cover spread][tuning-hardcover] with your template and the [print specifications][tuning-print].
 
 - **[CachyOS ISO kit][cachyos-gtr9-iso]** <span class="card-meta"><span class="meta-sep">· </span>cachyos-gtr9-iso<span class="meta-sep"> · </span><span class="edition">7.312.0</span></span>
 
-  Stage the [pinned scripts][iso-sources] as the desktop user on a configured, rebooted GTR9 Pro. Use a path without spaces. Setup fetches the [upstream builder][iso-upstream], also mirrored in the [fork][cachyos-live-iso-fork]. A `--dry-run` skips full host verification and produces no manifest.
+  Stage the [7.312.0 scripts][iso-sources] in separate checkouts as the desktop user on a configured, rebooted GTR9 Pro. Use a path without spaces. Setup fetches the [upstream builder][iso-upstream], also mirrored in the [fork][cachyos-live-iso-fork]. A `--dry-run` skips full host verification and produces no manifest.
 
   [Build in isolation][iso-build] because the builder can patch `/usr/bin/mkarchiso`. Check all 26 payload hashes and the ISO digest. [Test in a disposable networked UEFI VM][iso-test] with systemd-boot, a FAT32 EFI partition mounted directly at `/boot` and an ext4 root. Calamares applies the profile automatically.
 
 - **[CachyOS KVM configuration][cachyos-kvm-configuration]** <span class="card-meta"><span class="meta-sep">· </span>cachyos-kvm-configuration<span class="meta-sep"> · </span><span class="edition">7.3.0</span></span>
 
-  Verify the signature and digest of standard CachyOS media. Use the [33-page guide][kvm-guide] to stage `ry-install` and `ry-verify`. Keep the [Fish companion][kvm-fish] outside both checkouts. [Run its self-test][kvm-companion]. Power off, remove the guest network adapter and confirm isolation before and after boot.
+  Verify the signature and digest of standard CachyOS media. Follow the [33-page guide][kvm-guide] to stage the [7.312.0 pair][iso-sources] for offline review. Keep the [Fish companion][kvm-fish] outside both checkouts. [Run its self-test][kvm-companion]. Power off, remove the guest network adapter and confirm isolation before and after boot.
 
   With the guest off and autostart disabled, save the disk image, domain XML, UEFI variables, firmware checksum record and `SHA256SUMS`. Keep a separate manifest copy and matching signed `edk2-ovmf` package. Test an offline restore with the original guest off.
 
@@ -153,9 +153,9 @@ Choose RetroArch for local emulation or Steam Link to stream from a PC. For stra
 
 Open the PDFs in a local reader to use bookmarks and internal links.
 
-- **[Horror and Rome in Comics][reading-collecting-horror-rome-comics]** <span class="card-meta"><span class="meta-sep">· </span>reading-collecting-horror-rome-comics<span class="meta-sep"> · </span><span class="edition">Rev 18.1</span></span>
+- **[Horror and Rome in Comics][reading-collecting-horror-rome-comics]** <span class="card-meta"><span class="meta-sep">· </span>reading-collecting-horror-rome-comics<span class="meta-sep"> · </span><span class="edition">Rev 18.2</span></span>
 
-  The [135-page catalog][reading-18] covers 288 entries under 264 title headings. Start on page 5 for horror or 87 for Rome. Compare hardcover prices on pages 84 and 114, binding and trim schematics on pages 117–118 and nine completed sales on page 124. Evidence grades reflect edition identification rather than condition or market value. The title and creator indexes start on pages 128 and 132. [Verify the catalog][reading-verify].
+  The [135-page catalog][reading-18] covers 288 entries under 264 title headings. Start on page 5 for horror or 87 for Rome. See six publisher covers on pages 81–83, prices on pages 84 and 114, binding and trim on page 117 and nine completed sales on page 124. Evidence grades describe the edition match. The title and creator indexes start on pages 128 and 132. [Verify the catalog][reading-verify].
 
 - **[Print Plan & Collector’s Guide][print-plan-and-collectors-guide]** <span class="card-meta"><span class="meta-sep">· </span>print-plan-and-collectors-guide<span class="meta-sep"> · </span><span class="edition">Rev 9</span></span>
 
@@ -163,13 +163,23 @@ Open the PDFs in a local reader to use bookmarks and internal links.
 
 ## <a id="engineering-conventions"></a>Version and file checks
 
-The 23 projects, [ISO builder fork][cachyos-live-iso-fork], [profile][ryanmusante-profile] and index account for **26 public repositories**. The BIOS, comics, joystick, keyboards and tuning editions carry December 29 dates.
+The 23 projects, [ISO builder fork][cachyos-live-iso-fork], [profile][ryanmusante-profile] and index account for **26 public repositories**.
 
-- **Confirm the revision.** Match `git rev-parse HEAD` to the commit in the file link. Check `git status --porcelain=v1` for changes. Download ZIPs from that commit. Check the license before redistribution.
-- **Verify PDFs.** The 19 PDFs total **852 pages**. Keep each project in its own folder. Project READMEs list 15 checksums. See table 03 on page 12 of the [tuning book][tuning-audit] for the three `README.pdf` digests.
-- **KVM checksum.** Running `sha256sum cachyos-kvm-configuration.pdf` on the [guide at `7ddbe833`][kvm-guide] returned `4d9cbc9a8fd03eabed4e17f9ad6501b174ea79463185b9e1e449c77bfa5f330f`.
-- **Check the scope.** `fish --no-execute path/to/script.fish` checks syntax. On tagged guides, a PDF/UA-1 validator checks [machine-verifiable requirements][verapdf-validation]; review reading order, alternative text and links separately. On PDF/X-4 deliverables (`GRACoL2006_Coated1v2` on `cachyos-tuning-audit`; `Coated FOGRA39` with 0.125 in bleed on `mechanical-keyboards-and-accessories`), inspect CMYK output intents, separations and bleed in the printer proof.
-- **Protect private data.** Check reports, logs and JSON exports for identifying details before sharing.
+- **Confirm the revision.** Match `git rev-parse HEAD` to the linked commit. Check `git status --porcelain=v1` for changes. Extract each project ZIP in a separate folder.
+- **Check files before editing.** Compare all 64 digits from `sha256sum ry-verify.fish`. Use `fish --no-execute ry-verify.fish` for syntax only. The [ISO hashes][iso-sources] and [tuning book][tuning-audit] cover 7.312.0.
+- **Verify the guides.** The 19 PDFs total **854 pages**, including one cover spread. Project READMEs list 15 hashes. Find the three `README.pdf` files and KVM guide below.
+- **Check print settings.** Confirm GRACoL for the three workstation guides and tuning book. Check Coated FOGRA39 and 0.125 in bleed for the keyboard and comics guides. Inspect trim and separations on the proof.
+- **Review before sharing.** [Validate PDF/UA][verapdf-validation] on tagged guides. Check reading order, alternative text and links manually. Review logs and exports for private data. Check licenses before redistribution.
+
+| Pinned download | SHA-256 |
+| --- | --- |
+| [Installer · 7.313.0][install-script] | `f494ee8e83bff3410318719374af671199f3407bb84e991e3d122866c3af682e` |
+| [Verifier · 7.313.0][verify-script] | `2489e13ca5879595bac18b458273de0c85004b499552efcf42cd07be178ffe15` |
+| [Report builder · 7.43.0][report-script] | `e2abaddea19766727cd7c6be4e4139badc2908f3684cbe3ab6da82662bde380e` |
+| [Installer PDF · 20&nbsp;pp.][install-guide] | `11f15881c455884e744508e82c6b6c1fedac6ef9c57f07a62ecd39335583f736` |
+| [Verifier PDF · 11&nbsp;pp.][verify-guide] | `22c5d6e6f3c254ef986739ee57245c41b1a1ce4f2863feaf248dbaa12217f601` |
+| [Post-boot PDF · 19&nbsp;pp.][report-guide] | `5befc0a4f8f913684aa700feb51dca2f8a6b155da13f18cc6a6aabd71da45a4e` |
+| [KVM PDF · 33&nbsp;pp.][kvm-guide] | `4d9cbc9a8fd03eabed4e17f9ad6501b174ea79463185b9e1e449c77bfa5f330f` |
 
 [Back to top](#ryan-musante--systems-engineering) <span>·</span> [Website](https://ryanmusante.github.io/) <span>·</span> [GitHub profile](https://github.com/ryanmusante) <span>·</span> [All repositories](https://github.com/ryanmusante?tab=repositories) <span>·</span> [Index source](https://github.com/ryanmusante/ryanmusante.github.io) <span>·</span> [ORCID](https://orcid.org/0009-0005-6764-258X) <span>·</span> [MIT license](https://github.com/ryanmusante/ryanmusante.github.io/blob/main/LICENSE)
 
@@ -196,12 +206,14 @@ The 23 projects, [ISO builder fork][cachyos-live-iso-fork], [profile][ryanmusant
 [dashboard-script]: https://github.com/ryanmusante/ry-dashboard/blob/7a587f9bfaa8bae7e7ea290dbb6868b5c093127b/ry-dashboard.bash
 [gtr9-postboot-log-analysis]: https://github.com/ryanmusante/gtr9-postboot-log-analysis
 [gtr9-pro-bios-reference]: https://github.com/ryanmusante/gtr9-pro-bios-reference
-[install-guide]: https://github.com/ryanmusante/ry-install/blob/82d7513c05cd9b9bd527f99461a3b078e2c1503b/README.pdf
-[install-interrupted]: https://github.com/ryanmusante/ry-install/blob/82d7513c05cd9b9bd527f99461a3b078e2c1503b/README.md#interrupted-runs
-[install-packages]: https://github.com/ryanmusante/ry-install/blob/82d7513c05cd9b9bd527f99461a3b078e2c1503b/README.md#packages
-[install-release]: https://github.com/ryanmusante/ry-install/releases/tag/ry-install
-[install-requirements]: https://github.com/ryanmusante/ry-install/blob/82d7513c05cd9b9bd527f99461a3b078e2c1503b/README.md#requirements
-[install-script]: https://github.com/ryanmusante/ry-install/blob/82d7513c05cd9b9bd527f99461a3b078e2c1503b/ry-install.fish
+[install-boot]: https://github.com/ryanmusante/ry-install/blob/acadbc40ec3d939348342c45335f5e2348079c91/README.md#boot-loader-keys
+[install-guide]: https://github.com/ryanmusante/ry-install/blob/acadbc40ec3d939348342c45335f5e2348079c91/README.pdf
+[install-interrupted]: https://github.com/ryanmusante/ry-install/blob/acadbc40ec3d939348342c45335f5e2348079c91/README.md#interrupted-runs
+[install-packages]: https://github.com/ryanmusante/ry-install/blob/acadbc40ec3d939348342c45335f5e2348079c91/README.md#packages
+[install-release]: https://github.com/ryanmusante/ry-install/blob/ec412a554184bbece3e4adf16749073985f8c1ca/ry-install.fish
+[install-requirements]: https://github.com/ryanmusante/ry-install/blob/acadbc40ec3d939348342c45335f5e2348079c91/README.md#requirements
+[install-script]: https://github.com/ryanmusante/ry-install/blob/acadbc40ec3d939348342c45335f5e2348079c91/ry-install.fish
+[install-ssh]: https://github.com/ryanmusante/ry-install/blob/acadbc40ec3d939348342c45335f5e2348079c91/README.md#desktop-and-network-issues
 [iso-build]: https://github.com/ryanmusante/cachyos-gtr9-iso/blob/eec5804cbc15d136fc105981e168574e12a04e92/README.md#build-the-iso
 [iso-sources]: https://github.com/ryanmusante/cachyos-gtr9-iso/blob/eec5804cbc15d136fc105981e168574e12a04e92/README.md#source-revisions
 [iso-test]: https://github.com/ryanmusante/cachyos-gtr9-iso/blob/eec5804cbc15d136fc105981e168574e12a04e92/README.md#test-in-a-vm
@@ -231,13 +243,15 @@ The 23 projects, [ISO builder fork][cachyos-live-iso-fork], [profile][ryanmusant
 [print-prepress]: https://github.com/ryanmusante/print-plan-and-collectors-guide/blob/44745297dbb185f6bedc4222e86c47f544a0b2ec/README.md#prepress-guardrails-before-approving-a-proof
 [print-rates]: https://github.com/ryanmusante/print-plan-and-collectors-guide/blob/44745297dbb185f6bedc4222e86c47f544a0b2ec/README.md#check-the-seven-print-charges
 [print-verify]: https://github.com/ryanmusante/print-plan-and-collectors-guide/blob/44745297dbb185f6bedc4222e86c47f544a0b2ec/README.md#verify-the-download
-[reading-18]: https://github.com/ryanmusante/reading-collecting-horror-rome-comics/blob/f4d50ed462262b8d84c07c172ea6f13a41301595/Reading_and_Collecting_Horror_and_Rome_Rev18.pdf
+[reading-18]: https://github.com/ryanmusante/reading-collecting-horror-rome-comics/blob/9f9fd1483b9815048b7a1e53af1f4234be6ae267/Reading_and_Collecting_Horror_and_Rome_Rev18.pdf
 [reading-collecting-horror-rome-comics]: https://github.com/ryanmusante/reading-collecting-horror-rome-comics
-[reading-verify]: https://github.com/ryanmusante/reading-collecting-horror-rome-comics/blob/f4d50ed462262b8d84c07c172ea6f13a41301595/README.md#verification
-[report-compare]: https://github.com/ryanmusante/gtr9-postboot-log-analysis/blob/663a1856e2df57debcbb368f89ee6177eb168fde/README.md#comparing-runs
-[report-guide]: https://github.com/ryanmusante/gtr9-postboot-log-analysis/blob/663a1856e2df57debcbb368f89ee6177eb168fde/README.pdf
-[report-summary]: https://github.com/ryanmusante/gtr9-postboot-log-analysis/blob/663a1856e2df57debcbb368f89ee6177eb168fde/README.md#json-summary
-[report-usage]: https://github.com/ryanmusante/gtr9-postboot-log-analysis/blob/663a1856e2df57debcbb368f89ee6177eb168fde/README.md#usage
+[reading-verify]: https://github.com/ryanmusante/reading-collecting-horror-rome-comics/blob/9f9fd1483b9815048b7a1e53af1f4234be6ae267/README.md#verification
+[report-compare]: https://github.com/ryanmusante/gtr9-postboot-log-analysis/blob/4614cd0b17640bd4bc20885fe9a1c3cdb09b29bc/README.md#comparing-runs
+[report-guide]: https://github.com/ryanmusante/gtr9-postboot-log-analysis/blob/4614cd0b17640bd4bc20885fe9a1c3cdb09b29bc/README.pdf
+[report-pairing]: https://github.com/ryanmusante/gtr9-postboot-log-analysis/blob/4614cd0b17640bd4bc20885fe9a1c3cdb09b29bc/README.md#pairing
+[report-script]: https://github.com/ryanmusante/gtr9-postboot-log-analysis/blob/4614cd0b17640bd4bc20885fe9a1c3cdb09b29bc/build_report.py
+[report-summary]: https://github.com/ryanmusante/gtr9-postboot-log-analysis/blob/4614cd0b17640bd4bc20885fe9a1c3cdb09b29bc/README.md#json-summary
+[report-usage]: https://github.com/ryanmusante/gtr9-postboot-log-analysis/blob/4614cd0b17640bd4bc20885fe9a1c3cdb09b29bc/README.md#usage
 [retroarch-appletv4k]: https://github.com/ryanmusante/retroarch-appletv4k
 [retroarch-backup]: https://github.com/ryanmusante/retroarch-appletv4k/blob/df0be8643c7271ca8b3837eb3b50da851c4fff60/README.md#back-up
 [retroarch-configs]: https://github.com/ryanmusante/retroarch-configs
@@ -268,9 +282,11 @@ The 23 projects, [ISO builder fork][cachyos-live-iso-fork], [profile][ryanmusant
 [tuning-release]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/dd92d2f805a12563dc7b1893e3abd9047dfbd344/CHANGELOG.md#73120rev16---2026-12-29
 [tuning-verify]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/dd92d2f805a12563dc7b1893e3abd9047dfbd344/README.md#verify-the-pdfs
 [verapdf-validation]: https://docs.verapdf.org/validation/
-[verify-checks]: https://github.com/ryanmusante/ry-verify/blob/b179ac7684b4d2e9bcb17cbf57a0a9ba9d2a9359/README.md#checks
-[verify-guide]: https://github.com/ryanmusante/ry-verify/blob/b179ac7684b4d2e9bcb17cbf57a0a9ba9d2a9359/README.pdf
-[verify-script]: https://github.com/ryanmusante/ry-verify/blob/b179ac7684b4d2e9bcb17cbf57a0a9ba9d2a9359/ry-verify.fish
+[verify-changes]: https://github.com/ryanmusante/ry-verify/blob/b0182fec8079ea48c673cbf899b2df82d0ca8b38/CHANGELOG.md#73130---2026-12-30
+[verify-checks]: https://github.com/ryanmusante/ry-verify/blob/b0182fec8079ea48c673cbf899b2df82d0ca8b38/README.md#checks
+[verify-guide]: https://github.com/ryanmusante/ry-verify/blob/b0182fec8079ea48c673cbf899b2df82d0ca8b38/README.pdf
+[verify-script]: https://github.com/ryanmusante/ry-verify/blob/b0182fec8079ea48c673cbf899b2df82d0ca8b38/ry-verify.fish
+[verify-tag]: https://github.com/ryanmusante/ry-verify/blob/b179ac7684b4d2e9bcb17cbf57a0a9ba9d2a9359/ry-verify.fish
 [vox-check]: https://github.com/ryanmusante/vox-populi-linux-guide/blob/860dbb6c4640094beb96a0c09a3ad3802720590c/README.md#check-an-installation
 [vox-guide]: https://github.com/ryanmusante/vox-populi-linux-guide/blob/860dbb6c4640094beb96a0c09a3ad3802720590c/vox-populi-linux.pdf
 [vox-populi-linux-guide]: https://github.com/ryanmusante/vox-populi-linux-guide

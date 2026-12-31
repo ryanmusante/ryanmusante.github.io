@@ -15,6 +15,32 @@ main :is(p, li) code {
 .main-content main ul > li::before { content: none; }
 .main-content main a[href] { overflow: visible; text-overflow: clip; }
 .main-content main a[href]:not([class]) { text-decoration-color: currentColor; }
+/* A digest can wrap visually without inserting characters into copied text. */
+#version-and-file-checks ~ .table-wrapper { margin-block: 1.1em; }
+#version-and-file-checks ~ .table-wrapper table {
+  table-layout: fixed;
+  min-width: 0;
+  margin: 0;
+}
+#version-and-file-checks ~ .table-wrapper :is(th, td) {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+  vertical-align: middle;
+}
+#version-and-file-checks ~ .table-wrapper th:first-child { width: 29%; }
+#version-and-file-checks ~ .table-wrapper code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: 0.85rem/1.4 ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+#version-and-file-checks ~ .table-wrapper tr { break-inside: avoid; }
 /* Keep empty legacy bookmark targets addressable without consuming flex/grid gaps. */
 main a[id]:not([href]):empty {
   position: absolute;
@@ -615,6 +641,11 @@ main > ul > li > p:first-child > span.card-meta > .meta-sep { display: none; }
     font-weight: 700;
   }
 
+  @container project (max-width: 42rem) {
+    #version-and-file-checks ~ .table-wrapper :is(th, td) { padding: 0.5rem; }
+    #version-and-file-checks ~ .table-wrapper th:first-child { width: 36%; }
+  }
+
   /* File checks and footer links. */
   main:has(> nav) :is(h2#version-and-file-checks + ul, h2#version-and-file-checks + p + ul) {
     margin: 0;
@@ -1042,6 +1073,15 @@ main > ul > li > p:first-child > span.card-meta > .meta-sep { display: none; }
   }
   .main-content table { width: 100%; border-collapse: collapse; margin-block: 0.5em; }
   .main-content :is(th, td) { border: 0.5pt solid #6d8294; padding: 3pt 5pt; text-align: start; }
+  #version-and-file-checks ~ .table-wrapper {
+    margin-block: 0.5em;
+    overflow: visible;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+  #version-and-file-checks ~ .table-wrapper code { font-size: 8.5pt; }
+  #version-and-file-checks ~ .table-wrapper :is(th, td) { font-size: 9pt; padding: 2pt 4pt; }
+  #version-and-file-checks ~ .table-wrapper tbody tr:last-child td { border-bottom: 0.5pt solid #6d8294; }
   /* Keep individual entries together without forcing pairs onto a new sheet. */
   main:has(> nav) li { break-inside: avoid; }
   main:has(> #cachyos-on-the-gtr9-pro) { font-size: 9.8pt; line-height: 1.22; }
@@ -1113,7 +1153,7 @@ main > ul > li > p:first-child > span.card-meta > .meta-sep { display: none; }
   #project-changelog ~ h3:is([id^="changed"], :has(> a[id^="changed"]))::before { content: "~ " / ""; }
   #project-changelog ~ h3:is([id^="fixed"], :has(> a[id^="fixed"]))::before { content: "✓ " / ""; }
   #project-changelog ~ h3:is([id^="removed"], :has(> a[id^="removed"]))::before { content: "− " / ""; }
-  #project-changelog ~ ul { margin-block: 0.26em; break-inside: auto; }
+  #project-changelog ~ ul { margin-block: 0.26em; }
   #project-changelog ~ ul > li + li { margin-top: 0.18em; }
   #project-changelog ~ p { margin-block: 0.38em; }
   main > p:last-child, main > p:has(> a[href*="/commit/"]) {
@@ -1130,6 +1170,7 @@ main > ul > li > p:first-child > span.card-meta > .meta-sep { display: none; }
 
 /* Keep the description wide enough for flags and paths on A5 and smaller pages. */
 @media print and (max-width: 175mm) {
+  #version-and-file-checks ~ .table-wrapper { break-inside: auto; }
   @page { margin: 11mm; }
   .main-content main > ul > li:has(> p) {
     display: block;
@@ -1149,6 +1190,9 @@ main > ul > li > p:first-child > span.card-meta > .meta-sep { display: none; }
 
 /* Fit the full 40-character commit IDs within the A6 list column. */
 @media print and (max-width: 120mm) {
+  #version-and-file-checks ~ .table-wrapper :is(th, td) { padding: 2.5pt 2pt; }
+  #version-and-file-checks ~ .table-wrapper code { font-size: 8.25pt; }
+  main:has(> #version-and-file-checks) > p:last-child { font-size: 9pt; }
   #project-changelog ~ ul { padding-inline-start: 1em; }
   #project-changelog ~ ul code { font-size: 9pt; padding-inline: 1pt; }
 }
