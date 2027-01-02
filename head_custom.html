@@ -59,3 +59,133 @@
   .anchor-heading svg { width: 1rem; height: 1rem; }
 </style>
 <link rel="stylesheet" href="{{ '/project.css' | relative_url }}?v={{ site.index_version }}">
+{% if page.url == "/" %}
+<template id="finder-template">
+  <search class="finder" aria-label="Project finder">
+    <label for="project-query">Find a project</label>
+    <input type="search" id="project-query" placeholder="Name, topic, file or version" autocomplete="off" spellcheck="false" aria-controls="project-matches" aria-describedby="finder-help" enterkeyhint="go">
+    <span id="finder-help" hidden>Press Enter to jump to the first result. Use the up and down arrows to move through results. Escape clears the search.</span>
+    <span role="status" aria-atomic="true"></span>
+    <ul id="project-matches" aria-label="Matching projects" hidden></ul>
+  </search>
+</template>
+<script>
+  /* Keep every entry available for bookmarks, browser search and printing. */
+  document.addEventListener('DOMContentLoaded', () => {
+    const nav = document.querySelector('main > nav');
+    if (!nav) return;
+    const labels = new Map(Array.from(nav.querySelectorAll('a[href^="#"]'),
+      link => [link.hash.slice(1), link.textContent]));
+
+    /* Keep versions and filenames together. Accept nonbreaking hyphens and Wi-Fi variants. */
+    const normalize = text => text.normalize('NFKC').toLowerCase()
+      .replace(/wi[\s\u2010-\u2015-]?fi/g, 'wifi')
+      .replace(/\bv(?=\d)/g, '')
+      .replace(/[^\p{L}\p{N}.]+/gu, ' ')
+      .replace(/\.(?=\s|$)/g, '').trim();
+
+    const entries = [];
+    let section = [];
+    let group = '';
+    let platform = '';
+    for (const block of document.querySelectorAll('main > h2, main > h3, main > ul')) {
+      if (block.matches('h2')) {
+        section = [block.textContent, labels.get(block.id)].filter(Boolean).map(normalize);
+        group = '';
+        platform = normalize(block.nextElementSibling?.querySelector('.platform')?.textContent || '');
+      } else if (block.matches('h3')) {
+        group = normalize(block.textContent);
+      } else {
+        for (const row of block.children) {
+          const target = row.querySelector('a[id]');
+          const title = row.querySelector('strong a[href]');
+          if (!target || !title || !row.querySelector('.card-meta')) continue;
+          const names = [target.id, title.textContent].map(normalize);
+          const files = Array.from(row.querySelectorAll('a[href*="/blob/"]'),
+            link => normalize(link.pathname.split('/').pop())).filter(file => !file.endsWith('.md'));
+          const topics = group ? section.concat(group) : section;
+          const extensions = files.map(file => file.slice(file.lastIndexOf('.') + 1));
+          const text = row.textContent;
+          const terms = [...names, ...files, ...extensions, ...topics, platform, normalize(text)]
+            .join(' ').split(' ');
+          const flags = (text.match(/--[a-z][a-z0-9-]*/gi) || []).map(normalize);
+          entries.push({id: target.id, name: title.textContent, names, files, topics, terms, flags});
+        }
+      }
+    }
+    if (!entries.length) return;
+
+    const finder = document.getElementById('finder-template').content.firstElementChild.cloneNode(true);
+    const field = finder.querySelector('input');
+    const results = finder.querySelector('ul');
+    const status = finder.querySelector('[role="status"]');
+
+    function find(query) {
+      if (field.value.trimStart().startsWith('--')) {
+        return entries.filter(entry => entry.flags.some(flag => flag.startsWith(query)));
+      }
+      /* A project, section or specific filename takes precedence over incidental mentions. */
+      for (const key of ['names', 'topics', 'files']) {
+        const exact = entries.filter(entry => entry[key].includes(query));
+        if (exact.length) return exact;
+      }
+      /* Match a short word like ISO before trying substrings such as isolation.
+         A partial version may end only at a component boundary (7.313 → 7.313.0). */
+      const tests = query.split(' ').map(word => {
+        if (/^\d+(?:\.\d+)+$/.test(word)) {
+          return term => term === word || term.startsWith(word + '.');
+        }
+        if (word.includes('.') || (word.length <= 3 && entries.some(e => e.terms.includes(word)))) {
+          return term => term === word;
+        }
+        return term => term.includes(word);
+      });
+      const matches = entries.filter(entry => tests.every(test => entry.terms.some(test)));
+      const inTitle = entry => Number(entry.names.some(name => name.includes(query)));
+      return matches.sort((a, b) => inTitle(b) - inTitle(a));
+    }
+
+    function update() {
+      const query = normalize(field.value);
+      const matches = query ? find(query) : [];
+      const links = matches.map(item => {
+        const li = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = '#' + item.id;
+        link.textContent = item.name;
+        li.append(link);
+        return li;
+      });
+      results.replaceChildren(...links);
+      results.hidden = !links.length;
+      status.textContent = !field.value.trim() ? '' : !links.length ? 'No matches' :
+        links.length === 1 ? '1 match' : links.length + ' matches';
+    }
+
+    field.addEventListener('input', update);
+    finder.addEventListener('keydown', event => {
+      if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const first = results.querySelector('a');
+      const row = event.target.closest('li');
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        field.value = '';
+        update();
+        field.focus();
+      } else if (first && event.key === 'Enter' && event.target === field) {
+        event.preventDefault();
+        first.click();
+      } else if (first && event.key === 'ArrowDown') {
+        event.preventDefault();
+        if (row) row.nextElementSibling?.querySelector('a').focus();
+        else first.focus();
+      } else if (row && event.key === 'ArrowUp') {
+        event.preventDefault();
+        (row.previousElementSibling?.querySelector('a') || field).focus();
+      }
+    });
+    nav.before(finder);
+    window.addEventListener('pageshow', update);
+  });
+</script>
+{% endif %}

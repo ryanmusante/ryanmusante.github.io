@@ -2,15 +2,53 @@
 
 <a id="changes-for-ryanmusantegithubio"></a>[Return to the project index](README.md)
 
-Dates use Pacific time. Versions, prices and instructions reflect each edition. See the [project index](README.md) for current guidance. This history follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/). Versions 2.0.1–2.0.3 and 2.0.8 were local revisions. Version 1.4.0 numbered the first four releases retrospectively. Some editions share a commit.
+Dates use Pacific time. Versions, prices and instructions reflect each edition. See the [project index](README.md) for current guidance. This history follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/). Versions 2.0.1–2.0.3, 2.0.8 and 2.2.0 were local revisions. Version 1.4.0 numbered the first four releases retrospectively. Some editions share a commit.
 
-**Release history** [2.1.x](#210---2026-12-31) [2.0.x](#209---2026-12-30) [1.9.x](#199---2026-12-27) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
+**Release history** [2.3.x](#230---2027-01-01) [2.2.x](#220---2027-01-01) [2.1.x](#210---2026-12-31) [2.0.x](#209---2026-12-30) [1.9.x](#199---2026-12-27) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
 
 ## Unreleased
 
 No pending changes.
 
-## 2.1.0 - 2026-12-31
+## 2.3.0 - 2027-01-01
+
+Based on [index 6f4e758](https://github.com/ryanmusante/ryanmusante.github.io/commit/6f4e758691470c11f910915ae7d12305ff7930e7) and [profile 225f23d](https://github.com/ryanmusante/ryanmusante/commit/225f23de8f4cce49f39270c370461591d0185e02). The 25 project revisions are unchanged from 2.2.0.
+
+### Added in 2.3.0
+
+- Listed [checksums for all 20 PDFs](README.md#version-and-file-checks). The first table contains two values calculated from the linked files. Expand the second table to compare the other 18 with published SHA-256 values or to include them in a printout.
+- The project finder now recognizes filenames, file extensions, command options and section names. Use the arrow keys to move through matches, Enter to follow a link and Escape to clear the search.
+
+### Fixed in 2.3.0
+
+- The finder matches complete version components, accepts different hyphens in Wi-Fi and gives exact project names priority. Searches for a section include its subsections.
+- Separated the ISO builder fork from the 25 project headings in the profile. Clarified the verifier’s exit status, the logs attached to post-boot reports and when to back up saves before changing RetroArch.
+- Clarified the free space needed to resume a ChromeOS setup, the order of the Zero Hour backup and the Kenwood version check.
+
+## 2.2.0 - 2027-01-01
+
+Based on [index 6f4e758](https://github.com/ryanmusante/ryanmusante.github.io/commit/6f4e758691470c11f910915ae7d12305ff7930e7) and [profile 225f23d](https://github.com/ryanmusante/ryanmusante/commit/225f23de8f4cce49f39270c370461591d0185e02).
+
+### Added in 2.2.0
+
+- Added [ry-benchmark 1.03](https://github.com/ryanmusante/ry-benchmark/tree/5238ddf22986dce221819a5bef66f22b39a46693) to both directories. Its synthetic example shows how two runs with the same average frame rate can differ at the 99th percentile.
+- Added direct links to each of the 25 project entries. The project finder searches the index in your browser. The six section links work without JavaScript.
+- Included SHA-256 values calculated from the pinned KVM and Middleton II guides. The other 18 PDFs match the published checksums. The collection now spans 865 pages in 20 PDFs across a portfolio of 28 public repositories.
+
+### Changed in 2.2.0
+
+- Updated the [CachyOS Tuning Audit](https://github.com/ryanmusante/cachyos-tuning-audit/blob/4263e973565ce90962847c1e404f76bf85b7d393/CHANGELOG.md#73130rev25---2027-01-01) to 7.313.0+rev.25 with Cover 16. The corrected interior has a new checksum and retains the same revision number.
+- The pinned [ry-dashboard snapshot](https://github.com/ryanmusante/ry-dashboard/blob/c8fe69ede57f1917b5542f397663606e98398e0d/README.md#profile-baseline) still reports 1.9.0 and now checks the 7.313.0 profile. The ISO kit and offline KVM review retain the 7.312.0 pair.
+- Updated [Marshall Middleton II 2.4.0](https://github.com/ryanmusante/reconnect-middleton-ii/tree/5619ee8cade584ee407d713e962776e10beca345) to the 11-page guide. Page 3 covers switching from A2DP to LC3. Page 5 covers playback checks.
+- Updated [ry-crostini 9.0.3](https://github.com/ryanmusante/ry-crostini/tree/5f6c3e7121ccca55e1c747a25753f0c3c6444794) for both Crostini containers and ChromeOS M147+ Baguette VMs.
+- Linked the profile banner to the index, adjusted the masthead for small screens and added the site address and page numbers to printed sheets in supporting browsers.
+
+### Fixed in 2.2.0
+
+- Restored the intended heading sizes over the theme defaults. Improved contrast for the heading link over the processor and kept long checksums readable on small screens and paper.
+- Linked the published changes for 2.1.0.
+
+## [2.1.0] - 2026-12-31
 
 Based on [index afefd0b](https://github.com/ryanmusante/ryanmusante.github.io/commit/afefd0bda6eaa313a8ba70745fea822c245c076c) and [profile ccfa987](https://github.com/ryanmusante/ryanmusante/commit/ccfa98701ab8dd608d3294f9bd5c863e9e8d5dc0).
 
@@ -723,6 +761,7 @@ Source commit · [eaafc15](https://github.com/ryanmusante/ryanmusante.github.io/
 
 [Back to top](#project-changelog) <span>·</span> [Return to the project index](README.md)
 
+[2.1.0]: https://github.com/ryanmusante/ryanmusante.github.io/compare/afefd0b...6f4e758
 [2.0.9]: https://github.com/ryanmusante/ryanmusante.github.io/compare/71470c9...afefd0b
 [2.0.7]: https://github.com/ryanmusante/ryanmusante.github.io/compare/42cb68c...71470c9
 [2.0.6]: https://github.com/ryanmusante/ryanmusante.github.io/compare/3988458...42cb68c
