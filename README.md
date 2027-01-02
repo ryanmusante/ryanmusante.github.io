@@ -1,6 +1,6 @@
 # Ryan Musante <span class="title-separator">·</span> <span class="discipline">Systems Engineering</span>
 
-**Index 2.4.0** <span>·</span> 2027-01-01 <span>·</span> [Changelog](CHANGELOG.md)
+**Index 2.4.1** <span>·</span> 2027-01-02 <span>·</span> [Changelog](CHANGELOG.md)
 
 <a id="systems-field-notes"></a><a id="start-here"></a>**25 projects** · Titles open repositories. Files link to reviewed commits. [Check versions](#version-and-file-checks).
 
@@ -99,13 +99,13 @@ Check the firmware first. Use the ISO kit for a networked test installation or t
 
 On the <strong class="platform">ASUS RT-BE92U</strong> with stock Asuswrt, record the firmware and WAN port. Before maintenance on a trusted router, encrypt the settings backup and copy USB data separately.
 
-- <a id="rt-be92u-ssh-audit"></a>**[RT-BE92U SSH audit][rt-be92u-ssh-audit]** <span class="card-meta"><span class="meta-sep">· </span>rt-be92u-ssh-audit<span class="meta-sep"> · </span><span class="edition">1.9.1</span></span>
+- <a id="rt-be92u-ssh-audit"></a>**[RT-BE92U SSH audit][rt-be92u-ssh-audit]** <span class="card-meta"><span class="meta-sep">· </span>rt-be92u-ssh-audit<span class="meta-sep"> · </span><span class="edition">1.10.0</span></span>
 
-  Start in the router’s local web interface. The [15-page runbook][router-guide] covers Asuswrt 3.0.0.6.102. If you find unexplained activity, preserve logs and stop. Use the [SSH snapshot][router-snapshot] and [listener check][router-listeners] only if C-01 and C-02 pass and LAN-only key access already works. Use `UNKNOWN` for inconclusive results among the [20 graded checks][router-index]. Local checks cannot rule out compromise.
+  Start in the router’s local web interface in Wireless Router mode. The [15-page runbook][router-guide] covers Asuswrt 3.0.0.6.102. Do not click **Apply** when inspecting hidden SSH fields. If you find unexplained activity, preserve logs and stop. Review IPv4 and IPv6 controls separately. Use the [SSH snapshot][router-snapshot] and [listener check][router-listeners] only if C-01 and C-02 pass and LAN-only key access already works. Use `UNKNOWN` for inconclusive results among the [20 graded checks][router-index]. Local checks cannot rule out compromise.
 
-- <a id="rt-be92u-wifi-expansion-report"></a>**[RT-BE92U Wi-Fi expansion][rt-be92u-wifi-expansion-report]** <span class="card-meta"><span class="meta-sep">· </span>rt-be92u-wifi-expansion-report<span class="meta-sep"> · </span><span class="edition">1.13.0</span></span>
+- <a id="rt-be92u-wifi-expansion-report"></a>**[RT-BE92U Wi-Fi expansion][rt-be92u-wifi-expansion-report]** <span class="card-meta"><span class="meta-sep">· </span>rt-be92u-wifi-expansion-report<span class="meta-sep"> · </span><span class="edition">1.13.1</span></span>
 
-  For one workstation, test Ethernet first. To expand coverage, compare wired AiMesh, coax and wireless backhaul in the [20-page report][wifi-guide]. Check whether WAN occupies the only 10 Gb/s port. Review the [18-router comparison][wifi-benchmark] and [US models][wifi-us-model]. [Measure a baseline][wifi-cachyos] and [test one change at a time][wifi-trial].
+  For one workstation, test Ethernet first. To expand coverage, compare wired AiMesh, MoCA 2.5 coax (checking DOCSIS 3.1 passband overlap) and wireless backhaul in the [20-page report][wifi-guide]. Check whether WAN occupies the only 10 Gb/s port. Review the [18-router comparison][wifi-benchmark] and [US models][wifi-us-model]. [Measure a baseline][wifi-cachyos] and [test one change at a time][wifi-trial].
 
 ## <a id="input-and-audio"></a>Keyboards and input
 
@@ -115,9 +115,9 @@ Check layout and switch type before ordering parts. Confirm connection mode befo
 
   Compare 32 keyboards, 143 accessories and three builds in the [115-page field guide][keyboard-guide]. Check safety on page 4 and fit on pages 8–14. The Mecha 65 guide starts on page 90, with a desk card on page 95. Pages 103–104 show untested decorative straps for the K2 HE, Mecha 65 and RK84. Lift the keyboard by its case.
 
-- <a id="pbtfans-blush-buying-guide"></a>**[PBTfans Blush buying guide][pbtfans-blush-buying-guide]** <span class="card-meta"><span class="meta-sep">· </span>pbtfans-blush-buying-guide<span class="meta-sep"> · </span><span class="edition">Rev 5</span></span>
+- <a id="pbtfans-blush-buying-guide"></a>**[PBTfans Blush buying guide][pbtfans-blush-buying-guide]** <span class="card-meta"><span class="meta-sep">· </span>pbtfans-blush-buying-guide<span class="meta-sep"> · </span><span class="edition">Rev 6</span></span>
 
-  Use the keycap map on page 2 of the [nine-page guide][blush-guide] to fit a Blush Base Kit to an assembled ANSI Evo75. The US estimate assumes one shipment, December 2026 prices and January 2027 DHL fees. Recheck stock, duties and shipping.
+  Use the keycap map on page 2 of the [nine-page guide][blush-guide] to fit a Blush Base Kit to an assembled ANSI Evo75. The US estimate rechecks stock, US tariffs and January 2027 DHL fees on 2 January 2027. Confirm DDP versus DDU terms, live stock and duties before paying, and see page 5 for the CachyOS WebHID `udev` rule and Evo75 VIA setup.
 
 - <a id="keychron-udev"></a>**[Keychron and Lemokey Launcher][keychron-udev]** <span class="card-meta"><span class="meta-sep">· </span>keychron-udev<span class="meta-sep"> · </span><span class="edition">1.8.0</span></span>
 
@@ -167,11 +167,11 @@ Play locally with RetroArch or stream from a PC with Steam Link. For Bluetooth a
 
 ### Other devices
 
-- <a id="reconnect-middleton-ii"></a><a id="marshall-middleton-ii"></a>**[Marshall Middleton II][reconnect-middleton-ii]** <span class="card-meta"><span class="meta-sep">· </span>reconnect-middleton-ii<span class="meta-sep"> · </span><span class="edition">2.4.0</span></span>
+- <a id="reconnect-middleton-ii"></a><a id="marshall-middleton-ii"></a>**[Marshall Middleton II][reconnect-middleton-ii]** <span class="card-meta"><span class="meta-sep">· </span>reconnect-middleton-ii<span class="meta-sep"> · </span><span class="edition">2.7.0</span></span>
 
   Run the [script][middleton-script] as your desktop user on CachyOS with Fish 3.6+. Use `--list` to [confirm the paired address][middleton-setup]. The script defaults to Bluetooth LE Audio with LC3. For Classic audio with the [stock ry-install profile][install-audio], set `MODE=a2dp` in the speaker configuration.
 
-  To [switch to LC3][middleton-switch], see page 3 of the [11-page guide][middleton-guide]. An idle connection can pass the [`--status` check][middleton-commands]. Select the speaker and confirm playback at low volume (page 5). The [optional service][middleton-service] runs once when the user manager starts.
+  To [switch to LC3][middleton-switch], see page 3 of the [11-page guide][middleton-guide]. An idle connection can pass the [`--status` check][middleton-commands]. Select the speaker and confirm playback at low volume (page 5). The [optional service][middleton-service] runs once when the user manager starts; repeat the install block to upgrade the hardened unit.
 
 - <a id="ry-crostini"></a>**[ChromeOS Linux on the Duet 5][ry-crostini]** <span class="card-meta"><span class="meta-sep">· </span>ry-crostini<span class="meta-sep"> · </span><span class="edition">9.0.3</span></span>
 
@@ -218,7 +218,7 @@ The **25 projects**, [ISO builder fork][cachyos-live-iso-fork], [profile reposit
 [bios-checks]: https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/d642e574ad9566a2d6db4fa83c08df953d00d92c/README.md#interpret-the-linux-checks
 [bios-guide]: https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/d642e574ad9566a2d6db4fa83c08df953d00d92c/GTR9Pro_BIOS_Settings.pdf
 [bios-machine]: https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/d642e574ad9566a2d6db4fa83c08df953d00d92c/README.md#match-the-machine-first
-[blush-guide]: https://github.com/ryanmusante/pbtfans-blush-buying-guide/blob/0c01394882d274a4855b70fd2567f83b91b4b6af/PBTfans_Blush_Buying_Guide.pdf
+[blush-guide]: https://github.com/ryanmusante/pbtfans-blush-buying-guide/blob/d3999cf935249ceddef86231c6131f2a49748038/PBTfans_Blush_Buying_Guide.pdf
 [cachyos-gtr9-iso]: https://github.com/ryanmusante/cachyos-gtr9-iso
 [cachyos-kvm-configuration]: https://github.com/ryanmusante/cachyos-kvm-configuration
 [cachyos-live-iso-fork]: https://github.com/ryanmusante/CachyOS-Live-ISO/tree/8881bd4bea1f00efdfc27152e2ad44307de808df
@@ -266,12 +266,12 @@ The **25 projects**, [ISO builder fork][cachyos-live-iso-fork], [profile reposit
 [launcher-devices]: https://github.com/ryanmusante/keychron-udev/blob/914237086b28cd3379ac16b6f0fcfeec0bc304f9/README.md#devices-covered
 [launcher-requirements]: https://github.com/ryanmusante/keychron-udev/blob/914237086b28cd3379ac16b6f0fcfeec0bc304f9/README.md#commands-and-requirements
 [mechanical-keyboards-and-accessories]: https://github.com/ryanmusante/mechanical-keyboards-and-accessories
-[middleton-commands]: https://github.com/ryanmusante/reconnect-middleton-ii/blob/5619ee8cade584ee407d713e962776e10beca345/README.md#commands
-[middleton-guide]: https://github.com/ryanmusante/reconnect-middleton-ii/blob/5619ee8cade584ee407d713e962776e10beca345/Marshall-Middleton-II-Bluetooth-LE-Audio-LC3-on-CachyOS.pdf
-[middleton-script]: https://github.com/ryanmusante/reconnect-middleton-ii/blob/5619ee8cade584ee407d713e962776e10beca345/reconnect-middleton-ii.fish
-[middleton-service]: https://github.com/ryanmusante/reconnect-middleton-ii/blob/5619ee8cade584ee407d713e962776e10beca345/README.md#install-at-login
-[middleton-setup]: https://github.com/ryanmusante/reconnect-middleton-ii/blob/5619ee8cade584ee407d713e962776e10beca345/README.md#quick-start
-[middleton-switch]: https://github.com/ryanmusante/reconnect-middleton-ii/blob/5619ee8cade584ee407d713e962776e10beca345/README.md#switching-from-classic-a2dp-to-le-audio-lc3
+[middleton-commands]: https://github.com/ryanmusante/reconnect-middleton-ii/blob/771a378376618e98bd462c9386f7fa730a43c24d/README.md#commands
+[middleton-guide]: https://github.com/ryanmusante/reconnect-middleton-ii/blob/771a378376618e98bd462c9386f7fa730a43c24d/Marshall-Middleton-II-Bluetooth-LE-Audio-LC3-on-CachyOS.pdf
+[middleton-script]: https://github.com/ryanmusante/reconnect-middleton-ii/blob/771a378376618e98bd462c9386f7fa730a43c24d/reconnect-middleton-ii.fish
+[middleton-service]: https://github.com/ryanmusante/reconnect-middleton-ii/blob/771a378376618e98bd462c9386f7fa730a43c24d/README.md#install-at-login
+[middleton-setup]: https://github.com/ryanmusante/reconnect-middleton-ii/blob/771a378376618e98bd462c9386f7fa730a43c24d/README.md#quick-start
+[middleton-switch]: https://github.com/ryanmusante/reconnect-middleton-ii/blob/771a378376618e98bd462c9386f7fa730a43c24d/README.md#switching-from-classic-a2dp-to-le-audio-lc3
 [pbtfans-blush-buying-guide]: https://github.com/ryanmusante/pbtfans-blush-buying-guide
 [pc-to-tv-game-streaming-1440p]: https://github.com/ryanmusante/pc-to-tv-game-streaming-1440p
 [print-breakeven]: https://github.com/ryanmusante/print-plan-and-collectors-guide/blob/44745297dbb185f6bedc4222e86c47f544a0b2ec/README.md#check-the-break-even-price
@@ -294,10 +294,10 @@ The **25 projects**, [ISO builder fork][cachyos-live-iso-fork], [profile reposit
 [retroarch-edition-6]: https://github.com/ryanmusante/retroarch-appletv4k/blob/df0be8643c7271ca8b3837eb3b50da851c4fff60/RetroArch_Apple_TV_4K_v5.8_Edition_6.pdf
 [retroarch-install]: https://github.com/ryanmusante/retroarch-appletv4k/blob/df0be8643c7271ca8b3837eb3b50da851c4fff60/README.md#install
 [retroarch-restore]: https://github.com/ryanmusante/retroarch-appletv4k/blob/df0be8643c7271ca8b3837eb3b50da851c4fff60/README.md#restore-your-earlier-configuration
-[router-guide]: https://github.com/ryanmusante/rt-be92u-ssh-audit/blob/ab20794662c1c7d3428ef79d959a4224afcaeb88/rt-be92u-ssh-audit.pdf
-[router-index]: https://github.com/ryanmusante/rt-be92u-ssh-audit/blob/ab20794662c1c7d3428ef79d959a4224afcaeb88/README.md#check-index
-[router-listeners]: https://github.com/ryanmusante/rt-be92u-ssh-audit/blob/ab20794662c1c7d3428ef79d959a4224afcaeb88/README.md#optional-listener-check
-[router-snapshot]: https://github.com/ryanmusante/rt-be92u-ssh-audit/blob/ab20794662c1c7d3428ef79d959a4224afcaeb88/README.md#optional-ssh-snapshot
+[router-guide]: https://github.com/ryanmusante/rt-be92u-ssh-audit/blob/40bbe8552f6c431070111ed3a1f3359536440649/rt-be92u-ssh-audit.pdf
+[router-index]: https://github.com/ryanmusante/rt-be92u-ssh-audit/blob/40bbe8552f6c431070111ed3a1f3359536440649/README.md#check-index
+[router-listeners]: https://github.com/ryanmusante/rt-be92u-ssh-audit/blob/40bbe8552f6c431070111ed3a1f3359536440649/README.md#optional-listener-check
+[router-snapshot]: https://github.com/ryanmusante/rt-be92u-ssh-audit/blob/40bbe8552f6c431070111ed3a1f3359536440649/README.md#optional-ssh-snapshot
 [rt-be92u-ssh-audit]: https://github.com/ryanmusante/rt-be92u-ssh-audit
 [rt-be92u-wifi-expansion-report]: https://github.com/ryanmusante/rt-be92u-wifi-expansion-report
 [ry-benchmark]: https://github.com/ryanmusante/ry-benchmark
@@ -328,11 +328,11 @@ The **25 projects**, [ISO builder fork][cachyos-live-iso-fork], [profile reposit
 [vox-check]: https://github.com/ryanmusante/vox-populi-linux-guide/blob/860dbb6c4640094beb96a0c09a3ad3802720590c/README.md#check-an-installation
 [vox-guide]: https://github.com/ryanmusante/vox-populi-linux-guide/blob/860dbb6c4640094beb96a0c09a3ad3802720590c/vox-populi-linux.pdf
 [vox-populi-linux-guide]: https://github.com/ryanmusante/vox-populi-linux-guide
-[wifi-benchmark]: https://github.com/ryanmusante/rt-be92u-wifi-expansion-report/blob/94e3bc50a7e3277210ec2558f855e7f279eb2f09/README.md#curated-18-router-multi-brand-benchmark
-[wifi-cachyos]: https://github.com/ryanmusante/rt-be92u-wifi-expansion-report/blob/94e3bc50a7e3277210ec2558f855e7f279eb2f09/README.md#field-notes-for-cachyos
-[wifi-guide]: https://github.com/ryanmusante/rt-be92u-wifi-expansion-report/blob/94e3bc50a7e3277210ec2558f855e7f279eb2f09/wifi-expansion-report-v1.13.pdf
-[wifi-trial]: https://github.com/ryanmusante/rt-be92u-wifi-expansion-report/blob/94e3bc50a7e3277210ec2558f855e7f279eb2f09/README.md#run-a-reversible-trial
-[wifi-us-model]: https://github.com/ryanmusante/rt-be92u-wifi-expansion-report/blob/94e3bc50a7e3277210ec2558f855e7f279eb2f09/README.md#check-the-us-model-before-ordering
+[wifi-benchmark]: https://github.com/ryanmusante/rt-be92u-wifi-expansion-report/blob/2a1d0239af5d63979e90b5443a974b63a99c6196/README.md#curated-18-router-multi-brand-benchmark
+[wifi-cachyos]: https://github.com/ryanmusante/rt-be92u-wifi-expansion-report/blob/2a1d0239af5d63979e90b5443a974b63a99c6196/README.md#field-notes-for-cachyos
+[wifi-guide]: https://github.com/ryanmusante/rt-be92u-wifi-expansion-report/blob/2a1d0239af5d63979e90b5443a974b63a99c6196/wifi-expansion-report-v1.13.1.pdf
+[wifi-trial]: https://github.com/ryanmusante/rt-be92u-wifi-expansion-report/blob/2a1d0239af5d63979e90b5443a974b63a99c6196/README.md#run-a-reversible-trial
+[wifi-us-model]: https://github.com/ryanmusante/rt-be92u-wifi-expansion-report/blob/2a1d0239af5d63979e90b5443a974b63a99c6196/README.md#check-the-us-model-before-ordering
 [zero-backup]: https://github.com/ryanmusante/zero-hour-reforged-linux-guide/blob/53afa5c4caeb7242db51e67f773543f0a70e6a1e/README.md#back-up-and-restore-a-profile
 [zero-guide]: https://github.com/ryanmusante/zero-hour-reforged-linux-guide/blob/53afa5c4caeb7242db51e67f773543f0a70e6a1e/Zero_Hour_Reforged_Guide.pdf
 [zero-hour-reforged-linux-guide]: https://github.com/ryanmusante/zero-hour-reforged-linux-guide

@@ -4,13 +4,29 @@
 
 Dates use Pacific time. Versions, prices and instructions reflect each edition. See the [project index](README.md) for current guidance. This history follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/). Versions 2.0.1–2.0.3, 2.0.8, 2.2.0 and 2.3.1 were local revisions. Version 1.4.0 numbered the first four releases retrospectively. Some editions share a commit.
 
-**Release history** [2.4.x](#240---2027-01-01) [2.3.x](#231---2027-01-01) [2.2.x](#220---2027-01-01) [2.1.x](#210---2026-12-31) [2.0.x](#209---2026-12-30) [1.9.x](#199---2026-12-27) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
+**Release history** [2.4.x](#241---2027-01-02) [2.3.x](#231---2027-01-01) [2.2.x](#220---2027-01-01) [2.1.x](#210---2026-12-31) [2.0.x](#209---2026-12-30) [1.9.x](#199---2026-12-27) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
 
 ## Unreleased
 
 No pending changes.
 
-## 2.4.0 - 2027-01-01
+## 2.4.1 - 2027-01-02
+
+Based on [index 3e2efe1](https://github.com/ryanmusante/ryanmusante.github.io/commit/3e2efe14ab23b2c56f95661422eeae8d8dce6775) and [profile 4ea707a](https://github.com/ryanmusante/ryanmusante/commit/4ea707a25f59c6efb10afc9906212d3416c2e032).
+
+### Changed in 2.4.1
+
+- Updated [RT-BE92U SSH audit](https://github.com/ryanmusante/rt-be92u-ssh-audit/blob/40bbe8552f6c431070111ed3a1f3359536440649/CHANGELOG.md#1100---2027-01-02) to 1.10.0. Scoped the runbook to Wireless Router mode, noted hidden SSH key controls when SSH is off, separated IPv4 and IPv6 checks and hardened the optional OpenSSH snapshot and listener check.
+- Updated [RT-BE92U Wi-Fi expansion](https://github.com/ryanmusante/rt-be92u-wifi-expansion-report/blob/2a1d0239af5d63979e90b5443a974b63a99c6196/CHANGELOG.md#1131---2027-01-02) to 1.13.1 and linked [`wifi-expansion-report-v1.13.1.pdf`](https://github.com/ryanmusante/rt-be92u-wifi-expansion-report/blob/2a1d0239af5d63979e90b5443a974b63a99c6196/wifi-expansion-report-v1.13.1.pdf), including the DOCSIS 3.1 and MoCA 2.5 passband overlap check, FCC Conditional Approval scope and PDF/UA-1 fixes.
+- Updated [PBTfans Blush buying guide](https://github.com/ryanmusante/pbtfans-blush-buying-guide/blob/d3999cf935249ceddef86231c6131f2a49748038/CHANGELOG.md#revision-6---2027-01-02) to Revision 6 for the 2 January 2027 stock and tariff recheck, DDP versus DDU confirmation and the page 5 CachyOS WebHID `udev` rule and Evo75 VIA setup.
+- Updated [Marshall Middleton II](https://github.com/ryanmusante/reconnect-middleton-ii/blob/771a378376618e98bd462c9386f7fa730a43c24d/CHANGELOG.md#270---2027-01-02) to 2.7.0, covering host-profile coexistence, WirePlumber headset autoswitch settings, read-time 64 KiB configuration enforcement and the hardened login user unit.
+- Extended the MIT copyright notice to 2026–2027 in both directory licenses and updated the asset cache-busters to `?v=2.4.1`.
+
+### Fixed in 2.4.1
+
+- Linked the published changes for 2.3.0 and 2.4.0.
+
+## [2.4.0] - 2027-01-01
 
 Based on [index 4deaaaf](https://github.com/ryanmusante/ryanmusante.github.io/commit/4deaaaf8965b04915cd9424ceeb90ef3160008ea) and [profile 5722a30](https://github.com/ryanmusante/ryanmusante/commit/5722a30d54be8538bd57fd2111480f9c162d708e). This edition retains the file guidance from 2.3.1.
 
@@ -31,7 +47,7 @@ Based on [index 4deaaaf](https://github.com/ryanmusante/ryanmusante.github.io/co
 - Removed both PDF tables and their screen and print styles. All 20 PDFs remain linked from their project entries.
 - Updated the site description and the [version and file checks](README.md#version-and-file-checks). The section keeps its existing bookmarks.
 
-## 2.3.0 - 2027-01-01
+## [2.3.0] - 2027-01-01
 
 Based on [index 6f4e758](https://github.com/ryanmusante/ryanmusante.github.io/commit/6f4e758691470c11f910915ae7d12305ff7930e7) and [profile 225f23d](https://github.com/ryanmusante/ryanmusante/commit/225f23de8f4cce49f39270c370461591d0185e02). The 25 project revisions are unchanged from 2.2.0.
 
@@ -776,6 +792,8 @@ Source commit · [eaafc15](https://github.com/ryanmusante/ryanmusante.github.io/
 
 [Back to top](#project-changelog) <span>·</span> [Return to the project index](README.md)
 
+[2.4.0]: https://github.com/ryanmusante/ryanmusante.github.io/compare/4deaaaf...3e2efe1
+[2.3.0]: https://github.com/ryanmusante/ryanmusante.github.io/compare/6f4e758...4deaaaf
 [2.1.0]: https://github.com/ryanmusante/ryanmusante.github.io/compare/afefd0b...6f4e758
 [2.0.9]: https://github.com/ryanmusante/ryanmusante.github.io/compare/71470c9...afefd0b
 [2.0.7]: https://github.com/ryanmusante/ryanmusante.github.io/compare/42cb68c...71470c9
