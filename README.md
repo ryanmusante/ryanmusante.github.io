@@ -1,8 +1,8 @@
 # Ryan Musante <span class="title-separator">·</span> <span class="discipline">Systems Engineering</span>
 
-**Index 2.3.0** <span>·</span> 2027-01-01 <span>·</span> [Changelog](CHANGELOG.md)
+**Index 2.4.0** <span>·</span> 2027-01-01 <span>·</span> [Changelog](CHANGELOG.md)
 
-<a id="systems-field-notes"></a><a id="start-here"></a>**25 projects** · Titles open repositories. Files link to reviewed commits. [Verify a file](#version-and-file-checks).
+<a id="systems-field-notes"></a><a id="start-here"></a>**25 projects** · Titles open repositories. Files link to reviewed commits. [Check versions](#version-and-file-checks).
 
 <nav aria-label="Project index sections" markdown="1">
 
@@ -19,7 +19,7 @@
 
 [Identify your board][bios-machine]. The [reference GTR9 Pro v2.2][tuning-platform] has an <span class="platform">AMD Ryzen AI Max+ 395, Radeon 8060S and 128 GB of memory</span>. Match the verifier to the installed profile.
 
-**Standalone install** · Use [ry-install][install-script] and [ry-verify][verify-script] at **7.313.0**. [Verify both files](#version-and-file-checks). The ISO kit and offline KVM review use the [7.312.0 pair][iso-sources].
+**Standalone install** · Use [ry-install][install-script] and [ry-verify][verify-script] at **7.313.0**. The ISO kit and offline KVM review use the [7.312.0 pair][iso-sources].
 
 - <a id="ry-install"></a>**[ry-install]** <span class="card-meta"><span class="meta-sep">· </span><span class="edition">7.313.0</span></span>
 
@@ -53,11 +53,19 @@
 
   Record CSV with `--log` or JSONL with `--log --json`. On Strix Halo, `gpu_power` measures the whole package. Without `power1_cap`, `therm_tdp` is blank in CSV and `null` in JSON. [Check a capture][dashboard-capture].
 
-- <a id="ry-benchmark"></a>**[MangoHud frame pacing][ry-benchmark]** <span class="card-meta"><span class="meta-sep">· </span>ry-benchmark<span class="meta-sep"> · </span><span class="edition">1.03</span></span>
+- <a id="ry-benchmark"></a>**[Linux benchmarks][ry-benchmark]** <span class="card-meta"><span class="meta-sep">· </span>ry-benchmark<span class="meta-sep"> · </span><span class="edition">2.0</span></span>
 
-  Compare paired captures with the [Python 3.12+ script][benchmark-script]. Every run in the [synthetic demo][benchmark-demo] averages 59.9 fps. The 99th-percentile frame time improves by a median of 2.50 ms across six pairs, yet every run still has three 48 ms stalls.
+  Keep the [project files][benchmark-files] together. Use Python 3.12 or later. [Check your system][benchmark-start] as a regular user with `python3 -IB ry-benchmark.py doctor`.
 
-  Confirm `log_interval=0` in MangoHud. Pass [raw CSV pairs][benchmark-captures] in capture order with `--ab` or `--ba`. The [change][benchmark-metrics] is always variant minus baseline. [Replay C07][tuning-frame] to see how moving a stall can leave percentiles unchanged.
+  Run [local tests or installed Phoronix profiles][benchmark-workloads], or import `composite.xml`. The `quick` preset measures CPU throughput, memory bandwidth and timer latency. It requires a C11 compiler. Other options include fio, vkmark, cyclictest and perf.
+
+  [Test one change][benchmark-pairs]. The default plan includes three A/B pairs, three B/A pairs and two A/A controls. Apply each setting yourself, then confirm it with `--as`. Export offline HTML, CSV or JSON.
+
+  **Recorded CPU study.** Replay [24 runs][benchmark-data] with `compare --example`. In a Debian container on an Intel Xeon, giving two DEFLATE workers two logical CPUs instead of one increased throughput by a median [62.74 MiB/s][benchmark-chart]. The largest difference in six A/A controls was 2.59 MiB/s.
+
+  **[GTR9 Pro monitoring][benchmark-gtr9].** Pair a completed verifier log from the same boot (`--verify`) with a live dashboard log (`--dashboard`). [Telemetry still needs hardware testing][benchmark-tests].
+
+  **[MangoHud frame pacing][benchmark-frames].** Set `log_interval=0`. Pass raw CSVs to `frames` in capture order (`--ab` or `--ba`). In the synthetic demo, p99 frame time falls by a median 2.50 ms, yet every run has three 48 ms stalls. [Replay C07][tuning-frame].
 
 ## Builds and reference guides
 
@@ -65,7 +73,7 @@ Check the firmware first. Use the ISO kit for a networked test installation or t
 
 - <a id="gtr9-pro-bios-reference"></a>**[GTR9 Pro UEFI reference][gtr9-pro-bios-reference]** <span class="card-meta"><span class="meta-sep">· </span>gtr9-pro-bios-reference<span class="meta-sep"> · </span><span class="edition">1.14.6</span></span>
 
-  Disconnect update media before [identifying the board and BIOS][bios-machine]. Some updates start automatically. The [100-page guide][bios-guide] lists 918 settings in `GTRPRPI1001C` and marks 900 standard defaults. Page 54 distinguishes Intel and Realtek boards. The 85 W limits apply to the tuning profile. Leave SPL and PPT on Auto unless [Beelink][beelink-support] validates an override. Confirm firmware compatibility. [Check Linux values][bios-checks] on pages 98–99. [Verify the PDF][bios-verify].
+  Disconnect update media before [identifying the board and BIOS][bios-machine]. Some updates start automatically. The [100-page guide][bios-guide] lists 918 settings in `GTRPRPI1001C` and marks 900 standard defaults. Page 54 distinguishes Intel and Realtek boards. The 85 W limits apply to the tuning profile. Leave SPL and PPT on Auto unless [Beelink][beelink-support] validates an override. Confirm firmware compatibility. [Check Linux values][bios-checks] on pages 98–99.
 
 - <a id="cachyos-tuning-audit"></a>**[CachyOS tuning audit][cachyos-tuning-audit]** <span class="card-meta"><span class="meta-sep">· </span>cachyos-tuning-audit<span class="meta-sep"> · </span><span class="edition">7.313.0+rev.25</span></span>
 
@@ -73,19 +81,19 @@ Check the firmware first. Use the ISO kit for a networked test installation or t
 
   **For boot problems**, start on page 189. During recovery, stop on duplicate UUIDs, read errors or a package lock (page 181). Complete the checklist on page 208 before rebooting. After login, save and [check a fresh verifier log][tuning-verifier].
 
-  The corrected interior still carries [Revision 25][tuning-release]. [Verify both PDF/X-4 files][tuning-verify] and check [Cover 16][tuning-hardcover] against the [print specifications][tuning-print]. The digital proof reached 240% ink coverage with `GRACoL2006_Coated1v2`. Recheck after conversion.
+  The corrected interior still carries [Revision 25][tuning-release]. Check [Cover 16][tuning-hardcover] against the [print specifications][tuning-print]. The digital proof reached 240% ink coverage with `GRACoL2006_Coated1v2`. Recheck after conversion.
 
 - <a id="cachyos-gtr9-iso"></a>**[CachyOS ISO kit][cachyos-gtr9-iso]** <span class="card-meta"><span class="meta-sep">· </span>cachyos-gtr9-iso<span class="meta-sep"> · </span><span class="edition">7.312.0</span></span>
 
-  On a rebooted GTR9 Pro running 7.312.0, stage the [matching scripts][iso-sources] in separate checkouts with space-free paths. As the desktop user, run `sudo -v` before `setup.fish`. Setup stages [17 static files][iso-profile] and fetches the [upstream builder][iso-upstream], also in the [fork][cachyos-live-iso-fork]. Installation generates `/etc/kernel/cmdline` from the target root UUID. A dry run skips full verification and creates no manifest.
+  On a rebooted GTR9 Pro running 7.312.0, stage the [matching scripts][iso-sources] in separate checkouts with space-free paths. As the desktop user, run `sudo -v` before `setup.fish`. Setup stages [17 static files][iso-profile] and fetches the [upstream builder][iso-upstream], also in the [fork][cachyos-live-iso-fork]. Installation generates `/etc/kernel/cmdline` from the target root UUID. A dry run skips full verification.
 
-  [Build in isolation][iso-build] because the builder can patch `/usr/bin/mkarchiso`. Check all 26 payload hashes and the ISO digest. [Test in a disposable UEFI VM][iso-test] with QEMU user networking, systemd-boot, a FAT32 EFI partition mounted directly at `/boot` and an ext4 root. Calamares applies the profile automatically.
+  [Build in isolation][iso-build] because the builder can patch `/usr/bin/mkarchiso`. [Test in a disposable UEFI VM][iso-test] with QEMU user networking, systemd-boot, a FAT32 EFI partition mounted directly at `/boot` and an ext4 root. Calamares applies the profile automatically.
 
 - <a id="cachyos-kvm-configuration"></a>**[CachyOS KVM configuration][cachyos-kvm-configuration]** <span class="card-meta"><span class="meta-sep">· </span>cachyos-kvm-configuration<span class="meta-sep"> · </span><span class="edition">7.3.0</span></span>
 
-  Verify the signature and digest of standard CachyOS media. Follow the [33-page guide][kvm-guide] to stage the [7.312.0 pair][iso-sources] for offline review. Keep the [Fish companion][kvm-fish] outside both checkouts. [Run its self-test][kvm-companion]. Power off, remove the guest network adapter and confirm isolation before and after boot.
+  Verify the signature on the standard CachyOS installation image. Follow the [33-page guide][kvm-guide] to stage the [7.312.0 pair][iso-sources] for offline review. Keep the [Fish companion][kvm-fish] outside both checkouts. [Run its self-test][kvm-companion]. Power off, remove the guest network adapter and confirm isolation before and after boot.
 
-  With the guest off and autostart disabled, save the disk image, domain XML, UEFI variables, firmware checksum record and `SHA256SUMS`. Keep a separate manifest copy and matching signed `edk2-ovmf` package. Test an offline restore with the original guest off.
+  With the guest off and autostart disabled, back up the disk image, domain XML and UEFI variables. Retain the full backup set and the matching signed `edk2-ovmf` package. Test an offline restore with the original guest off.
 
 ## <a id="network"></a>Networking
 
@@ -93,11 +101,11 @@ On the <strong class="platform">ASUS RT-BE92U</strong> with stock Asuswrt, recor
 
 - <a id="rt-be92u-ssh-audit"></a>**[RT-BE92U SSH audit][rt-be92u-ssh-audit]** <span class="card-meta"><span class="meta-sep">· </span>rt-be92u-ssh-audit<span class="meta-sep"> · </span><span class="edition">1.9.1</span></span>
 
-  Start in the router’s local web interface. The [15-page runbook][router-guide] covers Asuswrt 3.0.0.6.102. If you find unexplained activity, preserve logs and stop. Use the [SSH snapshot][router-snapshot] and [listener check][router-listeners] only if C-01 and C-02 pass and LAN-only key access already works. Use `UNKNOWN` for inconclusive results among the [20 graded checks][router-index]. Local checks cannot rule out compromise. [Verify the runbook][router-verify].
+  Start in the router’s local web interface. The [15-page runbook][router-guide] covers Asuswrt 3.0.0.6.102. If you find unexplained activity, preserve logs and stop. Use the [SSH snapshot][router-snapshot] and [listener check][router-listeners] only if C-01 and C-02 pass and LAN-only key access already works. Use `UNKNOWN` for inconclusive results among the [20 graded checks][router-index]. Local checks cannot rule out compromise.
 
 - <a id="rt-be92u-wifi-expansion-report"></a>**[RT-BE92U Wi-Fi expansion][rt-be92u-wifi-expansion-report]** <span class="card-meta"><span class="meta-sep">· </span>rt-be92u-wifi-expansion-report<span class="meta-sep"> · </span><span class="edition">1.13.0</span></span>
 
-  For one workstation, test Ethernet first. To expand coverage, compare wired AiMesh, coax and wireless backhaul in the [20-page report][wifi-guide]. Check whether WAN occupies the only 10 Gb/s port. Review the [18-router comparison][wifi-benchmark] and [US models][wifi-us-model]. [Measure a baseline][wifi-cachyos] and [test one change at a time][wifi-trial]. [Verify the report][wifi-verify].
+  For one workstation, test Ethernet first. To expand coverage, compare wired AiMesh, coax and wireless backhaul in the [20-page report][wifi-guide]. Check whether WAN occupies the only 10 Gb/s port. Review the [18-router comparison][wifi-benchmark] and [US models][wifi-us-model]. [Measure a baseline][wifi-cachyos] and [test one change at a time][wifi-trial].
 
 ## <a id="input-and-audio"></a>Keyboards and input
 
@@ -105,11 +113,11 @@ Check layout and switch type before ordering parts. Confirm connection mode befo
 
 - <a id="mechanical-keyboards-and-accessories"></a>**[Mechanical keyboards][mechanical-keyboards-and-accessories]** <span class="card-meta"><span class="meta-sep">· </span>mechanical-keyboards-and-accessories<span class="meta-sep"> · </span><span class="edition">Rev 59</span></span>
 
-  Compare 32 keyboards, 143 accessories and three builds in the [115-page field guide][keyboard-guide]. Check safety on page 4 and fit on pages 8–14. The Mecha 65 guide starts on page 90, with a desk card on page 95. Pages 103–104 show untested decorative straps for the K2 HE, Mecha 65 and RK84. Lift the keyboard by its case. [Verify the keyboard guide][keyboard-verify].
+  Compare 32 keyboards, 143 accessories and three builds in the [115-page field guide][keyboard-guide]. Check safety on page 4 and fit on pages 8–14. The Mecha 65 guide starts on page 90, with a desk card on page 95. Pages 103–104 show untested decorative straps for the K2 HE, Mecha 65 and RK84. Lift the keyboard by its case.
 
 - <a id="pbtfans-blush-buying-guide"></a>**[PBTfans Blush buying guide][pbtfans-blush-buying-guide]** <span class="card-meta"><span class="meta-sep">· </span>pbtfans-blush-buying-guide<span class="meta-sep"> · </span><span class="edition">Rev 5</span></span>
 
-  Use the keycap map on page 2 of the [nine-page guide][blush-guide] to fit a Blush Base Kit to an assembled ANSI Evo75. The US estimate assumes one shipment, December 2026 prices and January 2027 DHL fees. Recheck stock, duties and shipping. [Verify the buying guide][blush-verify].
+  Use the keycap map on page 2 of the [nine-page guide][blush-guide] to fit a Blush Base Kit to an assembled ANSI Evo75. The US estimate assumes one shipment, December 2026 prices and January 2027 DHL fees. Recheck stock, duties and shipping.
 
 - <a id="keychron-udev"></a>**[Keychron and Lemokey Launcher][keychron-udev]** <span class="card-meta"><span class="meta-sep">· </span>keychron-udev<span class="meta-sep"> · </span><span class="edition">1.8.0</span></span>
 
@@ -155,7 +163,7 @@ Play locally with RetroArch or stream from a PC with Steam Link. For Bluetooth a
 
 - <a id="zero-hour-reforged-linux-guide"></a><a id="zero-hour-reforged-on-cachyos"></a>**[Zero Hour Reforged][zero-hour-reforged-linux-guide]** <span class="card-meta"><span class="meta-sep">· </span>zero-hour-reforged-linux-guide<span class="meta-sep"> · </span><span class="edition">Rev 59</span></span>
 
-  Use licensed *Generals* and *Zero Hour* data. Before updating, close the game and [back up the profile][zero-backup], including `HotkeyProfiles/` on v6. Keep `profile.tar.gz` and `SHA256SUMS` together outside the build tree. For v6.0.1, see page 20 of the [25-page guide][zero-guide] and [verify the standalone download][zero-verify]. For source builds, follow pages 3 and 16 for v6.0.1 or 3–7 for v4.5.2. Multiplayer requires matching versions.
+  Use licensed *Generals* and *Zero Hour* data. Before updating, close the game and [back up the profile][zero-backup], including `HotkeyProfiles/` on v6. Keep the complete backup outside the build tree. For the standalone v6.0.1 download, see page 20 of the [25-page guide][zero-guide]. For source builds, follow pages 3 and 16 for v6.0.1 or 3–7 for v4.5.2. Multiplayer requires matching versions.
 
 ### Other devices
 
@@ -179,67 +187,38 @@ Download the PDFs to use bookmarks and internal links in a local reader.
 
 - <a id="reading-collecting-horror-rome-comics"></a>**[Horror and Rome in Comics][reading-collecting-horror-rome-comics]** <span class="card-meta"><span class="meta-sep">· </span>reading-collecting-horror-rome-comics<span class="meta-sep"> · </span><span class="edition">Rev 18.2</span></span>
 
-  The [135-page catalog][reading-18] covers 288 entries under 264 title headings. Start with horror on page 5 or ancient Rome on page 87. See six publisher covers on pages 81–83, prices on pages 84–85 and 114, binding and trim on page 117 and nine completed sales on page 124. Evidence grades describe the edition match. The title and creator indexes start on pages 128 and 132. [Verify the catalog][reading-verify].
+  The [135-page catalog][reading-18] covers 288 entries under 264 title headings. Start with horror on page 5 or ancient Rome on page 87. See six publisher covers on pages 81–83, prices on pages 84–85 and 114, binding and trim on page 117 and nine completed sales on page 124. Evidence grades describe the edition match. The title and creator indexes start on pages 128 and 132.
 
 - <a id="print-plan-and-collectors-guide"></a>**[Print Plan & Collector’s Guide][print-plan-and-collectors-guide]** <span class="card-meta"><span class="meta-sep">· </span>print-plan-and-collectors-guide<span class="meta-sep"> · </span><span class="edition">Rev 9</span></span>
 
-  For one 120-page color book, compare [seven print charges][print-rates] and three hypothetical quotes on pages 4–5 of the [44-page guide][print-guide]. [Recalculate the Wire-O break-even price][print-breakeven] and [confirm bleed, grain and binding][print-prepress]. Look up 67 comics by ID on page 12 or by title on pages 30–44. [Verify the print guide][print-verify].
+  For one 120-page color book, compare [seven print charges][print-rates] and three hypothetical quotes on pages 4–5 of the [44-page guide][print-guide]. [Recalculate the Wire-O break-even price][print-breakeven] and [confirm bleed, grain and binding][print-prepress]. Look up 67 comics by ID on page 12 or by title on pages 30–44.
 
 ## <a id="engineering-conventions"></a>Version and file checks
 
 The **25 projects**, [ISO builder fork][cachyos-live-iso-fork], [profile repository][ryanmusante-profile] and index account for **28 public repositories**. The 20 PDFs total **865 pages**, including the cover spread.
 
 - **Match the revision.** Extract ZIPs separately. In a clone, match `git rev-parse HEAD` to the linked commit. Check for local changes with `git status --porcelain=v1`. The [ISO kit][iso-sources] uses 7.312.0. The [tuning book][tuning-sources] covers 7.313.0.
-- **Check before editing.** Run `sha256sum` on the file and compare all 64 hexadecimal digits with the expected SHA-256 digest. If none is available, compare the bytes with the linked revision. `fish --no-execute ry-verify.fish` checks syntax only.
-- **Find a PDF checksum.** The first table gives the two digests calculated for this index. The expanded list includes 15 from project READMEs and three from the **31 Dec** rows of the [snapshot comparison][tuning-sources] for the installer, verifier and post-boot guides.
+- **Check script syntax.** Run `fish --no-execute ry-verify.fish` to check the verifier’s syntax without executing the script.
 - **Check the proof.** Confirm GRACoL for the three workstation guides and tuning book. Check Coated FOGRA39 and 0.125 in bleed for the [keyboard field guide][keyboard-guide] and [comics catalog][reading-18]. Inspect trim and separations.
 - **Before sharing**, [validate PDF/UA][verapdf-validation] on tagged guides. Check reading order, alternative text and links manually. Review logs and exports for private data. Check licenses before redistribution.
-
-| PDF | SHA-256 calculated for this index |
-| --- | --- |
-| [KVM 7.3.0][kvm-guide] | `4d9cbc9a8fd03eabed4e17f9ad6501b174ea79463185b9e1e449c77bfa5f330f` |
-| [Middleton II 2.4.0][middleton-guide] | `0d807d9bc92c4e310a28ff9bd9abd4ab8ba87ac1de81b983f00d35a1475af286` |
-
-<details class="pdf-checks" markdown="1">
-<summary>18 published PDF checksums</summary>
-
-| PDF | Published SHA-256 |
-| --- | --- |
-| [ry-install 7.313.0][install-guide] | `11f15881c455884e744508e82c6b6c1fedac6ef9c57f07a62ecd39335583f736` |
-| [ry-verify 7.313.0][verify-guide] | `22c5d6e6f3c254ef986739ee57245c41b1a1ce4f2863feaf248dbaa12217f601` |
-| [Post-boot analysis 7.43.0][report-guide] | `5befc0a4f8f913684aa700feb51dca2f8a6b155da13f18cc6a6aabd71da45a4e` |
-| [GTR9 Pro UEFI 1.14.6][bios-guide] | `373ab3b7185120f8ed9dd79aa0de33401471192d6ebda95f050c7cae22ba3ddb` |
-| [Tuning audit · Rev 25][tuning-audit] | `e0647e4cb9f807d3e5ccd1ee6c0267d4cbf098ceb15ed37aadd87c70d1f69c61` |
-| [Hardcover · Cover 16][tuning-hardcover] | `d9374ee0a015e02437d510d48a13b374bdb5de59f1381fd0fb89e12f2460cfdc` |
-| [RT-BE92U SSH 1.9.1][router-guide] | `32762e7ac05081161ac48e2a491ad4e7cb7f3ffef8288398af243ab3b48d8e85` |
-| [RT-BE92U Wi-Fi 1.13.0][wifi-guide] | `2f6ca81a280a2ce85d821f7a17e77e5e7d38711522ff58194ade2dfe97a9d649` |
-| [Keyboards · Rev 59][keyboard-guide] | `e60e85cb70d2297ef0963bb5560d514a1b88974e0afc99453e7b75e655dd6423` |
-| [PBTfans Blush · Rev 5][blush-guide] | `a634841f2e2f6a659fe36d1788543b2e64581c8b299a2ee66d98c8b09604662b` |
-| [RetroArch · Edition 6][retroarch-edition-6] | `7553c38e14e39dd3e9d6a13678132ca953991819eb40cc2f0311d4dd55f7a5f0` |
-| [Core profiles v5.8][core-guide] | `767fbf801568cf5cf24c82865ae54ee7817ccab28261327ec0af611ebd4e477b` |
-| [Steam Link · Rev 23][stream-guide] | `50cd8b622c73e9c024cd659401d54edd2263051407db0be3cf89a8f3c3e1c107` |
-| [Vox Populi · 22 Dec 2026][vox-guide] | `3a9c2beb8f6ea60a08a0396f3bb643a9e4067428d046799c03bbee78d95b8350` |
-| [Zero Hour · Rev 59][zero-guide] | `2594a965de60bf842b382e7debdfaf422ddbd2dd7b2f57aacc54206fb1a3681a` |
-| [Kenwood DDX57 1.3.0][kenwood-guide] | `093da9b0ffb23efa94d7b3889ac9dbf4a3352c8fbe5f8263dbaab12d45c7eb26` |
-| [Horror and Rome · Rev 18.2][reading-18] | `636b39ce2513b7ede8ec12f0610c690f08c5daf34c50160cb50b65e58f7da8f7` |
-| [Print plan · Rev 9][print-guide] | `b877fbf0ed8ffb9bf0267adaa170be35c958dea70b955abbbfed2e3038996a38` |
-
-</details>
 
 [Back to top](#ryan-musante--systems-engineering) <span>·</span> [Changelog](CHANGELOG.md) <span>·</span> [GitHub profile](https://github.com/ryanmusante) <span>·</span> [All repositories](https://github.com/ryanmusante?tab=repositories) <span>·</span> [Index source](https://github.com/ryanmusante/ryanmusante.github.io) <span>·</span> [ORCID](https://orcid.org/0009-0005-6764-258X) <span>·</span> [MIT license](https://github.com/ryanmusante/ryanmusante.github.io/blob/main/LICENSE)
 
 [beelink-support]: https://www.bee-link.com/pages/contact-us
-[benchmark-captures]: https://github.com/ryanmusante/ry-benchmark/blob/5238ddf22986dce221819a5bef66f22b39a46693/README.md#compare-your-own-captures
-[benchmark-demo]: https://github.com/ryanmusante/ry-benchmark/blob/5238ddf22986dce221819a5bef66f22b39a46693/README.md#quick-start
-[benchmark-metrics]: https://github.com/ryanmusante/ry-benchmark/blob/5238ddf22986dce221819a5bef66f22b39a46693/README.md#interpret-the-numbers
-[benchmark-script]: https://github.com/ryanmusante/ry-benchmark/blob/5238ddf22986dce221819a5bef66f22b39a46693/ry-benchmark.py
+[benchmark-chart]: https://github.com/ryanmusante/ry-benchmark/blob/3fc1fca100d199cc5e66eb76e393c20169d1f0b4/paired-cpu.svg
+[benchmark-data]: https://github.com/ryanmusante/ry-benchmark/blob/3fc1fca100d199cc5e66eb76e393c20169d1f0b4/example.json
+[benchmark-files]: https://github.com/ryanmusante/ry-benchmark/tree/3fc1fca100d199cc5e66eb76e393c20169d1f0b4
+[benchmark-frames]: https://github.com/ryanmusante/ry-benchmark/blob/3fc1fca100d199cc5e66eb76e393c20169d1f0b4/README.md#check-frame-times
+[benchmark-gtr9]: https://github.com/ryanmusante/ry-benchmark/blob/3fc1fca100d199cc5e66eb76e393c20169d1f0b4/README.md#check-the-gtr9-pro
+[benchmark-pairs]: https://github.com/ryanmusante/ry-benchmark/blob/3fc1fca100d199cc5e66eb76e393c20169d1f0b4/README.md#test-one-change
+[benchmark-start]: https://github.com/ryanmusante/ry-benchmark/blob/3fc1fca100d199cc5e66eb76e393c20169d1f0b4/README.md#quick-start
+[benchmark-tests]: https://github.com/ryanmusante/ry-benchmark/blob/3fc1fca100d199cc5e66eb76e393c20169d1f0b4/README.md#verify-the-application
+[benchmark-workloads]: https://github.com/ryanmusante/ry-benchmark/blob/3fc1fca100d199cc5e66eb76e393c20169d1f0b4/README.md#choose-a-workload
 [bios-book]: https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/d642e574ad9566a2d6db4fa83c08df953d00d92c/README.md
 [bios-checks]: https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/d642e574ad9566a2d6db4fa83c08df953d00d92c/README.md#interpret-the-linux-checks
 [bios-guide]: https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/d642e574ad9566a2d6db4fa83c08df953d00d92c/GTR9Pro_BIOS_Settings.pdf
 [bios-machine]: https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/d642e574ad9566a2d6db4fa83c08df953d00d92c/README.md#match-the-machine-first
-[bios-verify]: https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/d642e574ad9566a2d6db4fa83c08df953d00d92c/README.md#verify-the-pdf
 [blush-guide]: https://github.com/ryanmusante/pbtfans-blush-buying-guide/blob/0c01394882d274a4855b70fd2567f83b91b4b6af/PBTfans_Blush_Buying_Guide.pdf
-[blush-verify]: https://github.com/ryanmusante/pbtfans-blush-buying-guide/blob/0c01394882d274a4855b70fd2567f83b91b4b6af/README.md#verify-the-download
 [cachyos-gtr9-iso]: https://github.com/ryanmusante/cachyos-gtr9-iso
 [cachyos-kvm-configuration]: https://github.com/ryanmusante/cachyos-kvm-configuration
 [cachyos-live-iso-fork]: https://github.com/ryanmusante/CachyOS-Live-ISO/tree/8881bd4bea1f00efdfc27152e2ad44307de808df
@@ -280,7 +259,6 @@ The **25 projects**, [ISO builder fork][cachyos-live-iso-fork], [profile reposit
 [kenwood-match]: https://github.com/ryanmusante/kenwood-ddx57-firmware-update-guide/blob/0cdff5efbb00c073e7749535b32f7df7b11e2c1e/README.md#match-the-installed-pair
 [kenwood-official]: https://www.kenwood.com/cs/ce/mm/firmware/2020/2020e3/eng.html
 [keyboard-guide]: https://github.com/ryanmusante/mechanical-keyboards-and-accessories/blob/57f53738242d456a9b50aca621fbf7db4d071799/Mechanical_Keyboards_and_Field_Guide.pdf
-[keyboard-verify]: https://github.com/ryanmusante/mechanical-keyboards-and-accessories/blob/57f53738242d456a9b50aca621fbf7db4d071799/README.md#print-color-and-accessibility-specifications
 [keychron-udev]: https://github.com/ryanmusante/keychron-udev
 [kvm-companion]: https://github.com/ryanmusante/cachyos-kvm-configuration/blob/7ddbe8337e4c558c00c2282390a55ffe041d91a4/README.md#using-the-fish-companion
 [kvm-fish]: https://github.com/ryanmusante/cachyos-kvm-configuration/blob/7ddbe8337e4c558c00c2282390a55ffe041d91a4/cachyos-kvm-configuration.fish
@@ -301,10 +279,8 @@ The **25 projects**, [ISO builder fork][cachyos-live-iso-fork], [profile reposit
 [print-plan-and-collectors-guide]: https://github.com/ryanmusante/print-plan-and-collectors-guide
 [print-prepress]: https://github.com/ryanmusante/print-plan-and-collectors-guide/blob/44745297dbb185f6bedc4222e86c47f544a0b2ec/README.md#prepress-guardrails-before-approving-a-proof
 [print-rates]: https://github.com/ryanmusante/print-plan-and-collectors-guide/blob/44745297dbb185f6bedc4222e86c47f544a0b2ec/README.md#check-the-seven-print-charges
-[print-verify]: https://github.com/ryanmusante/print-plan-and-collectors-guide/blob/44745297dbb185f6bedc4222e86c47f544a0b2ec/README.md#verify-the-download
 [reading-18]: https://github.com/ryanmusante/reading-collecting-horror-rome-comics/blob/9f9fd1483b9815048b7a1e53af1f4234be6ae267/Reading_and_Collecting_Horror_and_Rome_Rev18.pdf
 [reading-collecting-horror-rome-comics]: https://github.com/ryanmusante/reading-collecting-horror-rome-comics
-[reading-verify]: https://github.com/ryanmusante/reading-collecting-horror-rome-comics/blob/9f9fd1483b9815048b7a1e53af1f4234be6ae267/README.md#verification
 [reconnect-middleton-ii]: https://github.com/ryanmusante/reconnect-middleton-ii
 [report-compare]: https://github.com/ryanmusante/gtr9-postboot-log-analysis/blob/4614cd0b17640bd4bc20885fe9a1c3cdb09b29bc/README.md#comparing-runs
 [report-guide]: https://github.com/ryanmusante/gtr9-postboot-log-analysis/blob/4614cd0b17640bd4bc20885fe9a1c3cdb09b29bc/README.pdf
@@ -322,7 +298,6 @@ The **25 projects**, [ISO builder fork][cachyos-live-iso-fork], [profile reposit
 [router-index]: https://github.com/ryanmusante/rt-be92u-ssh-audit/blob/ab20794662c1c7d3428ef79d959a4224afcaeb88/README.md#check-index
 [router-listeners]: https://github.com/ryanmusante/rt-be92u-ssh-audit/blob/ab20794662c1c7d3428ef79d959a4224afcaeb88/README.md#optional-listener-check
 [router-snapshot]: https://github.com/ryanmusante/rt-be92u-ssh-audit/blob/ab20794662c1c7d3428ef79d959a4224afcaeb88/README.md#optional-ssh-snapshot
-[router-verify]: https://github.com/ryanmusante/rt-be92u-ssh-audit/blob/ab20794662c1c7d3428ef79d959a4224afcaeb88/README.md#verify-the-pdf
 [rt-be92u-ssh-audit]: https://github.com/ryanmusante/rt-be92u-ssh-audit
 [rt-be92u-wifi-expansion-report]: https://github.com/ryanmusante/rt-be92u-wifi-expansion-report
 [ry-benchmark]: https://github.com/ryanmusante/ry-benchmark
@@ -345,7 +320,6 @@ The **25 projects**, [ISO builder fork][cachyos-live-iso-fork], [profile reposit
 [tuning-release]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/4263e973565ce90962847c1e404f76bf85b7d393/CHANGELOG.md#73130rev25---2027-01-01
 [tuning-sources]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/4263e973565ce90962847c1e404f76bf85b7d393/README.md#pinned-sources
 [tuning-verifier]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/4263e973565ce90962847c1e404f76bf85b7d393/README.md#check-a-verifier-log
-[tuning-verify]: https://github.com/ryanmusante/cachyos-tuning-audit/blob/4263e973565ce90962847c1e404f76bf85b7d393/README.md#verify-the-pdfs
 [verapdf-validation]: https://docs.verapdf.org/validation/
 [verify-changes]: https://github.com/ryanmusante/ry-verify/blob/b0182fec8079ea48c673cbf899b2df82d0ca8b38/CHANGELOG.md#73130---2026-12-30
 [verify-checks]: https://github.com/ryanmusante/ry-verify/blob/b0182fec8079ea48c673cbf899b2df82d0ca8b38/README.md#checks
@@ -359,8 +333,6 @@ The **25 projects**, [ISO builder fork][cachyos-live-iso-fork], [profile reposit
 [wifi-guide]: https://github.com/ryanmusante/rt-be92u-wifi-expansion-report/blob/94e3bc50a7e3277210ec2558f855e7f279eb2f09/wifi-expansion-report-v1.13.pdf
 [wifi-trial]: https://github.com/ryanmusante/rt-be92u-wifi-expansion-report/blob/94e3bc50a7e3277210ec2558f855e7f279eb2f09/README.md#run-a-reversible-trial
 [wifi-us-model]: https://github.com/ryanmusante/rt-be92u-wifi-expansion-report/blob/94e3bc50a7e3277210ec2558f855e7f279eb2f09/README.md#check-the-us-model-before-ordering
-[wifi-verify]: https://github.com/ryanmusante/rt-be92u-wifi-expansion-report/blob/94e3bc50a7e3277210ec2558f855e7f279eb2f09/README.md#verify-the-document
 [zero-backup]: https://github.com/ryanmusante/zero-hour-reforged-linux-guide/blob/53afa5c4caeb7242db51e67f773543f0a70e6a1e/README.md#back-up-and-restore-a-profile
 [zero-guide]: https://github.com/ryanmusante/zero-hour-reforged-linux-guide/blob/53afa5c4caeb7242db51e67f773543f0a70e6a1e/Zero_Hour_Reforged_Guide.pdf
 [zero-hour-reforged-linux-guide]: https://github.com/ryanmusante/zero-hour-reforged-linux-guide
-[zero-verify]: https://github.com/ryanmusante/zero-hour-reforged-linux-guide/blob/53afa5c4caeb7242db51e67f773543f0a70e6a1e/README.md#check-a-linux-download

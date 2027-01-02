@@ -141,8 +141,10 @@
         return term => term.includes(word);
       });
       const matches = entries.filter(entry => tests.every(test => entry.terms.some(test)));
-      const inTitle = entry => Number(entry.names.some(name => name.includes(query)));
-      return matches.sort((a, b) => inTitle(b) - inTitle(a));
+      /* Prefer a project title, then a whole term, then a partial match in the description. */
+      const relevance = entry => entry.names.some(name => name.includes(query)) ? 2 :
+        Number(entry.terms.includes(query));
+      return matches.sort((a, b) => relevance(b) - relevance(a));
     }
 
     function update() {

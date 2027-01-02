@@ -2,13 +2,34 @@
 
 <a id="changes-for-ryanmusantegithubio"></a>[Return to the project index](README.md)
 
-Dates use Pacific time. Versions, prices and instructions reflect each edition. See the [project index](README.md) for current guidance. This history follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/). Versions 2.0.1–2.0.3, 2.0.8 and 2.2.0 were local revisions. Version 1.4.0 numbered the first four releases retrospectively. Some editions share a commit.
+Dates use Pacific time. Versions, prices and instructions reflect each edition. See the [project index](README.md) for current guidance. This history follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/). Versions 2.0.1–2.0.3, 2.0.8, 2.2.0 and 2.3.1 were local revisions. Version 1.4.0 numbered the first four releases retrospectively. Some editions share a commit.
 
-**Release history** [2.3.x](#230---2027-01-01) [2.2.x](#220---2027-01-01) [2.1.x](#210---2026-12-31) [2.0.x](#209---2026-12-30) [1.9.x](#199---2026-12-27) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
+**Release history** [2.4.x](#240---2027-01-01) [2.3.x](#231---2027-01-01) [2.2.x](#220---2027-01-01) [2.1.x](#210---2026-12-31) [2.0.x](#209---2026-12-30) [1.9.x](#199---2026-12-27) [1.8.x](#1810---2026-12-23) [1.7.x](#172---2026-12-07) [1.6.x](#160---2026-12-06) [1.5.x](#152---2026-12-06) [1.4.x](#140---2026-12-05) [1.3.x](#130---2026-11-26) [1.2.x](#120---2026-11-25) [1.1.x](#110---2026-11-23) [1.0.x](#100---2026-11-21) [Before 1.0](#before-100)
 
 ## Unreleased
 
 No pending changes.
+
+## 2.4.0 - 2027-01-01
+
+Based on [index 4deaaaf](https://github.com/ryanmusante/ryanmusante.github.io/commit/4deaaaf8965b04915cd9424ceeb90ef3160008ea) and [profile 5722a30](https://github.com/ryanmusante/ryanmusante/commit/5722a30d54be8538bd57fd2111480f9c162d708e). This edition retains the file guidance from 2.3.1.
+
+### Changed in 2.4.0
+
+- Updated both directories for [ry-benchmark 2.0](https://github.com/ryanmusante/ry-benchmark/blob/3fc1fca100d199cc5e66eb76e393c20169d1f0b4/CHANGELOG.md#20---2027-01-02). The [benchmark entry](README.md#ry-benchmark) links to the complete application, local and Phoronix workloads, paired comparisons and GTR9 Pro monitoring.
+- Linked the [recorded CPU study](https://github.com/ryanmusante/ry-benchmark/blob/3fc1fca100d199cc5e66eb76e393c20169d1f0b4/paired-cpu.svg) separately from the [synthetic MangoHud example](https://github.com/ryanmusante/ry-benchmark/blob/3fc1fca100d199cc5e66eb76e393c20169d1f0b4/README.md#check-frame-times). The `frames` command supports raw CSV pairs. Earlier flag-only commands still work.
+
+### Fixed in 2.4.0
+
+- The finder ranks whole words above partial matches in descriptions. Searching for MangoHud now puts the benchmark ahead of the verifier’s configuration file.
+- Updated the profile’s [version and file checks](README.md#version-and-file-checks) link to describe the current section.
+
+## 2.3.1 - 2027-01-01
+
+### Changed in 2.3.1
+
+- Removed both PDF tables and their screen and print styles. All 20 PDFs remain linked from their project entries.
+- Updated the site description and the [version and file checks](README.md#version-and-file-checks). The section keeps its existing bookmarks.
 
 ## 2.3.0 - 2027-01-01
 
@@ -16,7 +37,6 @@ Based on [index 6f4e758](https://github.com/ryanmusante/ryanmusante.github.io/co
 
 ### Added in 2.3.0
 
-- Listed [checksums for all 20 PDFs](README.md#version-and-file-checks). The first table contains two values calculated from the linked files. Expand the second table to compare the other 18 with published SHA-256 values or to include them in a printout.
 - The project finder now recognizes filenames, file extensions, command options and section names. Use the arrow keys to move through matches, Enter to follow a link and Escape to clear the search.
 
 ### Fixed in 2.3.0
@@ -33,11 +53,11 @@ Based on [index 6f4e758](https://github.com/ryanmusante/ryanmusante.github.io/co
 
 - Added [ry-benchmark 1.03](https://github.com/ryanmusante/ry-benchmark/tree/5238ddf22986dce221819a5bef66f22b39a46693) to both directories. Its synthetic example shows how two runs with the same average frame rate can differ at the 99th percentile.
 - Added direct links to each of the 25 project entries. The project finder searches the index in your browser. The six section links work without JavaScript.
-- Included SHA-256 values calculated from the pinned KVM and Middleton II guides. The other 18 PDFs match the published checksums. The collection now spans 865 pages in 20 PDFs across a portfolio of 28 public repositories.
+- The collection now spans 865 pages in 20 PDFs across 28 public repositories.
 
 ### Changed in 2.2.0
 
-- Updated the [CachyOS Tuning Audit](https://github.com/ryanmusante/cachyos-tuning-audit/blob/4263e973565ce90962847c1e404f76bf85b7d393/CHANGELOG.md#73130rev25---2027-01-01) to 7.313.0+rev.25 with Cover 16. The corrected interior has a new checksum and retains the same revision number.
+- Updated the [CachyOS Tuning Audit](https://github.com/ryanmusante/cachyos-tuning-audit/blob/4263e973565ce90962847c1e404f76bf85b7d393/CHANGELOG.md#73130rev25---2027-01-01) to 7.313.0+rev.25 with Cover 16. The corrected interior retains the same revision number.
 - The pinned [ry-dashboard snapshot](https://github.com/ryanmusante/ry-dashboard/blob/c8fe69ede57f1917b5542f397663606e98398e0d/README.md#profile-baseline) still reports 1.9.0 and now checks the 7.313.0 profile. The ISO kit and offline KVM review retain the 7.312.0 pair.
 - Updated [Marshall Middleton II 2.4.0](https://github.com/ryanmusante/reconnect-middleton-ii/tree/5619ee8cade584ee407d713e962776e10beca345) to the 11-page guide. Page 3 covers switching from A2DP to LC3. Page 5 covers playback checks.
 - Updated [ry-crostini 9.0.3](https://github.com/ryanmusante/ry-crostini/tree/5f6c3e7121ccca55e1c747a25753f0c3c6444794) for both Crostini containers and ChromeOS M147+ Baguette VMs.
@@ -45,7 +65,7 @@ Based on [index 6f4e758](https://github.com/ryanmusante/ryanmusante.github.io/co
 
 ### Fixed in 2.2.0
 
-- Restored the intended heading sizes over the theme defaults. Improved contrast for the heading link over the processor and kept long checksums readable on small screens and paper.
+- Restored the intended heading sizes over the theme defaults. Improved contrast for the heading link over the processor.
 - Linked the published changes for 2.1.0.
 
 ## [2.1.0] - 2026-12-31
@@ -60,7 +80,6 @@ Based on [index afefd0b](https://github.com/ryanmusante/ryanmusante.github.io/co
 ### Changed in 2.1.0
 
 - Updated the [CachyOS Tuning Audit](https://github.com/ryanmusante/cachyos-tuning-audit/blob/d9f7c8fa3789eb5a0f5928688f974a5bdb6c7953/CHANGELOG.md#73130rev21---2026-12-31) to 7.313.0+rev.21. It covers the 7.313.0 scripts, analyzer 7.43.0 and UEFI guide 1.14.6. The ISO kit, offline KVM review and dashboard retain their 7.312.0 baseline.
-- Linked the [workstation file comparison](https://github.com/ryanmusante/cachyos-tuning-audit/blob/d9f7c8fa3789eb5a0f5928688f974a5bdb6c7953/README.md#pinned-sources) for the three workstation PDF checksums. The KVM and Middleton II guides still require direct comparison with the linked revisions.
 - Clarified how the ISO installer generates the final managed file, how the dashboard records missing readings and which versions the RetroArch guides cover.
 - Adjusted margins and spacing on small sheets to keep the index at eight A5 pages in Chromium. Linked the published changes for 2.0.9.
 
@@ -69,7 +88,7 @@ Based on [index afefd0b](https://github.com/ryanmusante/ryanmusante.github.io/co
 ### Fixed in 2.0.9
 
 - Removed obsolete installer and verifier tag references from both directories. The standalone scripts remain at 7.313.0. The ISO kit and offline KVM review still use 7.312.0.
-- Clarified installer requirements, the 85 W tuning profile and the ISO build steps. Updated the checksum instructions and the profile source link label.
+- Clarified installer requirements, the 85 W tuning profile and the ISO build steps. Updated the profile source link label.
 - Corrected the Proton trace comparison, RetroArch restart and save sequence, and Steam Link measurement instructions.
 - Linked the published changes for versions 2.0.6 and 2.0.7.
 
@@ -77,8 +96,7 @@ Based on [index afefd0b](https://github.com/ryanmusante/ryanmusante.github.io/co
 
 ### Changed in 2.0.8
 
-- Removed the download and checksum table from the end of the index. All seven files remain linked in their project descriptions.
-- Updated the file checks to explain how to verify a download when its project does not publish a checksum.
+- Removed the download table from the end of the index. All seven files remain linked in their project descriptions.
 
 ## [2.0.7] - 2026-12-30
 
@@ -101,9 +119,8 @@ Based on [index 3988458](https://github.com/ryanmusante/ryanmusante.github.io/co
 
 ### Fixed in 2.0.6
 
-- Published SHA-256 checksums for the three current scripts, their three guides and the KVM guide. The ISO source table and tuning book describe earlier files.
 - Repaired the boot loader link. At the time, the installer and verifier tags pointed to older scripts.
-- Kept long checksums readable on narrow screens and in print. Kept the earliest changelog entries together on paper.
+- Kept the earliest changelog entries together on paper.
 
 ## [2.0.5] - 2026-12-29
 
@@ -111,7 +128,7 @@ This archive builds on [index 864379a](https://github.com/ryanmusante/ryanmusant
 
 ### Changed in 2.0.5
 
-- Updated [`mechanical-keyboards-and-accessories`](https://github.com/ryanmusante/mechanical-keyboards-and-accessories/tree/57f53738242d456a9b50aca621fbf7db4d071799) to Revision 59 (`57f5373`, 115 US Letter pages with 0.125 in bleed, dual `PDF/X-4` `Coated FOGRA39` and `PDF/UA-1` alignment, 32 keyboards, 143 accessories and three builds, with the Mecha 65 guide on pages 90–102, desk card on page 95, keyboard straps on pages 103–104 ahead of the glossary and indexes, and verification links updated to `#print-color-and-accessibility-specifications`) across the index and companion profile.
+- Updated [`mechanical-keyboards-and-accessories`](https://github.com/ryanmusante/mechanical-keyboards-and-accessories/tree/57f53738242d456a9b50aca621fbf7db4d071799) to Revision 59 (`57f5373`, 115 US Letter pages with 0.125 in bleed, dual `PDF/X-4` `Coated FOGRA39` and `PDF/UA-1` alignment, 32 keyboards, 143 accessories and three builds, with the Mecha 65 guide on pages 90–102, desk card on page 95, keyboard straps on pages 103–104 ahead of the glossary and indexes) across the index and companion profile.
 - Updated [`reading-collecting-horror-rome-comics`](https://github.com/ryanmusante/reading-collecting-horror-rome-comics/tree/f4d50ed462262b8d84c07c172ea6f13a41301595) to Revision 18.1 (135 pages, 288 entries under 264 title headings and 415 indexed creators, with Roman readings starting on page 87, read-only reference charts, binding schematics and nine completed-sale benchmarks on pages 115–124, and back-of-book title and creator indexes on pages 128–135).
 - Updated the 19-PDF portfolio total from 849 to **852 pages** (`849 − 125 + 115 − 122 + 135`) and distinguished ISO 15930-7 (`PDF/X-4`, `GRACoL2006_Coated1v2` on `cachyos-tuning-audit` and `Coated FOGRA39` with 0.125 in bleed on `mechanical-keyboards-and-accessories`) print checks from ISO 14289-1 (`PDF/UA-1`) accessibility checks on tagged guides.
 - Embedded IEC 61966-2.1 (`sRGB`) ICC color profiles across the shared processor artwork in `hero-blueprint.svg` (`2400 × 960` 4:4:4 JPEG, 300 dpi), `project.css` (`2400 × 960` WebP) and `social-card.png` (`2400 × 1260` 24-bit Truecolor PNG rendered from a `4800 × 2520` supersampled canvas at 300 dpi), as well as the `8×` (`1440 × 1440` → `180 × 180`, 326 dpi) full-bleed 24-bit RGB `apple-touch-icon.png`, and set explicit `color-interpolation="sRGB"` and RFC 2397 percent-encoding across all vector schematics and favicons.
@@ -121,7 +138,7 @@ This archive builds on [index 864379a](https://github.com/ryanmusante/ryanmusant
 
 - Raised navigation badge contrast (`.main-content nav a::before`, `#87ebd3` on `#0e1d29`, `12.11:1`, plus `prefers-contrast: more` and `LinkText` `forced-colors` borders), warning-panel link contrast (`#9ad6ff`, `7.33:1` on hover) and linked inline-code contrast (`7.22:1` on hover) to WCAG 2.2 Level AAA (`>= 7.0:1`), and raised warning code-pill borders (`3.63:1` on hover) plus masthead, schematic, favicon and profile SVG borders (`#5a86a5`, `#5c87a3` and `#638ea8`, `>= 3.53:1`) above WCAG 2.2 SC 1.4.11 (`>= 3.0:1`) while synchronizing all `rgba(154, 214, 255, ...)` `--link` tokens.
 - Added two-column `@media print` CSS Grid row spans (`grid-row: 1 / span 2..4` with narrow-sheet `grid-row: auto` reset), `box-decoration-break: clone` and inline print margins on bordered `code` tokens, inline zero-padded `01 ·` numbering on printed 404 navigation, four-page US Letter index pagination without trailing orphan spill, consolidated duplicate CSS rules and standard OpenType `400` weight on `.discipline`.
-- Removed `textLength` glyph distortion and duplicate `xlink:href` Base64 bloat from `hero-blueprint.svg` (W3C SVG 2 `href`, quiet-zone grid mask and calibrated `<= 650px` mobile optical alignment while preserving fluid `width="100%"` Markdown scaling), upgraded legacy HTML4 `<a name>` anchors in the profile README to WHATWG `<a id>` attributes, sorted reference link tables alphabetically across both READMEs, normalized non-breaking spaces to explicit `&nbsp;` entities and added the missing period to the KVM checksum note.
+- Removed `textLength` glyph distortion and duplicate `xlink:href` Base64 bloat from `hero-blueprint.svg` (W3C SVG 2 `href`, quiet-zone grid mask and calibrated `<= 650px` mobile optical alignment while preserving fluid `width="100%"` Markdown scaling), upgraded legacy HTML4 `<a name>` anchors in the profile README to WHATWG `<a id>` attributes, sorted reference link tables alphabetically across both READMEs and normalized non-breaking spaces to explicit `&nbsp;` entities.
 - Recorded [`864379a`](https://github.com/ryanmusante/ryanmusante.github.io/commit/864379ae33384ad700d417382e53b492295c3633) and [`88b5ab0`](https://github.com/ryanmusante/ryanmusante/commit/88b5ab0f7d214ca17ad3cdbc54e471554935f382) for version 2.0.4 and packaged both archives with standard POSIX `0755`/`0644` permissions.
 
 Source commits · [Index 3988458](https://github.com/ryanmusante/ryanmusante.github.io/commit/3988458c2a0e5ac64971a1c6401a4498e82670da) · [Profile 45767bd](https://github.com/ryanmusante/ryanmusante/commit/45767bd0ecc7c906fcb53558705ac62281ddff52)
@@ -135,7 +152,6 @@ Built on the [published draft](https://github.com/ryanmusante/ryanmusante.github
 - Updated the [UEFI reference](https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/d642e574ad9566a2d6db4fa83c08df953d00d92c) to 1.14.6 and [joystick checks](https://github.com/ryanmusante/joystick-ignore-check/tree/513b781671f6a42b1b82a4edb9d0b75c14d43774) to 1.13.6. Clarified how to identify the board and compare game sessions.
 - Linked the corrected [CachyOS tuning audit, Revision 16](https://github.com/ryanmusante/cachyos-tuning-audit/tree/dd92d2f805a12563dc7b1893e3abd9047dfbd344). Replaced the earlier lock warning with the current recovery references. Kept UEFI guide 1.13.0 as the book’s historical source.
 - Updated the [keyboard guide](https://github.com/ryanmusante/mechanical-keyboards-and-accessories/tree/03e8258d21f4d7018fd5b986388a18a88225f45b) to Revision 58. The two new strap pages bring the collection to 849 pages across 19 PDFs.
-- Added the SHA-256 digest calculated from the KVM guide and checked the other 18 PDFs against their published digests.
 - Added navigation to all six profile sections. The site and profile now share a processor illustration.
 
 ### Fixed in 2.0.4
@@ -183,7 +199,7 @@ Source commits · [Index 864379a](https://github.com/ryanmusante/ryanmusante.git
 ### Fixed in 2.0.1
 
 - Removed the retired joystick preview flag. Clarified that the report builder compares a previous JSON summary.
-- Distinguished 799 standalone PDF pages from 48 pages in three README guides. Identified four PDFs whose project READMEs omitted their checksums.
+- Distinguished 799 standalone PDF pages from 48 pages in three README guides.
 - Corrected the 2.0.0 comparison and clarified which files remained on GitHub in 1.9.7. Shortened long release notes and linked two unavailable tuning revisions to the index entries that recorded them.
 - Kept navigation labels together on narrow screens and separated heading links from changelog text. Fixed overflow with enlarged text and removed decorative space in forced colors.
 
@@ -192,7 +208,7 @@ Source commits · [Index 864379a](https://github.com/ryanmusante/ryanmusante.git
 ### <a id="added-"></a>Added in 2.0.0
 
 - Specified the 2400 × 1260 Open Graph image dimensions. Added an `ImageObject` and version 2.0.0 to the home page’s Schema.org `ProfilePage`.
-- Linked the MIT license from the error page and added the PDF verification link for [`gtr9-pro-bios-reference`](https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/b371e772a89245dfcc54bef5e1958848ed281415/README.md#verify-the-pdf).
+- Linked the MIT license from the error page.
 
 ### <a id="changed-"></a>Changed in 2.0.0
 
@@ -215,8 +231,8 @@ Source commits · [Index fd8f2fc](https://github.com/ryanmusante/ryanmusante.git
 ### <a id="added--1"></a>Added in 1.9.9
 
 - Revised the workstation introduction and added introductions to the other six sections. Linked the contents and reference hardware for [`cachyos-tuning-audit`](https://github.com/ryanmusante/cachyos-tuning-audit/tree/770c70b485e6006b0c08a827d33f7adf0eb480c2).
-- Linked the control list and verification steps in [`rt-be92u-ssh-audit`](https://github.com/ryanmusante/rt-be92u-ssh-audit/tree/ab20794662c1c7d3428ef79d959a4224afcaeb88), plus trial and US model notes in [`rt-be92u-wifi-expansion-report`](https://github.com/ryanmusante/rt-be92u-wifi-expansion-report/tree/94e3bc50a7e3277210ec2558f855e7f279eb2f09).
-- Added links to download checks for [`mechanical-keyboards-and-accessories`](https://github.com/ryanmusante/mechanical-keyboards-and-accessories/tree/3653dc8bbc02613216d372ddec97f44dbd7d5dd4), [`reading-collecting-horror-rome-comics`](https://github.com/ryanmusante/reading-collecting-horror-rome-comics/tree/7d8056d9122dfe992be681246ba950dd2b92b616) and [`print-plan-and-collectors-guide`](https://github.com/ryanmusante/print-plan-and-collectors-guide/tree/44745297dbb185f6bedc4222e86c47f544a0b2ec). The print links also cover pricing and prepress.
+- Linked the control list in [`rt-be92u-ssh-audit`](https://github.com/ryanmusante/rt-be92u-ssh-audit/tree/ab20794662c1c7d3428ef79d959a4224afcaeb88), plus trial and US model notes in [`rt-be92u-wifi-expansion-report`](https://github.com/ryanmusante/rt-be92u-wifi-expansion-report/tree/94e3bc50a7e3277210ec2558f855e7f279eb2f09).
+- Added links to [`mechanical-keyboards-and-accessories`](https://github.com/ryanmusante/mechanical-keyboards-and-accessories/tree/3653dc8bbc02613216d372ddec97f44dbd7d5dd4), [`reading-collecting-horror-rome-comics`](https://github.com/ryanmusante/reading-collecting-horror-rome-comics/tree/7d8056d9122dfe992be681246ba950dd2b92b616) and [`print-plan-and-collectors-guide`](https://github.com/ryanmusante/print-plan-and-collectors-guide/tree/44745297dbb185f6bedc4222e86c47f544a0b2ec). The print links also cover pricing and prepress.
 - Added syntax checks and script-specific test options to **Version and file checks**. Added LinkedIn to the page’s `rel="me"` metadata and two labels to the profile illustration.
 
 ### <a id="changed--1"></a>Changed in 1.9.9
@@ -235,7 +251,7 @@ Source commits · [8d10fa4](https://github.com/ryanmusante/ryanmusante.github.io
 
 ### <a id="added--2"></a>Added in 1.9.8
 
-- Linked the [`CachyOS-Live-ISO`](https://github.com/ryanmusante/CachyOS-Live-ISO/tree/8881bd4bea1f00efdfc27152e2ad44307de808df) fork to account for all 26 public repositories. It mirrors the upstream commit pinned by `ISO_COMMIT` in the [GTR9 setup script](https://github.com/ryanmusante/cachyos-gtr9-iso/blob/eec5804cbc15d136fc105981e168574e12a04e92/setup.fish). For the pinned scripts, `STATIC_SHA` checks 17 staged configuration files. The `payload.sha256` manifest covers all 26 payload files.
+- Linked the [`CachyOS-Live-ISO`](https://github.com/ryanmusante/CachyOS-Live-ISO/tree/8881bd4bea1f00efdfc27152e2ad44307de808df) fork to account for all 26 public repositories. It mirrors the upstream commit pinned by `ISO_COMMIT` in the [GTR9 setup script](https://github.com/ryanmusante/cachyos-gtr9-iso/blob/eec5804cbc15d136fc105981e168574e12a04e92/setup.fish).
 - Linked the interior and case wrap for [`cachyos-tuning-audit`](https://github.com/ryanmusante/cachyos-tuning-audit/tree/8f9f1560bf843a7a969500c193696d009d0bebb2), the Linux checks in [`gtr9-pro-bios-reference`](https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/12fa94192a91631a5bc7a86ef6da972d89278749/README.md#interpret-the-linux-checks) and the Wayland capture checks in [`pc-to-tv-game-streaming-1440p`](https://github.com/ryanmusante/pc-to-tv-game-streaming-1440p/blob/a6a96ef1ce5717e4e7a57f5bb8c54154e3a415b4/README.md#read-only-host-checks).
 - Linked the version table in [`kenwood-ddx57-firmware-update-guide`](https://github.com/ryanmusante/kenwood-ddx57-firmware-update-guide/blob/0cdff5efbb00c073e7749535b32f7df7b11e2c1e/README.md#match-the-installed-pair) and the single-copy price comparison in [`print-plan-and-collectors-guide`](https://github.com/ryanmusante/print-plan-and-collectors-guide/blob/44745297dbb185f6bedc4222e86c47f544a0b2ec/README.md#check-the-seven-print-charges).
 
@@ -250,7 +266,7 @@ Source commits · [8d10fa4](https://github.com/ryanmusante/ryanmusante.github.io
 - [`kenwood-ddx57-firmware-update-guide`](https://github.com/ryanmusante/kenwood-ddx57-firmware-update-guide/tree/0cdff5efbb00c073e7749535b32f7df7b11e2c1e) 1.3.0 listed excluded models, FAT32 drive checks and USB removal before reset.
 - [`print-plan-and-collectors-guide`](https://github.com/ryanmusante/print-plan-and-collectors-guide/tree/44745297dbb185f6bedc4222e86c47f544a0b2ec) revision 9 added a 67th record, a page 12 lookup table, prepress illustrations and an expanded index.
 - Reconciled all ten files retained on the site’s default branch. Restored the page title, tagline and error-page styling. Updated both PNGs and the asset version strings.
-- Counted 26 repositories with license files. Fourteen of the 15 standalone guide repositories supplied SHA-256 digests for 15 of the 16 standalone PDFs. All 19 PDFs, including the three README guides, totaled 847 pages.
+- Counted 26 repositories with license files. All 19 PDFs, including the three README guides, totaled 847 pages.
 
 ### <a id="fixed--2"></a>Fixed in 1.9.8
 
@@ -309,7 +325,7 @@ Source commit · [e8c8760](https://github.com/ryanmusante/ryanmusante.github.io/
 ### <a id="changed--5"></a>Changed in 1.9.5
 
 - Increased contrast on card outlines, headings, navigation controls and the profile schematic. Brightened the section markers and coordinate labels.
-- Described `reading-collecting-horror-rome-comics` as a tagged, 122-page PDF 1.7 document. Updated `hero-blueprint.svg` to show `13/14 PDFs · SHA256` and matched the outer circuit gaps at 33 SVG units. Clarified how to run scripts uploaded with mode `0644` and used `Mesen (1).cfg` as the example of a duplicate browser upload.
+- Described `reading-collecting-horror-rome-comics` as a tagged, 122-page PDF 1.7 document. Set the outer circuit gaps in `hero-blueprint.svg` to 33 SVG units. Clarified how to run scripts uploaded with mode `0644` and used `Mesen (1).cfg` as the example of a duplicate browser upload.
 
 ### <a id="fixed--5"></a>Fixed in 1.9.5
 
@@ -394,7 +410,7 @@ Source commit · [afdc4eb](https://github.com/ryanmusante/ryanmusante.github.io/
 - Added guidance on preserving router logs, checking the 10 Gb/s port assignment and testing wireless backhaul.
 - Explained the Blush shopping scenarios, keyboard cable mode and controller check results.
 - Updated RetroArch device support, transfer warnings, save behavior and profile filenames. Added Vox Populi launcher notes, Zero Hour backup instructions and Crostini disk requirements.
-- Expanded **Version and file checks** to document repository license variations (`MIT`, `CC BY 4.0`, combined `SIL OFL 1.1` font terms, third-party exclusions and repositories without a `LICENSE` file) alongside the October Asuswrt firmware digest and `SOURCE_DATE_EPOCH` report reproduction.
+- Expanded **Version and file checks** to document repository license variations (`MIT`, `CC BY 4.0`, combined `SIL OFL 1.1` font terms, third-party exclusions and repositories without a `LICENSE` file) and `SOURCE_DATE_EPOCH` report reproduction.
 - Upgraded the companion [`ryanmusante` profile overview](https://github.com/ryanmusante/ryanmusante) into three aligned `01`–`06` domain tables covering all 24 sibling repositories.
 
 ### <a id="fixed--9"></a>Fixed in 1.9.1
@@ -418,7 +434,7 @@ Source commit · [c86549c](https://github.com/ryanmusante/ryanmusante.github.io/
 
 - Updated eight project links. The installer, verifier, dashboard, ISO kit and KVM guide shared the **7.312.0** workstation baseline. The tuning brief still covered **7.311.0**. The new references were `ry-install` ([82d7513](https://github.com/ryanmusante/ry-install/tree/82d7513c05cd9b9bd527f99461a3b078e2c1503b)), `ry-verify` ([b179ac7](https://github.com/ryanmusante/ry-verify/tree/b179ac7684b4d2e9bcb17cbf57a0a9ba9d2a9359)), `gtr9-postboot-log-analysis` `7.42.0` ([663a185](https://github.com/ryanmusante/gtr9-postboot-log-analysis/tree/663a1856e2df57debcbb368f89ee6177eb168fde)), `ry-dashboard` `1.9.0` ([7a587f9](https://github.com/ryanmusante/ry-dashboard/tree/7a587f9bfaa8bae7e7ea290dbb6868b5c093127b)), `cachyos-gtr9-iso` `7.312.0` ([eec5804](https://github.com/ryanmusante/cachyos-gtr9-iso/tree/eec5804cbc15d136fc105981e168574e12a04e92)), `cachyos-kvm-configuration` `7.3.0` ([7ddbe83](https://github.com/ryanmusante/cachyos-kvm-configuration/tree/7ddbe8337e4c558c00c2282390a55ffe041d91a4)), `rt-be92u-ssh-audit` December 23 revision ([ab20794](https://github.com/ryanmusante/rt-be92u-ssh-audit/tree/ab20794662c1c7d3428ef79d959a4224afcaeb88)) and `keychron-udev` `1.7.4` ([7c8972d](https://github.com/ryanmusante/keychron-udev/tree/7c8972d231e89935f706e61f60440d3a8a4605c4)).
 - Documented Strix Halo UMA `GTT` and Wi-Fi 7 MLO reporting in `ry-dashboard` `1.9.0`, non-interactive `sudo -n` `/boot` probing in `cachyos-gtr9-iso` `7.312.0`, 75 indexed listings and `--self-test` in `cachyos-kvm-configuration` `7.3.0`, and root and daemon checks in `keychron-udev` `1.7.4`. An incomplete device inventory can return `5` during `--verify` or `--install`. The rule check (`--check`) warns and reports its result.
-- Renamed section `04` from “Input and audio” to “Keyboards and input” while preserving the `#input-and-audio` bookmark, and updated the standalone PDF checksum tally to 13 of 14 guides (plus raw script digests in `cachyos-gtr9-iso` and three workstation `README.pdf` guides without checksums in their own READMEs).
+- Renamed section `04` from “Input and audio” to “Keyboards and input” while preserving the `#input-and-audio` bookmark.
 - Declared `jekyll-relative-links` and `jekyll-seo-tag` explicitly alongside `jekyll-include-cache` in `_config.yml` so local Jekyll builds match hosted GitHub Pages link rewriting and SEO tag output.
 
 ### <a id="removed--2"></a>Removed in 1.9.0
@@ -476,7 +492,6 @@ Source commit · [a973c1e](https://github.com/ryanmusante/ryanmusante.github.io/
 
 - Checked all 24 repository links and updated nine project references. The standalone installer and verifier moved to 7.312.0, the report builder to 7.42.0 and the tuning audit to 7.311.0.
 - Updated both RetroArch guides and clarified when to verify a configuration uploaded to the Apple TV.
-- Verified all 12 published PDF digests and all 15 RetroArch configuration digests against the linked revisions.
 
 ### <a id="fixed--14"></a>Fixed in 1.8.7
 
@@ -496,7 +511,7 @@ Versions 1.8.7–1.8.10 share commit [272ba3d](https://github.com/ryanmusante/ry
 
 - Updated the standalone installer and verifier to 7.311.0 and the report builder to 7.41.0. Kept separate version references for the ISO kit, KVM guide, dashboard and tuning audit.
 - Updated the BIOS, keyboard, Kenwood and strategy game entries.
-- Replaced outdated worksheet directions with worked examples in the Wi-Fi, Steam Link, reading and print guides. Updated the list of published checksums.
+- Replaced outdated worksheet directions with worked examples in the Wi-Fi, Steam Link, reading and print guides.
 
 ### <a id="fixed--15"></a>Fixed in 1.8.6
 
@@ -565,7 +580,7 @@ The [1.8.2 upload](https://github.com/ryanmusante/ryanmusante.github.io/commit/1
 - Replaced the KVM 7.1.0 Markdown guide with the [7.2.0 PDF and fish companion](https://github.com/ryanmusante/cachyos-kvm-configuration/tree/cbcd483a17ded5c849421f17fb9e20748d7f4552). The offline procedure stages the companion and both pinned 7.309.0 checkouts before disconnecting the guest.
 - Linked the [32-page Print Plan edition](https://github.com/ryanmusante/print-plan-and-collectors-guide/tree/3ef8b00cefbd288d882850835fe74b6e1cd5ce97), which retained all 66 records and gave the three-printer quote worksheet its own page.
 - Added the revision, page and entry counts, and hardcover worksheet location for [Reading & Collecting revision 14](https://github.com/ryanmusante/reading-collecting-horror-rome-comics/tree/0c799c59785dbd5bb939ae0b5e0dab1589037d07).
-- Documented the ISO kit’s force option as it worked at the time. Identified the profile used by the dashboard and tuning brief and expanded the list of guides with published PDF digests.
+- Documented the ISO kit’s force option as it worked at the time. Identified the profile used by the dashboard and tuning brief.
 - Clarified Keychron rule and device-access checks and how RetroArch’s global and per-core packages work together.
 
 The December 7 notes record a review of the index and all 24 projects. KVM and Print Plan changed files between 1.8.0 and the first 1.8.1 upload. The dashboard changed between the two 1.8.1 uploads. The [later Keychron commit](https://github.com/ryanmusante/keychron-udev/commit/6267cb707ae28d9fe78ffc881c4d3b38ece0c22f) had the same file tree as its parent.
@@ -578,7 +593,7 @@ Source commits · [bef0079](https://github.com/ryanmusante/ryanmusante.github.io
 
 - Replaced the “Start here” task table with six subject links. Moved installer requirements and the ISO’s network prerequisite beside their respective projects.
 - Grouped Apple TV projects and the two CachyOS strategy games while preserving earlier section bookmarks.
-- Shortened project descriptions and consolidated release and checksum guidance.
+- Shortened project descriptions and consolidated release guidance.
 
 Source commit · [7227293](https://github.com/ryanmusante/ryanmusante.github.io/commit/722729383bd296f102af92bf3c91c902af8e4dde)
 
